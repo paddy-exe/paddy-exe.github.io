@@ -1,0 +1,2402 @@
+<!doctype html>
+<html
+  lang="en"
+  dir="ltr"
+  class="scroll-smooth"
+  data-default-appearance="dark"
+  data-auto-appearance="true"><head>
+  <meta charset="utf-8">
+  
+    <meta http-equiv="content-language" content="en">
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="X-UA-Compatible" content="ie=edge">
+  <meta name="theme-color">
+
+  
+  
+    
+    
+      <title>Contributing to Godot - Visual Shaders Nodes &middot; Patrick Exner</title>
+      <meta name="title" content="Contributing to Godot - Visual Shaders Nodes &middot; Patrick Exner">
+    
+  
+
+  
+  
+  
+  
+  
+    
+  
+    
+  
+    
+  
+  
+  
+    <meta name="keywords" content="Godot,Getting Started,C&#43;&#43;,Contributing,FOSS,Open Source,Visual Shader,">
+  
+  
+  
+  <link rel="canonical" href="https://paddy-exe.github.io/public/index.html/posts/contributing-to-godot-visual-shader-nodes/">
+  
+  
+  
+
+  
+  
+    <meta name="author" content="Patrick Exner">
+  
+  
+    
+      
+        
+          <link href="https://bsky.app/profile/flamelizard.bsky.social" rel="me">
+        
+      
+    
+      
+        
+      
+    
+      
+        
+          <link href="https://github.com/paddy-exe" rel="me">
+        
+      
+    
+      
+        
+          <link href="https://flamelizard.itch.io/" rel="me">
+        
+      
+    
+      
+        
+          <link href="https://ko-fi.com/flamelizard" rel="me">
+        
+      
+    
+      
+        
+          <link href="https://www.linkedin.com/in/patrick-exner/" rel="me">
+        
+      
+    
+      
+        
+          <link href="https://x.com/patrick_exe" rel="me">
+        
+      
+    
+  
+
+  
+  <meta property="og:url" content="https://paddy-exe.github.io/public/index.html/posts/contributing-to-godot-visual-shader-nodes/">
+	<meta property="og:site_name" content="Patrick Exner">
+	<meta property="og:title" content="Contributing to Godot - Visual Shaders Nodes">
+	<meta property="og:locale" content="en">
+	<meta property="og:type" content="article">
+		<meta property="article:section" content="posts">
+		<meta property="article:published_time" content="2023-04-22T00:00:00+00:00">
+		<meta property="article:modified_time" content="2023-04-22T00:00:00+00:00">
+		<meta property="article:tag" content="Godot">
+		<meta property="article:tag" content="Getting Started">
+		<meta property="article:tag" content="C&#43;&#43;">
+		<meta property="article:tag" content="Contributing">
+		<meta property="article:tag" content="FOSS">
+		<meta property="article:tag" content="Open Source">
+		<meta property="og:image" content="https://paddy-exe.github.io/public/index.html/posts/contributing-to-godot-visual-shader-nodes/Cover-Godot-VS-Contribution.png">
+
+  
+	<meta name="twitter:card" content="summary_large_image">
+	<meta name="twitter:image" content="https://paddy-exe.github.io/public/index.html/posts/contributing-to-godot-visual-shader-nodes/Cover-Godot-VS-Contribution.png">
+	<meta name="twitter:title" content="Contributing to Godot - Visual Shaders Nodes">
+
+  
+  
+  
+  
+    
+      
+    
+  
+    
+      
+    
+  
+    
+  
+  
+
+  
+  
+  
+  
+  
+  
+
+  
+
+  
+  
+  
+  
+  
+  
+  
+  
+    
+  
+  
+  <link
+    type="text/css"
+    rel="stylesheet"
+    href="/public/index.html/css/main.bundle.min.4a5994c9cdf2eb78f5200dc210c44e7bb4cf25337ade060ad8e7374c10faa6396213a4e68363354429a1694521ee5045ca0bc208461f396280c5a5d140812701.css"
+    integrity="sha512-SlmUyc3y63j1IA3CEMROe7TPJTN63gYK2Oc3TBD6pjliE6Tmg2M1RCmhaUUh7lBFygvCCEYfOWKAxaXRQIEnAQ==">
+
+  
+  
+  <script
+    type="text/javascript"
+    src="/public/index.html/js/appearance.min.764f412f07ea715415e9123a5eb5f355429502d0b760146b9bcab854bc50829dee14488594acd935dfcdc6a0fe7e6d14d7bee914ebb9272b251aa238cb52c4dd.js"
+    integrity="sha512-dk9BLwfqcVQV6RI6XrXzVUKVAtC3YBRrm8q4VLxQgp3uFEiFlKzZNd/NxqD&#43;fm0U177pFOu5JyslGqI4y1LE3Q=="></script>
+  
+
+
+  
+  
+    
+    <script src="/public/index.html/js/a11y.min.7eeed9f7a6fe7c8aa3b999966484369eb1b5380455116fc15c2b407140f3c2e3b174fc00201797dba34e4d4013213736ae375c9bcf2d7ad1fadb224355d8d54d.js" integrity="sha512-fu7Z96b&#43;fIqjuZmWZIQ2nrG1OARVEW/BXCtAcUDzwuOxdPwAIBeX26NOTUATITc2rjdcm88tetH62yJDVdjVTQ=="></script>
+  
+  
+  
+  
+    
+    <script
+      type="text/javascript"
+      src="/public/index.html/js/zen-mode.min.9814dee9614d32aeb56239d118edfe20acd6231424f9b19c2dd48835038414130a5e946c0d1c9087d60e60e31840c9babfd217e3d4b95643dc8d651a71ccdf4a.js"
+      integrity="sha512-mBTe6WFNMq61YjnRGO3&#43;IKzWIxQk&#43;bGcLdSINQOEFBMKXpRsDRyQh9YOYOMYQMm6v9IX49S5VkPcjWUacczfSg=="></script>
+  
+  
+    
+    <script defer src="/public/index.html/lib/zoom/zoom.min.umd.a329835371a52b0bf6a58a0e657b1fe894b61fabada3736fb7780a7eaf202368322355c3d7968a6be777479547ec312f74e360a18754a20033bec26c7b5d940b.js" integrity="sha512-oymDU3GlKwv2pYoOZXsf6JS2H6uto3Nvt3gKfq8gI2gyI1XD15aKa&#43;d3R5VH7DEvdONgoYdUogAzvsJse12UCw=="></script>
+    
+    <script defer src="/public/index.html/js/medium-zoom.67b71ecf7eecce38673a92244d1ffd93edb5f1aeedd12e725d0f67fe901828fa3562f6a6d64ad290b36b7d7034b8ea16e63486d75d957bcf6a2732923e5d46e6.js" integrity="sha512-Z7cez37szjhnOpIkTR/9k&#43;218a7t0S5yXQ9n/pAYKPo1Yvam1krSkLNrfXA0uOoW5jSG112Ve89qJzKSPl1G5g=="></script>
+  
+  
+  
+  
+    
+    <script
+      type="text/javascript"
+      src="/public/index.html/js/reading-progress.min.5d84577898a2dc0e1ed36baf2acb508e94e0c0f59a7fdeef67c1aa264029d9a17ccaff47182411b19d9de2eec2d6ac67f610f61bd938aa18af177ed66030cff1.js"
+      integrity="sha512-XYRXeJii3A4e02uvKstQjpTgwPWaf97vZ8GqJkAp2aF8yv9HGCQRsZ2d4u7C1qxn9hD2G9k4qhivF37WYDDP8Q=="></script>
+  
+
+  
+  
+  
+    
+  
+  
+    
+    
+    
+  
+  
+    
+  
+  
+  
+  
+  
+  
+  
+    
+    <script
+      defer
+      type="text/javascript"
+      id="script-bundle"
+      src="/public/index.html/js/main.bundle.min.7810a200598c8caa86ea16a7e622006302b738d6fd86c9a8d36f3ac9efd15e6bfea947bfc2453535fa5c3770d4b838f39717f221cf8ae92bc18c244e19c8fe71.js"
+      integrity="sha512-eBCiAFmMjKqG6han5iIAYwK3ONb9hsmo0286ye/RXmv&#43;qUe/wkU1NfpcN3DUuDjzlxfyIc&#43;K6SvBjCROGcj&#43;cQ=="
+      data-copy="Copy"
+      data-copied="Copied"></script>
+  
+
+  
+  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+
+  
+
+  
+
+  
+
+  
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+    <link rel="apple-touch-icon" sizes="180x180" href="/public/index.html/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/public/index.html/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/public/index.html/favicon-16x16.png">
+    <link rel="manifest" href="/public/index.html/site.webmanifest">
+  
+
+  
+  <script type="application/ld+json">
+  [{
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "articleSection": "Posts",
+    "name": "Contributing to Godot - Visual Shaders Nodes",
+    "headline": "Contributing to Godot - Visual Shaders Nodes",
+    
+    "inLanguage": "en",
+    "url" : "https://paddy-exe.github.io/public/index.html/posts/contributing-to-godot-visual-shader-nodes/",
+    "author" : {
+      "@type": "Person",
+      "name": "Patrick Exner",
+      "image": "https://paddy-exe.github.io/public/index.html/images/profilbild-circle-cutout.jpg",
+      "sameAs": ["https://bsky.app/profile/flamelizard.bsky.social", "https://github.com/paddy-exe", "https://flamelizard.itch.io/", "https://ko-fi.com/flamelizard", "https://www.linkedin.com/in/patrick-exner/", "https://x.com/patrick_exe"]
+    },
+    "copyrightYear": "2023",
+    "dateCreated": "2023-04-22T00:00:00\u002b00:00",
+    "datePublished": "2023-04-22T00:00:00\u002b00:00",
+    
+    "dateModified": "2023-04-22T00:00:00\u002b00:00",
+    
+    "keywords": ["Godot","Getting Started","C++","Contributing","FOSS","Open Source","Visual Shader"],
+    
+    "mainEntityOfPage": "https://paddy-exe.github.io/public/index.html/posts/contributing-to-godot-visual-shader-nodes/",
+    "wordCount":  2708 
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [{
+            "@type": "ListItem",
+            "position":  1 ,
+            "name": "Posts",
+            "item": "https://paddy-exe.github.io/public/index.html/posts/"
+          },{
+        "@type": "ListItem",
+        "position":  2 ,
+        "name": "Contributing to Godot - Visual Shaders Nodes",
+        "item": "https://paddy-exe.github.io/public/index.html/posts/contributing-to-godot-visual-shader-nodes/"
+      }
+    ]
+  }]
+  </script>
+
+
+
+  
+  
+    
+
+
+
+
+  
+
+  
+  
+
+  
+  
+
+  
+  
+</head>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  <body class="flex flex-col h-screen m-auto leading-7 max-w-7xl px-6 sm:px-14 md:px-24 lg:px-32 text-lg bg-neutral text-neutral-900 dark:bg-neutral-800 dark:text-neutral ">
+    <div id="the-top" class="absolute flex self-center">
+      <a
+        class="px-3 py-1 text-sm -translate-y-8 rounded-b-lg bg-primary-200 focus:translate-y-0 dark:bg-neutral-600"
+        href="#main-content">
+        <span class="font-bold text-primary-600 pe-2 dark:text-primary-400">&darr;</span>
+        Skip to main content
+      </a>
+    </div>
+    <header>
+      
+      
+        <div class="min-h-[148px]"></div>
+<div class="fixed top-0 inset-x-0 z-100">
+  <div
+    id="menu-blur"
+    class="absolute opacity-0 inset-x-0 top-0 h-full single_hero_background nozoom backdrop-blur-2xl shadow-2xl bg-neutral/25 dark:bg-neutral-800/25"></div>
+  <div class="relative m-auto leading-7 max-w-7xl px-6 sm:px-14 md:px-24 lg:px-32">
+    <div class="main-menu flex items-center w-full gap-2 p-1 pl-0">
+  
+  
+    <a href="/public/index.html/" class="text-base font-medium truncate min-w-0 shrink">
+      Patrick Exner
+    </a>
+  
+  <div class="flex items-center ms-auto">
+    <div class="hidden md:flex">
+      <nav aria-label="Main menu" class="flex items-center gap-x-5 h-12">
+  
+    
+      
+  
+    
+    
+    <a
+      href="/public/index.html/posts/"
+      
+      class="flex items-center bf-icon-color-hover"
+      aria-label="Posts"
+      title="Posts">
+      
+      
+        <span class="text-sm font-medium break-normal">
+          Posts
+        </span>
+      
+    </a>
+  
+
+    
+      
+  
+    
+    
+    <a
+      href="/public/index.html/portfolio/"
+      
+      class="flex items-center bf-icon-color-hover"
+      aria-label="Portfolio"
+      title="Portfolio">
+      
+        <span class="mr-1">
+          <span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><path fill="currentColor" d="M287.9 0C297.1 0 305.5 5.25 309.5 13.52L378.1 154.8L531.4 177.5C540.4 178.8 547.8 185.1 550.7 193.7C553.5 202.4 551.2 211.9 544.8 218.2L433.6 328.4L459.9 483.9C461.4 492.9 457.7 502.1 450.2 507.4C442.8 512.7 432.1 513.4 424.9 509.1L287.9 435.9L150.1 509.1C142.9 513.4 133.1 512.7 125.6 507.4C118.2 502.1 114.5 492.9 115.1 483.9L142.2 328.4L31.11 218.2C24.65 211.9 22.36 202.4 25.2 193.7C28.03 185.1 35.5 178.8 44.49 177.5L197.7 154.8L266.3 13.52C270.4 5.249 278.7 0 287.9 0L287.9 0zM287.9 78.95L235.4 187.2C231.9 194.3 225.1 199.3 217.3 200.5L98.98 217.9L184.9 303C190.4 308.5 192.9 316.4 191.6 324.1L171.4 443.7L276.6 387.5C283.7 383.7 292.2 383.7 299.2 387.5L404.4 443.7L384.2 324.1C382.9 316.4 385.5 308.5 391 303L476.9 217.9L358.6 200.5C350.7 199.3 343.9 194.3 340.5 187.2L287.9 78.95z"/></svg></span>
+        </span>
+      
+      
+        <span class="text-sm font-medium break-normal">
+          Portfolio
+        </span>
+      
+    </a>
+  
+
+    
+      
+  
+    
+    
+    <a
+      href="/public/index.html/about/"
+      
+      class="flex items-center bf-icon-color-hover"
+      aria-label="About"
+      title="About me">
+      
+      
+        <span class="text-sm font-medium break-normal">
+          About
+        </span>
+      
+    </a>
+  
+
+    
+      
+  
+    
+    
+    <a
+      href="mailto:freelance.patrick.exner@web.de"
+      
+      class="flex items-center bf-icon-color-hover"
+      aria-label="email"
+      title="">
+      
+        <span >
+          <span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M207.8 20.73c-93.45 18.32-168.7 93.66-187 187.1c-27.64 140.9 68.65 266.2 199.1 285.1c19.01 2.888 36.17-12.26 36.17-31.49l.0001-.6631c0-15.74-11.44-28.88-26.84-31.24c-84.35-12.98-149.2-86.13-149.2-174.2c0-102.9 88.61-185.5 193.4-175.4c91.54 8.869 158.6 91.25 158.6 183.2l0 16.16c0 22.09-17.94 40.05-40 40.05s-40.01-17.96-40.01-40.05v-120.1c0-8.847-7.161-16.02-16.01-16.02l-31.98 .0036c-7.299 0-13.2 4.992-15.12 11.68c-24.85-12.15-54.24-16.38-86.06-5.106c-38.75 13.73-68.12 48.91-73.72 89.64c-9.483 69.01 43.81 128 110.9 128c26.44 0 50.43-9.544 69.59-24.88c24 31.3 65.23 48.69 109.4 37.49C465.2 369.3 496 324.1 495.1 277.2V256.3C495.1 107.1 361.2-9.332 207.8 20.73zM239.1 304.3c-26.47 0-48-21.56-48-48.05s21.53-48.05 48-48.05s48 21.56 48 48.05S266.5 304.3 239.1 304.3z"/></svg>
+</span>
+        </span>
+      
+      
+    </a>
+  
+
+    
+      
+  
+    
+    
+    <a
+      href=""
+      
+      class="flex items-center bf-icon-color-hover"
+      
+      title="">
+      
+      
+    </a>
+  
+
+    
+  
+
+  
+
+  
+    <div class="flex items-center">
+  <button
+    id="desktop-a11y-toggle"
+    aria-label="Open accessibility panel"
+    aria-expanded="false"
+    type="button"
+    class="bf-icon-color-hover"
+    role="button"
+    aria-pressed="false">
+    <span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M0 256a256 256 0 1 1 512 0A256 256 0 1 1 0 256zm161.5-86.1c-12.2-5.2-26.3 .4-31.5 12.6s.4 26.3 12.6 31.5l11.9 5.1c17.3 7.4 35.2 12.9 53.6 16.3l0 50.1c0 4.3-.7 8.6-2.1 12.6l-28.7 86.1c-4.2 12.6 2.6 26.2 15.2 30.4s26.2-2.6 30.4-15.2l24.4-73.2c1.3-3.8 4.8-6.4 8.8-6.4s7.6 2.6 8.8 6.4l24.4 73.2c4.2 12.6 17.8 19.4 30.4 15.2s19.4-17.8 15.2-30.4l-28.7-86.1c-1.4-4.1-2.1-8.3-2.1-12.6l0-50.1c18.4-3.5 36.3-8.9 53.6-16.3l11.9-5.1c12.2-5.2 17.8-19.3 12.6-31.5s-19.3-17.8-31.5-12.6L338.7 175c-26.1 11.2-54.2 17-82.7 17s-56.5-5.8-82.7-17l-11.9-5.1zM256 160a40 40 0 1 0 0-80 40 40 0 1 0 0 80z"/></svg>
+</span>
+  </button>
+
+  <div id="desktop-a11y-overlay" class="fixed inset-0 hidden" style="z-index:9999;"></div>
+
+  <div
+    id="desktop-a11y-panel"
+    role="dialog"
+    aria-labelledby="desktop-a11y-panel-title"
+    class="a11y-panel-enter fixed hidden p-6 top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-80 rounded-lg shadow-xl bg-neutral-50 dark:bg-neutral-800 border border-neutral-300 dark:border-neutral-700"
+    style="min-width: 20rem; z-index:9999;">
+    <div class="flex items-center justify-between mb-6">
+      <h3
+        id="desktop-a11y-panel-title"
+        class="text-lg font-semibold text-neutral-900 dark:text-neutral-100">
+        Accessibility settings
+      </h3>
+      <button
+        id="desktop-a11y-close"
+        class="text-neutral-500 hover:text-neutral-700 dark:text-neutral-400 dark:hover:text-neutral-200"
+        aria-label="Close a11y panel">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+
+    <div class="space-y-5">
+      
+      
+      
+      
+        
+      
+      
+        
+      
+        <div class="flex items-center justify-between">
+          <label for="desktop-disable-blur" class="text-sm font-medium text-neutral-700 dark:text-neutral-300">
+            Disable blur
+          </label>
+          <div class="ios-toggle">
+            <input type="checkbox" id="desktop-disable-blur">
+          </div>
+        </div>
+        <div class="flex items-center justify-between">
+          <label for="desktop-disable-images" class="text-sm font-medium text-neutral-700 dark:text-neutral-300">
+            Disable background image
+          </label>
+          <div class="ios-toggle">
+            <input type="checkbox" id="desktop-disable-images">
+          </div>
+        </div>
+        <div class="flex items-center justify-between">
+          <label for="desktop-underline-links" class="text-sm font-medium text-neutral-700 dark:text-neutral-300">
+            Show link underline
+          </label>
+          <div class="ios-toggle">
+            <input type="checkbox" id="desktop-underline-links">
+          </div>
+        </div>
+        <div class="flex items-center justify-between">
+          <label for="desktop-zen-mode" class="text-sm font-medium text-neutral-700 dark:text-neutral-300">
+            Enable zen mode
+          </label>
+          <div class="ios-toggle">
+            <input type="checkbox" id="desktop-zen-mode">
+          </div>
+        </div>
+
+
+      <div class="flex items-center justify-between">
+        <label
+          for="desktop-font-size-select"
+          class="text-sm font-medium text-neutral-700 dark:text-neutral-300">
+          Font size
+        </label>
+        <select
+          id="desktop-font-size-select"
+          class="border rounded-lg px-3 py-1.5 pr-8 text-neutral-900 text-sm dark:bg-neutral-700 dark:text-neutral-200 focus:ring-primary-500 focus:border-primary-500">
+          
+          
+            <option value="default">default</option>
+          
+            <option value="12px">12px</option>
+          
+            <option value="14px">14px</option>
+          
+            <option value="16px">16px</option>
+          
+            <option value="18px">18px</option>
+          
+            <option value="20px">20px</option>
+          
+            <option value="22px">22px</option>
+          
+            <option value="24px">24px</option>
+          
+        </select>
+      </div>
+    </div>
+  </div>
+</div>
+
+  
+
+  
+    <div class="flex items-center">
+      <button
+        id="appearance-switcher"
+        aria-label="Switch to dark appearance"
+        type="button"
+        class="text-sm bf-icon-color-hover"
+        title="Switch to dark appearance">
+        <div class="flex items-center justify-center dark:hidden">
+          <span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M32 256c0-123.8 100.3-224 223.8-224c11.36 0 29.7 1.668 40.9 3.746c9.616 1.777 11.75 14.63 3.279 19.44C245 86.5 211.2 144.6 211.2 207.8c0 109.7 99.71 193 208.3 172.3c9.561-1.805 16.28 9.324 10.11 16.95C387.9 448.6 324.8 480 255.8 480C132.1 480 32 379.6 32 256z"/></svg>
+</span>
+        </div>
+        <div class="items-center justify-center hidden dark:flex">
+          <span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M256 159.1c-53.02 0-95.1 42.98-95.1 95.1S202.1 351.1 256 351.1s95.1-42.98 95.1-95.1S309 159.1 256 159.1zM509.3 347L446.1 255.1l63.15-91.01c6.332-9.125 1.104-21.74-9.826-23.72l-109-19.7l-19.7-109c-1.975-10.93-14.59-16.16-23.72-9.824L256 65.89L164.1 2.736c-9.125-6.332-21.74-1.107-23.72 9.824L121.6 121.6L12.56 141.3C1.633 143.2-3.596 155.9 2.736 164.1L65.89 256l-63.15 91.01c-6.332 9.125-1.105 21.74 9.824 23.72l109 19.7l19.7 109c1.975 10.93 14.59 16.16 23.72 9.824L256 446.1l91.01 63.15c9.127 6.334 21.75 1.107 23.72-9.822l19.7-109l109-19.7C510.4 368.8 515.6 356.1 509.3 347zM256 383.1c-70.69 0-127.1-57.31-127.1-127.1c0-70.69 57.31-127.1 127.1-127.1s127.1 57.3 127.1 127.1C383.1 326.7 326.7 383.1 256 383.1z"/></svg>
+</span>
+        </div>
+      </button>
+    </div>
+  
+
+  
+    <button
+      id="search-button"
+      aria-label="Search (/ or ⌘K)"
+      class="flex items-center gap-2 rounded-lg border bf-border-color bf-border-color-hover bg-neutral-100/50 px-2 py-1 text-sm text-neutral-500 transition-colors hover:text-primary-600 dark:bg-neutral-800/50 dark:text-neutral-400 dark:hover:text-primary-400"
+      title="Search (/ or ⌘K)">
+      <span class="relative block icon"><svg aria-hidden="true" focusable="false" data-prefix="fas" data-icon="search" class="svg-inline--fa fa-search fa-w-16" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M505 442.7L405.3 343c-4.5-4.5-10.6-7-17-7H372c27.6-35.3 44-79.7 44-128C416 93.1 322.9 0 208 0S0 93.1 0 208s93.1 208 208 208c48.3 0 92.7-16.4 128-44v16.3c0 6.4 2.5 12.5 7 17l99.7 99.7c9.4 9.4 24.6 9.4 33.9 0l28.3-28.3c9.4-9.4 9.4-24.6.1-34zM208 336c-70.7 0-128-57.2-128-128 0-70.7 57.2-128 128-128 70.7 0 128 57.2 128 128 0 70.7-57.2 128-128 128z"/></svg>
+</span>
+      <kbd
+        id="search-shortcut-hint"
+        class="pointer-events-none font-sans text-xs text-neutral-500 dark:text-neutral-400"
+        aria-hidden="true">
+        ⌘K
+      </kbd>
+    </button>
+  
+</nav>
+
+
+
+    </div>
+    <div class="flex md:hidden">
+      
+<div class="mobile-header-row relative flex items-center h-14 gap-4">
+  
+
+  
+    <button
+      id="appearance-switcher-mobile"
+      type="button"
+      aria-label="Switch to dark appearance"
+      title="Switch to dark appearance"
+      class="flex items-center justify-center text-neutral-900 hover:text-primary-600 dark:text-neutral-200 dark:hover:text-primary-400">
+      <div class="dark:hidden">
+        <span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M32 256c0-123.8 100.3-224 223.8-224c11.36 0 29.7 1.668 40.9 3.746c9.616 1.777 11.75 14.63 3.279 19.44C245 86.5 211.2 144.6 211.2 207.8c0 109.7 99.71 193 208.3 172.3c9.561-1.805 16.28 9.324 10.11 16.95C387.9 448.6 324.8 480 255.8 480C132.1 480 32 379.6 32 256z"/></svg>
+</span>
+      </div>
+      <div class="hidden dark:block">
+        <span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M256 159.1c-53.02 0-95.1 42.98-95.1 95.1S202.1 351.1 256 351.1s95.1-42.98 95.1-95.1S309 159.1 256 159.1zM509.3 347L446.1 255.1l63.15-91.01c6.332-9.125 1.104-21.74-9.826-23.72l-109-19.7l-19.7-109c-1.975-10.93-14.59-16.16-23.72-9.824L256 65.89L164.1 2.736c-9.125-6.332-21.74-1.107-23.72 9.824L121.6 121.6L12.56 141.3C1.633 143.2-3.596 155.9 2.736 164.1L65.89 256l-63.15 91.01c-6.332 9.125-1.105 21.74 9.824 23.72l109 19.7l19.7 109c1.975 10.93 14.59 16.16 23.72 9.824L256 446.1l91.01 63.15c9.127 6.334 21.75 1.107 23.72-9.822l19.7-109l109-19.7C510.4 368.8 515.6 356.1 509.3 347zM256 383.1c-70.69 0-127.1-57.31-127.1-127.1c0-70.69 57.31-127.1 127.1-127.1s127.1 57.3 127.1 127.1C383.1 326.7 326.7 383.1 256 383.1z"/></svg>
+</span>
+      </div>
+    </button>
+  
+
+  
+    <button
+      id="search-button-mobile"
+      aria-label="Search (/ or ⌘K)"
+      class="flex items-center justify-center bf-icon-color-hover"
+      title="Search (/ or ⌘K)">
+      <span class="relative block icon"><svg aria-hidden="true" focusable="false" data-prefix="fas" data-icon="search" class="svg-inline--fa fa-search fa-w-16" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M505 442.7L405.3 343c-4.5-4.5-10.6-7-17-7H372c27.6-35.3 44-79.7 44-128C416 93.1 322.9 0 208 0S0 93.1 0 208s93.1 208 208 208c48.3 0 92.7-16.4 128-44v16.3c0 6.4 2.5 12.5 7 17l99.7 99.7c9.4 9.4 24.6 9.4 33.9 0l28.3-28.3c9.4-9.4 9.4-24.6.1-34zM208 336c-70.7 0-128-57.2-128-128 0-70.7 57.2-128 128-128 70.7 0 128 57.2 128 128 0 70.7-57.2 128-128 128z"/></svg>
+</span>
+    </button>
+  
+
+  
+    <input type="checkbox" id="mobile-menu-toggle" autocomplete="off" class="hidden peer">
+    <label
+      for="mobile-menu-toggle"
+      tabindex="0"
+      role="button"
+      aria-expanded="false"
+      aria-controls="mobile-menu-dialog"
+      aria-label="Main menu"
+      class="flex items-center justify-center cursor-pointer bf-icon-color-hover">
+      <span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><path fill="currentColor" d="M0 96C0 78.33 14.33 64 32 64H416C433.7 64 448 78.33 448 96C448 113.7 433.7 128 416 128H32C14.33 128 0 113.7 0 96zM0 256C0 238.3 14.33 224 32 224H416C433.7 224 448 238.3 448 256C448 273.7 433.7 288 416 288H32C14.33 288 0 273.7 0 256zM416 448H32C14.33 448 0 433.7 0 416C0 398.3 14.33 384 32 384H416C433.7 384 448 398.3 448 416C448 433.7 433.7 448 416 448z"/></svg>
+</span>
+    </label>
+
+    <div
+      id="mobile-menu-dialog"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Main menu"
+      style="scrollbar-gutter: stable;"
+      class="z-50 invisible overflow-y-auto opacity-0 transition-[opacity,visibility] duration-300 peer-checked:visible peer-checked:opacity-100
+      
+        mobile-menu-style-dropdown absolute end-0 top-[calc(100%+0.75rem)] z-10 w-[min(22rem,calc(100vw-1.5rem))] rounded-2xl border border-neutral-200/80 bg-neutral/95 p-5 shadow-2xl shadow-neutral-900/20 dark:border-neutral-700/80 dark:bg-neutral-800/95
+      
+      ">
+      <label
+        for="mobile-menu-toggle"
+        tabindex="0"
+        role="button"
+        aria-expanded="false"
+        aria-controls="mobile-menu-dialog"
+        class="absolute end-3 top-3 h-10 w-10 rounded-xl flex items-center justify-center cursor-pointer select-none bf-icon-color-hover border bf-border-color bf-border-color-hover bg-neutral-50 dark:bg-neutral-900">
+        <span class="sr-only">Close menu</span>
+        <span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><path fill="currentColor" d="M310.6 361.4c12.5 12.5 12.5 32.75 0 45.25C304.4 412.9 296.2 416 288 416s-16.38-3.125-22.62-9.375L160 301.3L54.63 406.6C48.38 412.9 40.19 416 32 416S15.63 412.9 9.375 406.6c-12.5-12.5-12.5-32.75 0-45.25l105.4-105.4L9.375 150.6c-12.5-12.5-12.5-32.75 0-45.25s32.75-12.5 45.25 0L160 210.8l105.4-105.4c12.5-12.5 32.75-12.5 45.25 0s12.5 32.75 0 45.25l-105.4 105.4L310.6 361.4z"/></svg>
+</span>
+      </label>
+      <nav
+        aria-label="Mobile menu"
+        class="mt-10 space-y-3">
+        
+  
+    
+    <div class="px-2">
+      <div class="flex items-center gap-4">
+        
+        
+        <a
+          href="/public/index.html/posts/"
+          aria-label="Posts"
+          
+          class="flex grow items-center gap-4 group bf-icon-color-hover text-neutral-700 dark:text-neutral-200">
+          
+          <span title="Posts" class="text-2xl font-bold tracking-tight">
+            Posts
+          </span>
+        </a>
+        
+      </div>
+
+      
+    </div>
+  
+    
+    <div class="px-2">
+      <div class="flex items-center gap-4">
+        
+        
+        <a
+          href="/public/index.html/portfolio/"
+          aria-label="Portfolio"
+          
+          class="flex grow items-center gap-4 group bf-icon-color-hover text-neutral-700 dark:text-neutral-200">
+          
+            <span class="flex items-center justify-center h-8 w-8 text-2xl">
+              <span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><path fill="currentColor" d="M287.9 0C297.1 0 305.5 5.25 309.5 13.52L378.1 154.8L531.4 177.5C540.4 178.8 547.8 185.1 550.7 193.7C553.5 202.4 551.2 211.9 544.8 218.2L433.6 328.4L459.9 483.9C461.4 492.9 457.7 502.1 450.2 507.4C442.8 512.7 432.1 513.4 424.9 509.1L287.9 435.9L150.1 509.1C142.9 513.4 133.1 512.7 125.6 507.4C118.2 502.1 114.5 492.9 115.1 483.9L142.2 328.4L31.11 218.2C24.65 211.9 22.36 202.4 25.2 193.7C28.03 185.1 35.5 178.8 44.49 177.5L197.7 154.8L266.3 13.52C270.4 5.249 278.7 0 287.9 0L287.9 0zM287.9 78.95L235.4 187.2C231.9 194.3 225.1 199.3 217.3 200.5L98.98 217.9L184.9 303C190.4 308.5 192.9 316.4 191.6 324.1L171.4 443.7L276.6 387.5C283.7 383.7 292.2 383.7 299.2 387.5L404.4 443.7L384.2 324.1C382.9 316.4 385.5 308.5 391 303L476.9 217.9L358.6 200.5C350.7 199.3 343.9 194.3 340.5 187.2L287.9 78.95z"/></svg></span>
+            </span>
+          
+          <span title="Portfolio" class="text-2xl font-bold tracking-tight">
+            Portfolio
+          </span>
+        </a>
+        
+      </div>
+
+      
+    </div>
+  
+    
+    <div class="px-2">
+      <div class="flex items-center gap-4">
+        
+        
+        <a
+          href="/public/index.html/about/"
+          aria-label="About"
+          
+          class="flex grow items-center gap-4 group bf-icon-color-hover text-neutral-700 dark:text-neutral-200">
+          
+          <span title="About me" class="text-2xl font-bold tracking-tight">
+            About
+          </span>
+        </a>
+        
+      </div>
+
+      
+    </div>
+  
+    
+    <div class="px-2">
+      <div class="flex items-center gap-4">
+        
+        
+        <a
+          href="mailto:freelance.patrick.exner@web.de"
+          aria-label="email"
+          
+          class="flex grow items-center gap-4 group bf-icon-color-hover text-neutral-700 dark:text-neutral-200">
+          
+            <span class="flex items-center justify-center h-8 w-8 text-2xl">
+              <span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M207.8 20.73c-93.45 18.32-168.7 93.66-187 187.1c-27.64 140.9 68.65 266.2 199.1 285.1c19.01 2.888 36.17-12.26 36.17-31.49l.0001-.6631c0-15.74-11.44-28.88-26.84-31.24c-84.35-12.98-149.2-86.13-149.2-174.2c0-102.9 88.61-185.5 193.4-175.4c91.54 8.869 158.6 91.25 158.6 183.2l0 16.16c0 22.09-17.94 40.05-40 40.05s-40.01-17.96-40.01-40.05v-120.1c0-8.847-7.161-16.02-16.01-16.02l-31.98 .0036c-7.299 0-13.2 4.992-15.12 11.68c-24.85-12.15-54.24-16.38-86.06-5.106c-38.75 13.73-68.12 48.91-73.72 89.64c-9.483 69.01 43.81 128 110.9 128c26.44 0 50.43-9.544 69.59-24.88c24 31.3 65.23 48.69 109.4 37.49C465.2 369.3 496 324.1 495.1 277.2V256.3C495.1 107.1 361.2-9.332 207.8 20.73zM239.1 304.3c-26.47 0-48-21.56-48-48.05s21.53-48.05 48-48.05s48 21.56 48 48.05S266.5 304.3 239.1 304.3z"/></svg>
+</span>
+            </span>
+          
+          <span title="" class="text-2xl font-bold tracking-tight">
+            
+          </span>
+        </a>
+        
+      </div>
+
+      
+    </div>
+  
+    
+    <div class="px-2">
+      <div class="flex items-center gap-4">
+        
+        
+        <a
+          href=""
+          
+          
+          class="flex grow items-center gap-4 group bf-icon-color-hover text-neutral-700 dark:text-neutral-200">
+          
+          <span title="" class="text-2xl font-bold tracking-tight">
+            
+          </span>
+        </a>
+        
+      </div>
+
+      
+    </div>
+  
+
+        
+  
+
+        
+  
+    <div
+      class="flex flex-wrap items-center [&_span]:text-2xl gap-x-6 ps-2 mt-8 pt-8 border-t bf-border-color">
+      <div class="flex items-center">
+  <button
+    id="mobile-menu-a11y-toggle"
+    aria-label="Open accessibility panel"
+    aria-expanded="false"
+    type="button"
+    class="bf-icon-color-hover"
+    role="button"
+    aria-pressed="false">
+    <span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M0 256a256 256 0 1 1 512 0A256 256 0 1 1 0 256zm161.5-86.1c-12.2-5.2-26.3 .4-31.5 12.6s.4 26.3 12.6 31.5l11.9 5.1c17.3 7.4 35.2 12.9 53.6 16.3l0 50.1c0 4.3-.7 8.6-2.1 12.6l-28.7 86.1c-4.2 12.6 2.6 26.2 15.2 30.4s26.2-2.6 30.4-15.2l24.4-73.2c1.3-3.8 4.8-6.4 8.8-6.4s7.6 2.6 8.8 6.4l24.4 73.2c4.2 12.6 17.8 19.4 30.4 15.2s19.4-17.8 15.2-30.4l-28.7-86.1c-1.4-4.1-2.1-8.3-2.1-12.6l0-50.1c18.4-3.5 36.3-8.9 53.6-16.3l11.9-5.1c12.2-5.2 17.8-19.3 12.6-31.5s-19.3-17.8-31.5-12.6L338.7 175c-26.1 11.2-54.2 17-82.7 17s-56.5-5.8-82.7-17l-11.9-5.1zM256 160a40 40 0 1 0 0-80 40 40 0 1 0 0 80z"/></svg>
+</span>
+  </button>
+
+  <div id="mobile-menu-a11y-overlay" class="fixed inset-0 hidden" style="z-index:9999;"></div>
+
+  <div
+    id="mobile-menu-a11y-panel"
+    role="dialog"
+    aria-labelledby="mobile-menu-a11y-panel-title"
+    class="a11y-panel-enter fixed hidden p-6 top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-80 rounded-lg shadow-xl bg-neutral-50 dark:bg-neutral-800 border border-neutral-300 dark:border-neutral-700"
+    style="min-width: 20rem; z-index:9999;">
+    <div class="flex items-center justify-between mb-6">
+      <h3
+        id="mobile-menu-a11y-panel-title"
+        class="text-lg font-semibold text-neutral-900 dark:text-neutral-100">
+        Accessibility settings
+      </h3>
+      <button
+        id="mobile-menu-a11y-close"
+        class="text-neutral-500 hover:text-neutral-700 dark:text-neutral-400 dark:hover:text-neutral-200"
+        aria-label="Close a11y panel">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+
+    <div class="space-y-5">
+      
+      
+      
+      
+        
+      
+      
+        
+      
+        <div class="flex items-center justify-between">
+          <label for="mobile-menu-disable-blur" class="text-sm font-medium text-neutral-700 dark:text-neutral-300">
+            Disable blur
+          </label>
+          <div class="ios-toggle">
+            <input type="checkbox" id="mobile-menu-disable-blur">
+          </div>
+        </div>
+        <div class="flex items-center justify-between">
+          <label for="mobile-menu-disable-images" class="text-sm font-medium text-neutral-700 dark:text-neutral-300">
+            Disable background image
+          </label>
+          <div class="ios-toggle">
+            <input type="checkbox" id="mobile-menu-disable-images">
+          </div>
+        </div>
+        <div class="flex items-center justify-between">
+          <label for="mobile-menu-underline-links" class="text-sm font-medium text-neutral-700 dark:text-neutral-300">
+            Show link underline
+          </label>
+          <div class="ios-toggle">
+            <input type="checkbox" id="mobile-menu-underline-links">
+          </div>
+        </div>
+        <div class="flex items-center justify-between">
+          <label for="mobile-menu-zen-mode" class="text-sm font-medium text-neutral-700 dark:text-neutral-300">
+            Enable zen mode
+          </label>
+          <div class="ios-toggle">
+            <input type="checkbox" id="mobile-menu-zen-mode">
+          </div>
+        </div>
+
+
+      <div class="flex items-center justify-between">
+        <label
+          for="mobile-menu-font-size-select"
+          class="text-sm font-medium text-neutral-700 dark:text-neutral-300">
+          Font size
+        </label>
+        <select
+          id="mobile-menu-font-size-select"
+          class="border rounded-lg px-3 py-1.5 pr-8 text-neutral-900 text-sm dark:bg-neutral-700 dark:text-neutral-200 focus:ring-primary-500 focus:border-primary-500">
+          
+          
+            <option value="default">default</option>
+          
+            <option value="12px">12px</option>
+          
+            <option value="14px">14px</option>
+          
+            <option value="16px">16px</option>
+          
+            <option value="18px">18px</option>
+          
+            <option value="20px">20px</option>
+          
+            <option value="22px">22px</option>
+          
+            <option value="24px">24px</option>
+          
+        </select>
+      </div>
+    </div>
+  </div>
+</div>
+
+    </div>
+  
+
+      </nav>
+    </div>
+  
+</div>
+
+
+
+
+
+
+
+    </div>
+  </div>
+</div>
+
+
+
+
+  <script>
+    (function () {
+      var mainmenu = document.querySelector(".main-menu");
+      if (!mainmenu) return;
+
+      var path = window.location.pathname;
+      var links = mainmenu.querySelectorAll('a[href="' + path + '"]');
+
+      links.forEach(function (link) {
+        var targets = link.querySelectorAll("span");
+        targets.forEach(function (el) {
+          el.classList.add("active");
+        });
+      });
+    })();
+  </script>
+
+
+  </div>
+</div>
+
+
+<script
+  type="text/javascript"
+  src="/public/index.html/js/background-blur.min.c60580ee2d6c2752d17f288880b4d5c9871a8435c9c1ba42ffbda2548f673b93a33dfe8f9b68918ef5b98a5e4d3e84e7cc57abbc809f4aa925741f179c42ef37.js"
+  integrity="sha512-xgWA7i1sJ1LRfyiIgLTVyYcahDXJwbpC/72iVI9nO5OjPf6Pm2iRjvW5il5NPoTnzFervICfSqkldB8XnELvNw=="
+  data-blur-id="menu-blur"></script>
+
+      
+    </header>
+    <div class="relative flex flex-col grow">
+      <main id="main-content" class="grow">
+        
+  
+  
+  
+  
+    <div
+  id="reading-progress"
+  class="fixed left-0 top-0 z-100 h-1 w-0 bg-primary-500 dark:bg-primary-400 print:hidden"
+  aria-hidden="true"></div>
+
+  
+  <article>
+    
+    
+      
+      
+      
+      
+        
+
+
+
+
+
+
+
+  
+  
+    
+  
+    
+  
+    
+  
+    
+  
+
+
+
+
+
+
+
+  
+    
+    
+      
+      
+    
+  
+
+
+
+
+
+
+
+  
+
+
+
+    <div id="hero" class="h-[150px] md:h-[200px]"></div>
+  
+  <div
+    id="hero-background"
+    class="hero-canvas-fade fixed inset-x-0 top-0 h-[800px] single_hero_background nozoom">
+    
+    
+    
+    <img
+      id="background-image"
+      src="/public/index.html/posts/contributing-to-godot-visual-shader-nodes/Cover-Godot-VS-Contribution_hu_c3cdfe93413ab2e4.png"
+      role="presentation"
+      loading="eager"
+      decoding="async"
+      fetchpriority="high"
+      class="absolute inset-0 w-full h-full object-cover"
+       />
+    
+      <div class="absolute inset-0 bg-neutral/60 dark:bg-neutral-800/50"></div>
+    
+  </div>
+
+  
+    
+      
+      
+      <script
+        type="text/javascript"
+        src="/public/index.html/js/hero-scroll-fade.min.b0a2a23f4c45f0971fb042db738e81023bae5bb5972287dc8980505bad3e9f7ff460fad6f95599ee3888bb572cf70bdaa713e2418bd276c17460b4deaa109789.js"
+        integrity="sha512-sKKiP0xF8JcfsELbc46BAjuuW7WXIofciYBQW60&#43;n3/0YPrW&#43;VWZ7jiIu1cs9wvapxPiQYvSdsF0YLTeqhCXiQ=="
+        data-hero-id="hero-background"
+        data-fade-distance="500"></script>
+    
+  
+      
+    
+
+    
+    <header id="single_header" class="mt-5 max-w-prose">
+      
+      <h1 class="mt-0 text-4xl font-extrabold text-neutral-900 dark:text-neutral">
+        Contributing to Godot - Visual Shaders Nodes
+      </h1>
+      <div class="mt-1 mb-6 text-base text-neutral-500 dark:text-neutral-400 print:hidden">
+        
+
+
+
+
+
+  
+  
+
+
+
+  
+
+  
+  
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+    
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+
+  <div class="flex flex-row flex-wrap items-center">
+    
+    
+      <time datetime="2023-04-22T00:00:00&#43;00:00">22 April 2023</time><span class="px-2 text-primary-500">&middot;</span><span>2708 words</span><span class="px-2 text-primary-500">&middot;</span><span title="Reading time">13 mins</span>
+    
+
+    
+    
+  </div>
+
+  
+
+  
+  
+
+
+      </div>
+      
+        
+  
+  
+  
+  
+  
+  
+
+  
+
+  
+    
+  
+
+  
+
+      
+    </header>
+
+    
+    <section class="flex flex-col max-w-full mt-0 prose dark:prose-invert lg:flex-row">
+      
+      
+      
+      
+      
+        <div class="order-first lg:ms-auto px-0 lg:order-last lg:ps-8 lg:max-w-2xs">
+          <div class="toc ps-5 print:hidden lg:sticky lg:top-[140px]">
+            <details
+  open
+  id="TOCView"
+  class="toc-right mt-0 overflow-y-auto overscroll-contain bf-scrollbar rounded-lg -ms-5 ps-5 pe-2 hidden lg:block">
+  <summary
+    class="block py-1 text-lg font-semibold cursor-pointer bg-neutral-100 text-neutral-800 -ms-5 ps-5 dark:bg-neutral-700 dark:text-neutral-100 lg:hidden">
+    Table of Contents
+  </summary>
+  <div
+    class="min-w-[220px] py-2 border-dotted border-s-1 -ms-5 ps-5 dark:border-neutral-600">
+    <nav id="TableOfContents" aria-label="Table of Contents">
+  <ul>
+    <li><a href="#introduction">Introduction</a></li>
+    <li><a href="#the-structure-of-visual-shaders-nodes">The structure of Visual Shaders Nodes</a>
+      <ul>
+        <li><a href="#tool"><code>@tool</code></a></li>
+        <li><a href="#visualshadernodeperlinnoise3d"><code>VisualShaderNodePerlinNoise3D</code></a></li>
+        <li><a href="#_get_name"><code>_get_name()</code></a></li>
+        <li><a href="#_get_description"><code>_get_description()</code></a></li>
+        <li><a href="#_init"><code>_init()</code></a></li>
+        <li><a href="#_get_return_icon_type"><code>_get_return_icon_type()</code></a></li>
+        <li><a href="#_get_input_port_count"><code>_get_input_port_count()</code></a></li>
+        <li><a href="#_get_input_port_name"><code>_get_input_port_name()</code></a></li>
+        <li><a href="#_get_input_port_type"><code>_get_input_port_type()</code></a></li>
+        <li><a href="#_get_output_port_count"><code>_get_output_port_count()</code></a></li>
+        <li><a href="#_get_output_port_name"><code>_get_output_port_name()</code></a></li>
+        <li><a href="#_get_output_port_type"><code>_get_output_port_type()</code></a></li>
+        <li><a href="#_get_global_code"><code>_get_global_code()</code></a></li>
+        <li><a href="#_get_code"><code>_get_code()</code></a></li>
+      </ul>
+    </li>
+    <li><a href="#how-to-add-visual-shader-nodes-in-c">How to add Visual Shader Nodes in C++</a>
+      <ul>
+        <li><a href="#visual_shader_nodesh"><code>visual_shader_nodes.h</code></a>
+          <ul>
+            <li><a href="#gdclass"><code>GDCLASS()</code></a></li>
+            <li><a href="#get_caption"><code>get_caption()</code></a></li>
+            <li><a href="#visualshadernoderemap"><code>VisualShaderNodeRemap()</code></a></li>
+          </ul>
+        </li>
+        <li><a href="#visual_shader_nodescpp"><code>visual_shader_nodes.cpp</code></a></li>
+        <li><a href="#register_scene_typescpp"><code>register_scene_types.cpp</code></a></li>
+        <li><a href="#visual_shader_editor_plugincpp"><code>visual_shader_editor_plugin.cpp</code></a>
+          <ul>
+            <li><a href="#visual_shader_nodescpp-1">visual_shader_nodes.cpp</a></li>
+            <li><a href="#visual_shader_nodesh-1">visual_shader_nodes.h</a></li>
+            <li><a href="#register_scene_typescpp-1">register_scene_types.cpp</a></li>
+            <li><a href="#visual_shader_editor_plugincpp-1">visual_shader_editor_plugin.cpp</a></li>
+          </ul>
+        </li>
+      </ul>
+    </li>
+    <li><a href="#compiling-godot-from-source">Compiling Godot from source</a></li>
+    <li><a href="#using-the-custom-visual-shader-node">Using the custom Visual Shader Node</a></li>
+  </ul>
+</nav>
+  </div>
+</details>
+<details class="toc-inside mt-0 overflow-hidden rounded-lg -ms-5 ps-5 lg:hidden">
+  <summary
+    class="py-1 text-lg font-semibold cursor-pointer bg-neutral-100 text-neutral-800 -ms-5 ps-5 dark:bg-neutral-700 dark:text-neutral-100 lg:hidden">
+    Table of Contents
+  </summary>
+  <div
+    class="py-2 border-dotted border-neutral-300 border-s-1 -ms-5 ps-5 dark:border-neutral-600">
+    <nav id="TableOfContentsMobile" aria-label="Table of Contents">
+  <ul>
+    <li><a href="#introduction">Introduction</a></li>
+    <li><a href="#the-structure-of-visual-shaders-nodes">The structure of Visual Shaders Nodes</a>
+      <ul>
+        <li><a href="#tool"><code>@tool</code></a></li>
+        <li><a href="#visualshadernodeperlinnoise3d"><code>VisualShaderNodePerlinNoise3D</code></a></li>
+        <li><a href="#_get_name"><code>_get_name()</code></a></li>
+        <li><a href="#_get_description"><code>_get_description()</code></a></li>
+        <li><a href="#_init"><code>_init()</code></a></li>
+        <li><a href="#_get_return_icon_type"><code>_get_return_icon_type()</code></a></li>
+        <li><a href="#_get_input_port_count"><code>_get_input_port_count()</code></a></li>
+        <li><a href="#_get_input_port_name"><code>_get_input_port_name()</code></a></li>
+        <li><a href="#_get_input_port_type"><code>_get_input_port_type()</code></a></li>
+        <li><a href="#_get_output_port_count"><code>_get_output_port_count()</code></a></li>
+        <li><a href="#_get_output_port_name"><code>_get_output_port_name()</code></a></li>
+        <li><a href="#_get_output_port_type"><code>_get_output_port_type()</code></a></li>
+        <li><a href="#_get_global_code"><code>_get_global_code()</code></a></li>
+        <li><a href="#_get_code"><code>_get_code()</code></a></li>
+      </ul>
+    </li>
+    <li><a href="#how-to-add-visual-shader-nodes-in-c">How to add Visual Shader Nodes in C++</a>
+      <ul>
+        <li><a href="#visual_shader_nodesh"><code>visual_shader_nodes.h</code></a>
+          <ul>
+            <li><a href="#gdclass"><code>GDCLASS()</code></a></li>
+            <li><a href="#get_caption"><code>get_caption()</code></a></li>
+            <li><a href="#visualshadernoderemap"><code>VisualShaderNodeRemap()</code></a></li>
+          </ul>
+        </li>
+        <li><a href="#visual_shader_nodescpp"><code>visual_shader_nodes.cpp</code></a></li>
+        <li><a href="#register_scene_typescpp"><code>register_scene_types.cpp</code></a></li>
+        <li><a href="#visual_shader_editor_plugincpp"><code>visual_shader_editor_plugin.cpp</code></a>
+          <ul>
+            <li><a href="#visual_shader_nodescpp-1">visual_shader_nodes.cpp</a></li>
+            <li><a href="#visual_shader_nodesh-1">visual_shader_nodes.h</a></li>
+            <li><a href="#register_scene_typescpp-1">register_scene_types.cpp</a></li>
+            <li><a href="#visual_shader_editor_plugincpp-1">visual_shader_editor_plugin.cpp</a></li>
+          </ul>
+        </li>
+      </ul>
+    </li>
+    <li><a href="#compiling-godot-from-source">Compiling Godot from source</a></li>
+    <li><a href="#using-the-custom-visual-shader-node">Using the custom Visual Shader Node</a></li>
+  </ul>
+</nav>
+  </div>
+</details>
+
+
+<script>
+  (function () {
+    'use strict'
+
+    const SCROLL_OFFSET_RATIO = 0.33
+    const TOC_SELECTOR = '#TableOfContents'
+    const ANCHOR_SELECTOR = '.anchor'
+    const TOC_LINK_SELECTOR = 'a[href^="#"]'
+    const NESTED_LIST_SELECTOR = 'li ul'
+    const ACTIVE_CLASS = 'active'
+    let isJumpingToAnchor = false
+
+    function getActiveAnchorId(anchors, offsetRatio) {
+      
+      
+      
+      
+      
+      
+      const canScroll =
+        document.documentElement.scrollHeight > window.innerHeight + 1
+      if (!canScroll) {
+        const fromHash = decodeURIComponent(window.location.hash.substring(1))
+        const known = [...document.querySelectorAll('#TableOfContents a[href^="#"]')]
+          .map(link => decodeURIComponent(link.getAttribute('href').substring(1)))
+        if (fromHash && known.includes(fromHash)) return fromHash
+      }
+
+      const threshold = window.scrollY + window.innerHeight * offsetRatio
+      const tocLinks = [...document.querySelectorAll('#TableOfContents a[href^="#"]')]
+      const tocIds = new Set(tocLinks.map(link => link.getAttribute('href').substring(1)))
+
+      if (isJumpingToAnchor) {
+        for (let i = 0; i < anchors.length; i++) {
+          const anchor = anchors[i]
+          if (!tocIds.has(anchor.id)) continue
+          const top = anchor.getBoundingClientRect().top + window.scrollY
+          if (Math.abs(window.scrollY - top) < 100) {
+            return anchor.id
+          }
+        }
+      }
+
+      for (let i = anchors.length - 1; i >= 0; i--) {
+        const top = anchors[i].getBoundingClientRect().top + window.scrollY
+        if (top <= threshold && tocIds.has(anchors[i].id)) {
+          return anchors[i].id
+        }
+      }
+      return anchors.find(anchor => tocIds.has(anchor.id))?.id || ''
+    }
+
+    function updateTOC({ toc, anchors, links, scrollOffset, collapseInactive }) {
+      const activeId = getActiveAnchorId(anchors, scrollOffset)
+      if (!activeId) return
+
+      links.forEach(link => {
+        const isActive = link.getAttribute('href') === `#${activeId}`
+        link.classList.toggle(ACTIVE_CLASS, isActive)
+
+        if (collapseInactive) {
+          const ul = link.closest('li')?.querySelector('ul')
+          if (ul) ul.style.display = isActive ? '' : 'none'
+        }
+      })
+
+      if (collapseInactive) {
+        const activeLink = toc.querySelector(`a[href="#${CSS.escape(activeId)}"]`)
+        let el = activeLink
+        while (el && el !== toc) {
+          if (el.tagName === 'UL') el.style.display = ''
+          if (el.tagName === 'LI') el.querySelector('ul')?.style.setProperty('display', '')
+          el = el.parentElement
+        }
+      }
+    }
+
+    function initTOC() {
+      const toc = document.querySelector(TOC_SELECTOR)
+      if (!toc) return
+
+      const collapseInactive = false
+      const anchors = [...document.querySelectorAll(ANCHOR_SELECTOR)]
+      const links = [...toc.querySelectorAll(TOC_LINK_SELECTOR)]
+
+      if (collapseInactive) {
+        toc.querySelectorAll(NESTED_LIST_SELECTOR).forEach(ul => ul.style.display = 'none')
+      }
+
+      links.forEach(link => {
+        link.addEventListener('click', () => {
+          isJumpingToAnchor = true
+        })
+      })
+
+      const config = {
+        toc,
+        anchors,
+        links,
+        scrollOffset: SCROLL_OFFSET_RATIO,
+        collapseInactive
+      }
+
+      window.addEventListener('scroll', () => updateTOC(config), { passive: true })
+      window.addEventListener('hashchange', () => updateTOC(config), { passive: true })
+
+      updateTOC(config)
+    }
+
+    document.readyState === 'loading'
+      ? document.addEventListener('DOMContentLoaded', initTOC)
+      : initTOC()
+  })()
+</script>
+
+
+          </div>
+        </div>
+      
+
+
+      <div class="min-w-0 min-h-0 max-w-fit">
+        
+
+        <div class="article-content max-w-prose mb-20">
+          <blockquote><p>&#x1f4dd; The changed Godot icon was made by <a href="https://github.com/YuriSizov/godot-emotes/blob/master/LICENSE"  target="_blank" rel="noreferrer" data-new-tab-note="opens in a new tab">Yuri Sizov (CC-BY 4.0)</a></p>
+</blockquote>
+<h2 class="relative group">Introduction
+    <div id="introduction" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#introduction" aria-label="Anchor">#</a>
+    </span>
+    
+</h2>
+<p>If you have ever wondered how (some) new features are getting added to each new iteration of the Godot Engine, you&rsquo;ve come to the right place! In this post I will explain how you can add Visual Shader Nodes to the core engine <a href="https://github.com/godotengine/godot/pull/64248"  target="_blank" rel="noreferrer" data-new-tab-note="opens in a new tab">as I have</a> and get a little insight of the Godot source code.</p>
+
+<h2 class="relative group">The structure of Visual Shaders Nodes
+    <div id="the-structure-of-visual-shaders-nodes" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#the-structure-of-visual-shaders-nodes" aria-label="Anchor">#</a>
+    </span>
+    
+</h2>
+<p>To understand how Visual Shader Nodes can be written in C++ (even if you have almost no knowledge about C++) we need to have look at how you can create new Nodes in GDScript as addons/tool scripts. There is a <a href="https://docs.godotengine.org/en/stable/tutorials/plugins/editor/visual_shader_plugins.html"  target="_blank" rel="noreferrer" data-new-tab-note="opens in a new tab">section about this in the docs</a>, so let&rsquo;s take a deep-dive into the code:</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-gdscript" data-lang="gdscript"><span class="line"><span class="cl"><span class="err">©</span> <span class="n">Copyright</span> <span class="mi">2014</span><span class="o">-</span><span class="n">present</span> <span class="n">Juan</span> <span class="n">Linietsky</span><span class="p">,</span> <span class="n">Ariel</span> <span class="n">Manzur</span> <span class="ow">and</span> <span class="n">the</span> <span class="n">Godot</span> <span class="n">community</span> <span class="p">(</span><span class="n">CC</span> <span class="n">BY</span> <span class="mf">3.0</span><span class="p">)</span><span class="o">.</span> <span class="n">Revision</span> <span class="n">c93d9373</span><span class="o">.</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="c1"># PerlinNoise3D.gd</span>
+</span></span><span class="line"><span class="cl"><span class="nd">@tool</span>
+</span></span><span class="line"><span class="cl"><span class="kd">extends</span> <span class="nc">VisualShaderNodeCustom</span>
+</span></span><span class="line"><span class="cl"><span class="kd">class_name</span> <span class="nc">VisualShaderNodePerlinNoise3D</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="kd">func</span> <span class="nf">_get_name</span><span class="p">():</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="s2">&#34;PerlinNoise3D&#34;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="kd">func</span> <span class="nf">_get_category</span><span class="p">():</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="s2">&#34;MyShaderNodes&#34;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="kd">func</span> <span class="nf">_get_description</span><span class="p">():</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="s2">&#34;Classic Perlin-Noise-3D function (by Curly-Brace)&#34;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="kd">func</span> <span class="nf">_init</span><span class="p">():</span>
+</span></span><span class="line"><span class="cl">    <span class="nf">set_input_port_default_value</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="kd">func</span> <span class="nf">_get_return_icon_type</span><span class="p">():</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="nc">VisualShaderNode</span><span class="o">.</span><span class="n">PORT_TYPE_SCALAR</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="kd">func</span> <span class="nf">_get_input_port_count</span><span class="p">():</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="mi">4</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="kd">func</span> <span class="nf">_get_input_port_name</span><span class="p">(</span><span class="n">port</span><span class="p">):</span>
+</span></span><span class="line"><span class="cl">    <span class="k">match</span> <span class="n">port</span><span class="p">:</span>
+</span></span><span class="line"><span class="cl">        <span class="mi">0</span><span class="p">:</span>
+</span></span><span class="line"><span class="cl">            <span class="k">return</span> <span class="s2">&#34;uv&#34;</span>
+</span></span><span class="line"><span class="cl">        <span class="mi">1</span><span class="p">:</span>
+</span></span><span class="line"><span class="cl">            <span class="k">return</span> <span class="s2">&#34;offset&#34;</span>
+</span></span><span class="line"><span class="cl">        <span class="mi">2</span><span class="p">:</span>
+</span></span><span class="line"><span class="cl">            <span class="k">return</span> <span class="s2">&#34;scale&#34;</span>
+</span></span><span class="line"><span class="cl">        <span class="mi">3</span><span class="p">:</span>
+</span></span><span class="line"><span class="cl">            <span class="k">return</span> <span class="s2">&#34;time&#34;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="kd">func</span> <span class="nf">_get_input_port_type</span><span class="p">(</span><span class="n">port</span><span class="p">):</span>
+</span></span><span class="line"><span class="cl">    <span class="k">match</span> <span class="n">port</span><span class="p">:</span>
+</span></span><span class="line"><span class="cl">        <span class="mi">0</span><span class="p">:</span>
+</span></span><span class="line"><span class="cl">            <span class="k">return</span> <span class="nc">VisualShaderNode</span><span class="o">.</span><span class="n">PORT_TYPE_VECTOR_3D</span>
+</span></span><span class="line"><span class="cl">        <span class="mi">1</span><span class="p">:</span>
+</span></span><span class="line"><span class="cl">            <span class="k">return</span> <span class="nc">VisualShaderNode</span><span class="o">.</span><span class="n">PORT_TYPE_VECTOR_3D</span>
+</span></span><span class="line"><span class="cl">        <span class="mi">2</span><span class="p">:</span>
+</span></span><span class="line"><span class="cl">            <span class="k">return</span> <span class="nc">VisualShaderNode</span><span class="o">.</span><span class="n">PORT_TYPE_SCALAR</span>
+</span></span><span class="line"><span class="cl">        <span class="mi">3</span><span class="p">:</span>
+</span></span><span class="line"><span class="cl">            <span class="k">return</span> <span class="nc">VisualShaderNode</span><span class="o">.</span><span class="n">PORT_TYPE_SCALAR</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="kd">func</span> <span class="nf">_get_output_port_count</span><span class="p">():</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="mi">1</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="kd">func</span> <span class="nf">_get_output_port_name</span><span class="p">(</span><span class="n">port</span><span class="p">):</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="s2">&#34;result&#34;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="kd">func</span> <span class="nf">_get_output_port_type</span><span class="p">(</span><span class="n">port</span><span class="p">):</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="nc">VisualShaderNode</span><span class="o">.</span><span class="n">PORT_TYPE_SCALAR</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="kd">func</span> <span class="nf">_get_global_code</span><span class="p">(</span><span class="n">mode</span><span class="p">):</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="s2">&#34;&#34;&#34;
+</span></span></span><span class="line"><span class="cl"><span class="s2">        vec3 mod289_3(vec3 x) {
+</span></span></span><span class="line"><span class="cl"><span class="s2">            return x - floor(x * (1.0 / 289.0)) * 289.0;
+</span></span></span><span class="line"><span class="cl"><span class="s2">        }
+</span></span></span><span class="line"><span class="cl"><span class="s2">
+</span></span></span><span class="line"><span class="cl"><span class="s2">        vec4 mod289_4(vec4 x) {
+</span></span></span><span class="line"><span class="cl"><span class="s2">            return x - floor(x * (1.0 / 289.0)) * 289.0;
+</span></span></span><span class="line"><span class="cl"><span class="s2">        }
+</span></span></span><span class="line"><span class="cl"><span class="s2">
+</span></span></span><span class="line"><span class="cl"><span class="s2">        vec4 permute(vec4 x) {
+</span></span></span><span class="line"><span class="cl"><span class="s2">            return mod289_4(((x * 34.0) + 1.0) * x);
+</span></span></span><span class="line"><span class="cl"><span class="s2">        }
+</span></span></span><span class="line"><span class="cl"><span class="s2">
+</span></span></span><span class="line"><span class="cl"><span class="s2">        vec4 taylorInvSqrt(vec4 r) {
+</span></span></span><span class="line"><span class="cl"><span class="s2">            return 1.79284291400159 - 0.85373472095314 * r;
+</span></span></span><span class="line"><span class="cl"><span class="s2">        }
+</span></span></span><span class="line"><span class="cl"><span class="s2">
+</span></span></span><span class="line"><span class="cl"><span class="s2">        vec3 fade(vec3 t) {
+</span></span></span><span class="line"><span class="cl"><span class="s2">            return t * t * t * (t * (t * 6.0 - 15.0) + 10.0);
+</span></span></span><span class="line"><span class="cl"><span class="s2">        }
+</span></span></span><span class="line"><span class="cl"><span class="s2">
+</span></span></span><span class="line"><span class="cl"><span class="s2">        // Classic Perlin noise.
+</span></span></span><span class="line"><span class="cl"><span class="s2">        float cnoise(vec3 P) {
+</span></span></span><span class="line"><span class="cl"><span class="s2">            vec3 Pi0 = floor(P); // Integer part for indexing.
+</span></span></span><span class="line"><span class="cl"><span class="s2">            vec3 Pi1 = Pi0 + vec3(1.0); // Integer part + 1.
+</span></span></span><span class="line"><span class="cl"><span class="s2">            Pi0 = mod289_3(Pi0);
+</span></span></span><span class="line"><span class="cl"><span class="s2">            Pi1 = mod289_3(Pi1);
+</span></span></span><span class="line"><span class="cl"><span class="s2">            vec3 Pf0 = fract(P); // Fractional part for interpolation.
+</span></span></span><span class="line"><span class="cl"><span class="s2">            vec3 Pf1 = Pf0 - vec3(1.0); // Fractional part - 1.0.
+</span></span></span><span class="line"><span class="cl"><span class="s2">            vec4 ix = vec4(Pi0.x, Pi1.x, Pi0.x, Pi1.x);
+</span></span></span><span class="line"><span class="cl"><span class="s2">            vec4 iy = vec4(Pi0.yy, Pi1.yy);
+</span></span></span><span class="line"><span class="cl"><span class="s2">            vec4 iz0 = vec4(Pi0.z);
+</span></span></span><span class="line"><span class="cl"><span class="s2">            vec4 iz1 = vec4(Pi1.z);
+</span></span></span><span class="line"><span class="cl"><span class="s2">
+</span></span></span><span class="line"><span class="cl"><span class="s2">            vec4 ixy = permute(permute(ix) + iy);
+</span></span></span><span class="line"><span class="cl"><span class="s2">            vec4 ixy0 = permute(ixy + iz0);
+</span></span></span><span class="line"><span class="cl"><span class="s2">            vec4 ixy1 = permute(ixy + iz1);
+</span></span></span><span class="line"><span class="cl"><span class="s2">
+</span></span></span><span class="line"><span class="cl"><span class="s2">            vec4 gx0 = ixy0 * (1.0 / 7.0);
+</span></span></span><span class="line"><span class="cl"><span class="s2">            vec4 gy0 = fract(floor(gx0) * (1.0 / 7.0)) - 0.5;
+</span></span></span><span class="line"><span class="cl"><span class="s2">            gx0 = fract(gx0);
+</span></span></span><span class="line"><span class="cl"><span class="s2">            vec4 gz0 = vec4(0.5) - abs(gx0) - abs(gy0);
+</span></span></span><span class="line"><span class="cl"><span class="s2">            vec4 sz0 = step(gz0, vec4(0.0));
+</span></span></span><span class="line"><span class="cl"><span class="s2">            gx0 -= sz0 * (step(0.0, gx0) - 0.5);
+</span></span></span><span class="line"><span class="cl"><span class="s2">            gy0 -= sz0 * (step(0.0, gy0) - 0.5);
+</span></span></span><span class="line"><span class="cl"><span class="s2">
+</span></span></span><span class="line"><span class="cl"><span class="s2">            vec4 gx1 = ixy1 * (1.0 / 7.0);
+</span></span></span><span class="line"><span class="cl"><span class="s2">            vec4 gy1 = fract(floor(gx1) * (1.0 / 7.0)) - 0.5;
+</span></span></span><span class="line"><span class="cl"><span class="s2">            gx1 = fract(gx1);
+</span></span></span><span class="line"><span class="cl"><span class="s2">            vec4 gz1 = vec4(0.5) - abs(gx1) - abs(gy1);
+</span></span></span><span class="line"><span class="cl"><span class="s2">            vec4 sz1 = step(gz1, vec4(0.0));
+</span></span></span><span class="line"><span class="cl"><span class="s2">            gx1 -= sz1 * (step(0.0, gx1) - 0.5);
+</span></span></span><span class="line"><span class="cl"><span class="s2">            gy1 -= sz1 * (step(0.0, gy1) - 0.5);
+</span></span></span><span class="line"><span class="cl"><span class="s2">
+</span></span></span><span class="line"><span class="cl"><span class="s2">            vec3 g000 = vec3(gx0.x, gy0.x, gz0.x);
+</span></span></span><span class="line"><span class="cl"><span class="s2">            vec3 g100 = vec3(gx0.y, gy0.y, gz0.y);
+</span></span></span><span class="line"><span class="cl"><span class="s2">            vec3 g010 = vec3(gx0.z, gy0.z, gz0.z);
+</span></span></span><span class="line"><span class="cl"><span class="s2">            vec3 g110 = vec3(gx0.w, gy0.w, gz0.w);
+</span></span></span><span class="line"><span class="cl"><span class="s2">            vec3 g001 = vec3(gx1.x, gy1.x, gz1.x);
+</span></span></span><span class="line"><span class="cl"><span class="s2">            vec3 g101 = vec3(gx1.y, gy1.y, gz1.y);
+</span></span></span><span class="line"><span class="cl"><span class="s2">            vec3 g011 = vec3(gx1.z, gy1.z, gz1.z);
+</span></span></span><span class="line"><span class="cl"><span class="s2">            vec3 g111 = vec3(gx1.w, gy1.w, gz1.w);
+</span></span></span><span class="line"><span class="cl"><span class="s2">
+</span></span></span><span class="line"><span class="cl"><span class="s2">            vec4 norm0 = taylorInvSqrt(vec4(dot(g000, g000), dot(g010, g010), dot(g100, g100), dot(g110, g110)));
+</span></span></span><span class="line"><span class="cl"><span class="s2">            g000 *= norm0.x;
+</span></span></span><span class="line"><span class="cl"><span class="s2">            g010 *= norm0.y;
+</span></span></span><span class="line"><span class="cl"><span class="s2">            g100 *= norm0.z;
+</span></span></span><span class="line"><span class="cl"><span class="s2">            g110 *= norm0.w;
+</span></span></span><span class="line"><span class="cl"><span class="s2">            vec4 norm1 = taylorInvSqrt(vec4(dot(g001, g001), dot(g011, g011), dot(g101, g101), dot(g111, g111)));
+</span></span></span><span class="line"><span class="cl"><span class="s2">            g001 *= norm1.x;
+</span></span></span><span class="line"><span class="cl"><span class="s2">            g011 *= norm1.y;
+</span></span></span><span class="line"><span class="cl"><span class="s2">            g101 *= norm1.z;
+</span></span></span><span class="line"><span class="cl"><span class="s2">            g111 *= norm1.w;
+</span></span></span><span class="line"><span class="cl"><span class="s2">
+</span></span></span><span class="line"><span class="cl"><span class="s2">            float n000 = dot(g000, Pf0);
+</span></span></span><span class="line"><span class="cl"><span class="s2">            float n100 = dot(g100, vec3(Pf1.x, Pf0.yz));
+</span></span></span><span class="line"><span class="cl"><span class="s2">            float n010 = dot(g010, vec3(Pf0.x, Pf1.y, Pf0.z));
+</span></span></span><span class="line"><span class="cl"><span class="s2">            float n110 = dot(g110, vec3(Pf1.xy, Pf0.z));
+</span></span></span><span class="line"><span class="cl"><span class="s2">            float n001 = dot(g001, vec3(Pf0.xy, Pf1.z));
+</span></span></span><span class="line"><span class="cl"><span class="s2">            float n101 = dot(g101, vec3(Pf1.x, Pf0.y, Pf1.z));
+</span></span></span><span class="line"><span class="cl"><span class="s2">            float n011 = dot(g011, vec3(Pf0.x, Pf1.yz));
+</span></span></span><span class="line"><span class="cl"><span class="s2">            float n111 = dot(g111, Pf1);
+</span></span></span><span class="line"><span class="cl"><span class="s2">
+</span></span></span><span class="line"><span class="cl"><span class="s2">            vec3 fade_xyz = fade(Pf0);
+</span></span></span><span class="line"><span class="cl"><span class="s2">            vec4 n_z = mix(vec4(n000, n100, n010, n110), vec4(n001, n101, n011, n111), fade_xyz.z);
+</span></span></span><span class="line"><span class="cl"><span class="s2">            vec2 n_yz = mix(n_z.xy, n_z.zw, fade_xyz.y);
+</span></span></span><span class="line"><span class="cl"><span class="s2">            float n_xyz = mix(n_yz.x, n_yz.y, fade_xyz.x);
+</span></span></span><span class="line"><span class="cl"><span class="s2">            return 2.2 * n_xyz;
+</span></span></span><span class="line"><span class="cl"><span class="s2">        }
+</span></span></span><span class="line"><span class="cl"><span class="s2">    &#34;&#34;&#34;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="kd">func</span> <span class="nf">_get_code</span><span class="p">(</span><span class="n">input_vars</span><span class="p">,</span> <span class="n">output_vars</span><span class="p">,</span> <span class="n">mode</span><span class="p">,</span> <span class="n">type</span><span class="p">):</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="n">output_vars</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">+</span> <span class="s2">&#34; = cnoise(vec3((</span><span class="si">%s</span><span class="s2">.xy + </span><span class="si">%s</span><span class="s2">.xy) * </span><span class="si">%s</span><span class="s2">, </span><span class="si">%s</span><span class="s2">)) * 0.5 + 0.5;&#34;</span> <span class="o">%</span> <span class="p">[</span><span class="n">input_vars</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">input_vars</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">input_vars</span><span class="p">[</span><span class="mi">2</span><span class="p">],</span> <span class="n">input_vars</span><span class="p">[</span><span class="mi">3</span><span class="p">]]</span></span></span></code></pre></div></div>
+<p>The meaning behind this can be read in the docs as well but here&rsquo;s a description for each used method so you don&rsquo;t have to look it up yourself:</p>
+<figure><img
+    class="my-0 rounded-md"
+    loading="lazy"
+    decoding="async"
+    fetchpriority="auto"
+    alt="Visual Shader Node - What is what"
+    width="1280"
+    height="800"
+    src="/public/index.html/posts/contributing-to-godot-visual-shader-nodes/VisualShaderNodeAufbau_hu_871479fbd2fc791b.png"
+    srcset="/public/index.html/posts/contributing-to-godot-visual-shader-nodes/VisualShaderNodeAufbau_hu_871479fbd2fc791b.png 800w, /public/index.html/posts/contributing-to-godot-visual-shader-nodes/VisualShaderNodeAufbau.png 1280w"
+    sizes="(min-width: 768px) 50vw, 65vw"
+    data-zoom-src="/public/index.html/posts/contributing-to-godot-visual-shader-nodes/VisualShaderNodeAufbau.png"></figure>
+
+<h3 class="relative group"><code>@tool</code>
+    <div id="tool" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#tool" aria-label="Anchor">#</a>
+    </span>
+    
+</h3>
+<p>Let&rsquo;s this script run in the editor itself instead of only in the running game.</p>
+
+<h3 class="relative group"><code>VisualShaderNodePerlinNoise3D</code>
+    <div id="visualshadernodeperlinnoise3d" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#visualshadernodeperlinnoise3d" aria-label="Anchor">#</a>
+    </span>
+    
+</h3>
+<p>Creates a new class extending from <code>VisualShaderNodeCustom</code> via the <code>extends</code> keyboard in the prior line.</p>
+
+<h3 class="relative group"><code>_get_name()</code>
+    <div id="_get_name" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#_get_name" aria-label="Anchor">#</a>
+    </span>
+    
+</h3>
+<p>Sets the title of the Visual Shader Node.</p>
+
+<h3 class="relative group"><code>_get_description()</code>
+    <div id="_get_description" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#_get_description" aria-label="Anchor">#</a>
+    </span>
+    
+</h3>
+<p>Sets the description of the Visual Shader Node.</p>
+
+<h3 class="relative group"><code>_init()</code>
+    <div id="_init" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#_init" aria-label="Anchor">#</a>
+    </span>
+    
+</h3>
+<p>Sets default values for input ports.</p>
+
+<h3 class="relative group"><code>_get_return_icon_type()</code>
+    <div id="_get_return_icon_type" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#_get_return_icon_type" aria-label="Anchor">#</a>
+    </span>
+    
+</h3>
+<p>Sets the icon type of the Visual Shader Node in the <code>Add Node</code> dialogue of the Visual Shader editor.</p>
+
+<h3 class="relative group"><code>_get_input_port_count()</code>
+    <div id="_get_input_port_count" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#_get_input_port_count" aria-label="Anchor">#</a>
+    </span>
+    
+</h3>
+<p>Sets the number of input ports of the Visual Shader Node.</p>
+
+<h3 class="relative group"><code>_get_input_port_name()</code>
+    <div id="_get_input_port_name" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#_get_input_port_name" aria-label="Anchor">#</a>
+    </span>
+    
+</h3>
+<p>Sets the Strings for the input ports of the Visual Shader Node.</p>
+
+<h3 class="relative group"><code>_get_input_port_type()</code>
+    <div id="_get_input_port_type" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#_get_input_port_type" aria-label="Anchor">#</a>
+    </span>
+    
+</h3>
+<p>Sets the type for the input port.</p>
+
+<h3 class="relative group"><code>_get_output_port_count()</code>
+    <div id="_get_output_port_count" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#_get_output_port_count" aria-label="Anchor">#</a>
+    </span>
+    
+</h3>
+<p>Sets the number of output ports.</p>
+
+<h3 class="relative group"><code>_get_output_port_name()</code>
+    <div id="_get_output_port_name" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#_get_output_port_name" aria-label="Anchor">#</a>
+    </span>
+    
+</h3>
+<p>Sets the String(s) of the output Node(s).</p>
+
+<h3 class="relative group"><code>_get_output_port_type()</code>
+    <div id="_get_output_port_type" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#_get_output_port_type" aria-label="Anchor">#</a>
+    </span>
+    
+</h3>
+<p>Sets the type of the output port of the Node.</p>
+
+<h3 class="relative group"><code>_get_global_code()</code>
+    <div id="_get_global_code" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#_get_global_code" aria-label="Anchor">#</a>
+    </span>
+    
+</h3>
+<p>Sets the global code which is added at the top of the generated written shader file.</p>
+
+<h3 class="relative group"><code>_get_code()</code>
+    <div id="_get_code" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#_get_code" aria-label="Anchor">#</a>
+    </span>
+    
+</h3>
+<p>Sets the code which is added inside the <code>vertex</code>, <code>fragment</code> or other function stage of the shader.</p>
+
+<h2 class="relative group">How to add Visual Shader Nodes in C++
+    <div id="how-to-add-visual-shader-nodes-in-c" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#how-to-add-visual-shader-nodes-in-c" aria-label="Anchor">#</a>
+    </span>
+    
+</h2>
+<p>Now that we have established how the syntax works in GDScript, let&rsquo;s have a look at the C++ side. Later on, we will create a simple example Node: a Node that only returns the UVs of a Mesh.</p>
+<p>The files you need to change to create new Nodes are:</p>
+<ul>
+<li><code>scene/resources/visual_shader_nodes.cpp</code></li>
+<li><code>scene/resources/visual_shader_nodes.h</code></li>
+<li><code>scene/register_scene_types.cpp</code></li>
+<li><code>editor/plugins/visual_shader_editor_plugin.cpp</code></li>
+</ul>
+<p>Let&rsquo;s start with the header file:</p>
+
+<h3 class="relative group"><code>visual_shader_nodes.h</code>
+    <div id="visual_shader_nodesh" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#visual_shader_nodesh" aria-label="Anchor">#</a>
+    </span>
+    
+</h3>
+<p>In the header file we define the general structure of the methods we want to use. Since we are merely inheriting the <code>VisualShaderNode</code>, there is mostly just the same code as in the other Visual Shader Nodes. It can however get more complicated (but that is for later).</p>
+<p>If you scroll to the end of the file you will see either this or something similar:</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-cpp" data-lang="cpp"><span class="line"><span class="cl"><span class="p">...</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">class</span> <span class="nc">VisualShaderNodeRemap</span> <span class="o">:</span> <span class="k">public</span> <span class="n">VisualShaderNode</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">	<span class="n">GDCLASS</span><span class="p">(</span><span class="n">VisualShaderNodeRemap</span><span class="p">,</span> <span class="n">VisualShaderNode</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">public</span><span class="o">:</span>
+</span></span><span class="line"><span class="cl">	<span class="k">virtual</span> <span class="n">String</span> <span class="n">get_caption</span><span class="p">()</span> <span class="k">const</span> <span class="k">override</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">	<span class="k">virtual</span> <span class="kt">int</span> <span class="nf">get_input_port_count</span><span class="p">()</span> <span class="k">const</span> <span class="k">override</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">	<span class="k">virtual</span> <span class="n">PortType</span> <span class="nf">get_input_port_type</span><span class="p">(</span><span class="kt">int</span> <span class="n">p_port</span><span class="p">)</span> <span class="k">const</span> <span class="k">override</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">	<span class="k">virtual</span> <span class="n">String</span> <span class="nf">get_input_port_name</span><span class="p">(</span><span class="kt">int</span> <span class="n">p_port</span><span class="p">)</span> <span class="k">const</span> <span class="k">override</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">	<span class="k">virtual</span> <span class="kt">int</span> <span class="nf">get_output_port_count</span><span class="p">()</span> <span class="k">const</span> <span class="k">override</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">	<span class="k">virtual</span> <span class="n">PortType</span> <span class="nf">get_output_port_type</span><span class="p">(</span><span class="kt">int</span> <span class="n">p_port</span><span class="p">)</span> <span class="k">const</span> <span class="k">override</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">	<span class="k">virtual</span> <span class="n">String</span> <span class="nf">get_output_port_name</span><span class="p">(</span><span class="kt">int</span> <span class="n">p_port</span><span class="p">)</span> <span class="k">const</span> <span class="k">override</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">	<span class="k">virtual</span> <span class="n">String</span> <span class="nf">generate_code</span><span class="p">(</span><span class="n">Shader</span><span class="o">::</span><span class="n">Mode</span> <span class="n">p_mode</span><span class="p">,</span> <span class="n">VisualShader</span><span class="o">::</span><span class="n">Type</span> <span class="n">p_type</span><span class="p">,</span> <span class="kt">int</span> <span class="n">p_id</span><span class="p">,</span> <span class="k">const</span> <span class="n">String</span> <span class="o">*</span><span class="n">p_input_vars</span><span class="p">,</span> <span class="k">const</span> <span class="n">String</span> <span class="o">*</span><span class="n">p_output_vars</span><span class="p">,</span> <span class="kt">bool</span> <span class="n">p_for_preview</span> <span class="o">=</span> <span class="nb">false</span><span class="p">)</span> <span class="k">const</span> <span class="k">override</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">	<span class="n">VisualShaderNodeRemap</span><span class="p">();</span>
+</span></span><span class="line"><span class="cl"><span class="p">};</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="cp">#endif </span><span class="c1">// VISUAL_SHADER_NODES_H
+</span></span></span></code></pre></div></div>
+<p>This is the part I&rsquo;ve written for one my PRs for the Visual Shader system. You might recognize some functions from their GDScript equivalent and will notice that the differences are only limited to some typical C++ syntax keywords like <code>virtual</code>, <code>const</code> or <code>override</code>. But don&rsquo;t let these words intimidate you. Let&rsquo;s first have a detailed look at the unfamiliar methods:</p>
+
+<h4 class="relative group"><code>GDCLASS()</code>
+    <div id="gdclass" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#gdclass" aria-label="Anchor">#</a>
+    </span>
+    
+</h4>
+<p>This macro (C++ term for a sort-of function that let&rsquo;s you shorten code among other advantages) uses the underlying ClassDB system to create the class entry so Godot knows that this class exists.</p>
+
+<h4 class="relative group"><code>get_caption()</code>
+    <div id="get_caption" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#get_caption" aria-label="Anchor">#</a>
+    </span>
+    
+</h4>
+<p>Sets the title of the Visual Shader Node. C++ equivalent of <code>_get_name()</code>.</p>
+
+<h4 class="relative group"><code>VisualShaderNodeRemap()</code>
+    <div id="visualshadernoderemap" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#visualshadernoderemap" aria-label="Anchor">#</a>
+    </span>
+    
+</h4>
+<p>This is the constructor method of your class. In this method we will also set the default values just like in GDScript&rsquo;s <code>_init()</code> method.</p>
+
+<h3 class="relative group"><code>visual_shader_nodes.cpp</code>
+    <div id="visual_shader_nodescpp" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#visual_shader_nodescpp" aria-label="Anchor">#</a>
+    </span>
+    
+</h3>
+<p>The C++ part of the new Node is also built similarly to the GDScript side with some minor differences. Here is the code:</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-cpp" data-lang="cpp"><span class="line"><span class="cl"><span class="n">String</span> <span class="n">VisualShaderNodeRemap</span><span class="o">::</span><span class="n">get_caption</span><span class="p">()</span> <span class="k">const</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">	<span class="k">return</span> <span class="s">&#34;Remap&#34;</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="kt">int</span> <span class="n">VisualShaderNodeRemap</span><span class="o">::</span><span class="n">get_input_port_count</span><span class="p">()</span> <span class="k">const</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">	<span class="k">return</span> <span class="mi">5</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="n">VisualShaderNodeRemap</span><span class="o">::</span><span class="n">PortType</span> <span class="n">VisualShaderNodeRemap</span><span class="o">::</span><span class="n">get_input_port_type</span><span class="p">(</span><span class="kt">int</span> <span class="n">p_port</span><span class="p">)</span> <span class="k">const</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">	<span class="k">switch</span> <span class="p">(</span><span class="n">p_port</span><span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">		<span class="k">case</span> <span class="mi">0</span><span class="o">:</span>
+</span></span><span class="line"><span class="cl">			<span class="k">return</span> <span class="n">PORT_TYPE_SCALAR</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">		<span class="k">case</span> <span class="mi">1</span><span class="o">:</span>
+</span></span><span class="line"><span class="cl">			<span class="k">return</span> <span class="n">PORT_TYPE_SCALAR</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">		<span class="k">case</span> <span class="mi">2</span><span class="o">:</span>
+</span></span><span class="line"><span class="cl">			<span class="k">return</span> <span class="n">PORT_TYPE_SCALAR</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">		<span class="k">case</span> <span class="mi">3</span><span class="o">:</span>
+</span></span><span class="line"><span class="cl">			<span class="k">return</span> <span class="n">PORT_TYPE_SCALAR</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">		<span class="k">case</span> <span class="mi">4</span><span class="o">:</span>
+</span></span><span class="line"><span class="cl">			<span class="k">return</span> <span class="n">PORT_TYPE_SCALAR</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">		<span class="k">default</span><span class="o">:</span>
+</span></span><span class="line"><span class="cl">			<span class="k">break</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">	<span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">	<span class="k">return</span> <span class="n">PORT_TYPE_SCALAR</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="n">String</span> <span class="n">VisualShaderNodeRemap</span><span class="o">::</span><span class="n">get_input_port_name</span><span class="p">(</span><span class="kt">int</span> <span class="n">p_port</span><span class="p">)</span> <span class="k">const</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">	<span class="k">switch</span> <span class="p">(</span><span class="n">p_port</span><span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">		<span class="k">case</span> <span class="mi">0</span><span class="o">:</span>
+</span></span><span class="line"><span class="cl">			<span class="k">return</span> <span class="s">&#34;value&#34;</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">		<span class="k">case</span> <span class="mi">1</span><span class="o">:</span>
+</span></span><span class="line"><span class="cl">			<span class="k">return</span> <span class="s">&#34;input min&#34;</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">		<span class="k">case</span> <span class="mi">2</span><span class="o">:</span>
+</span></span><span class="line"><span class="cl">			<span class="k">return</span> <span class="s">&#34;input max&#34;</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">		<span class="k">case</span> <span class="mi">3</span><span class="o">:</span>
+</span></span><span class="line"><span class="cl">			<span class="k">return</span> <span class="s">&#34;output min&#34;</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">		<span class="k">case</span> <span class="mi">4</span><span class="o">:</span>
+</span></span><span class="line"><span class="cl">			<span class="k">return</span> <span class="s">&#34;output max&#34;</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">		<span class="k">default</span><span class="o">:</span>
+</span></span><span class="line"><span class="cl">			<span class="k">break</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">	<span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">	<span class="k">return</span> <span class="s">&#34;&#34;</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="kt">int</span> <span class="n">VisualShaderNodeRemap</span><span class="o">::</span><span class="n">get_output_port_count</span><span class="p">()</span> <span class="k">const</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">	<span class="k">return</span> <span class="mi">1</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="n">VisualShaderNodeRemap</span><span class="o">::</span><span class="n">PortType</span> <span class="n">VisualShaderNodeRemap</span><span class="o">::</span><span class="n">get_output_port_type</span><span class="p">(</span><span class="kt">int</span> <span class="n">p_port</span><span class="p">)</span> <span class="k">const</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">	<span class="k">return</span> <span class="n">PORT_TYPE_SCALAR</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="n">String</span> <span class="n">VisualShaderNodeRemap</span><span class="o">::</span><span class="n">get_output_port_name</span><span class="p">(</span><span class="kt">int</span> <span class="n">p_port</span><span class="p">)</span> <span class="k">const</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">	<span class="k">return</span> <span class="s">&#34;value&#34;</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="n">String</span> <span class="n">VisualShaderNodeRemap</span><span class="o">::</span><span class="n">generate_code</span><span class="p">(</span><span class="n">Shader</span><span class="o">::</span><span class="n">Mode</span> <span class="n">p_mode</span><span class="p">,</span> <span class="n">VisualShader</span><span class="o">::</span><span class="n">Type</span> <span class="n">p_type</span><span class="p">,</span> <span class="kt">int</span> <span class="n">p_id</span><span class="p">,</span> <span class="k">const</span> <span class="n">String</span> <span class="o">*</span><span class="n">p_input_vars</span><span class="p">,</span> <span class="k">const</span> <span class="n">String</span> <span class="o">*</span><span class="n">p_output_vars</span><span class="p">,</span> <span class="kt">bool</span> <span class="n">p_for_preview</span><span class="p">)</span> <span class="k">const</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">	<span class="n">String</span> <span class="n">code</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">	<span class="n">code</span> <span class="o">+=</span> <span class="s">&#34;	{</span><span class="se">\n</span><span class="s">&#34;</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">	<span class="n">code</span> <span class="o">+=</span> <span class="n">vformat</span><span class="p">(</span><span class="s">&#34;		float __input_range = %s - %s;</span><span class="se">\n</span><span class="s">&#34;</span><span class="p">,</span> <span class="n">p_input_vars</span><span class="p">[</span><span class="mi">2</span><span class="p">],</span> <span class="n">p_input_vars</span><span class="p">[</span><span class="mi">1</span><span class="p">]);</span>
+</span></span><span class="line"><span class="cl">	<span class="n">code</span> <span class="o">+=</span> <span class="n">vformat</span><span class="p">(</span><span class="s">&#34;		float __output_range = %s - %s;</span><span class="se">\n</span><span class="s">&#34;</span><span class="p">,</span> <span class="n">p_input_vars</span><span class="p">[</span><span class="mi">4</span><span class="p">],</span> <span class="n">p_input_vars</span><span class="p">[</span><span class="mi">3</span><span class="p">]);</span>
+</span></span><span class="line"><span class="cl">	<span class="n">code</span> <span class="o">+=</span> <span class="n">vformat</span><span class="p">(</span><span class="s">&#34;		%s = %s + __output_range * ((%s - %s) / __input_range);</span><span class="se">\n</span><span class="s">&#34;</span><span class="p">,</span> <span class="n">p_output_vars</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">p_input_vars</span><span class="p">[</span><span class="mi">3</span><span class="p">],</span> <span class="n">p_input_vars</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">p_input_vars</span><span class="p">[</span><span class="mi">1</span><span class="p">]);</span>
+</span></span><span class="line"><span class="cl">	<span class="n">code</span> <span class="o">+=</span> <span class="s">&#34;	}</span><span class="se">\n</span><span class="s">&#34;</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">	<span class="k">return</span> <span class="n">code</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="n">VisualShaderNodeRemap</span><span class="o">::</span><span class="n">VisualShaderNodeRemap</span><span class="p">()</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">	<span class="n">set_input_port_default_value</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">	<span class="n">set_input_port_default_value</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">	<span class="n">set_input_port_default_value</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">	<span class="n">set_input_port_default_value</span><span class="p">(</span><span class="mi">4</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">	<span class="n">simple_decl</span> <span class="o">=</span> <span class="nb">false</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div></div>
+<p>In the first method we set the title String for the node. Here, we call it <code>Remap</code>. Notice how you write the syntax for methods in C++:</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-cpp" data-lang="cpp"><span class="line"><span class="cl"><span class="n">ReturnType</span> <span class="n">ClassName</span><span class="o">::</span><span class="n">MethodName</span><span class="p">()</span> <span class="n">additionalKeyword</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div></div>
+<p>The <code>const</code> keyword in the context of a class method means that the object it is called upon doesn&rsquo;t change. Just like this, we also write the <code>get_input_port_count()</code> method but with an <code>int</code> as a return type. The <code>override</code> keyword can be used on virtual functions to - as the name suggests - override their behaviour and functionality. The base function has to be virtual first.</p>
+<p>In the third method <code>get_input_port_type()</code> we encounter the parameter <code>int p_port</code>. In the Godot source code you will encounter more examples of this type of function parameter namings. With this, it is easier to spot which is in fact a parameter variable passed down and which isn&rsquo;t. This comes in handy when there is more complex functionality programmed into a function.</p>
+<p>The return values here are just like in GDScript e.g. <code>PORT_TYPE_SCALAR</code> and <code>PORT_TYPE_VECTOR_3D</code>. Other than also having a differnt keyword for switch statements (<code>switch</code> in C++ and <code>match</code> in GDScript), you have to return a default value in C++ outside of the switch statement.</p>
+<p>Every method after that except <code>generate_code()</code> and <code>VisualShaderNodeRemap()</code> falls under the already described rules so I won&rsquo;t go into them anymore.</p>
+<p>Now for the <code>generate_code</code> method:
+Notice how many parameters there are:</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">Shader::Mode p_mode, VisualShader::Type p_type, int p_id, const String *p_input_vars, const String *p_output_vars, bool p_for_preview</span></span></code></pre></div></div>
+<p>You CAN use them but don&rsquo;t have to. They enable you to write more complex shader code depending on many factors. As this method&rsquo;s name suggests, it generates the underlying shader code for the Visual Shader Node. For instance the shader code can be completely different between a CanvasItem Shader and a Spatial Shader. But having to write two different kind of variants would be cumbersome and some repeated lines of code.</p>
+<p><code>Shader::Mode</code> is the Shader type so for instance Spatial or CanvasItem Shader. <code>VisualShader::Type</code> is the specific Shader stage e.g. the <code>vertex()</code> or <code>fragment()</code> function. The <code>p_id</code> is the ID of the Node itself. This is hardly/never used as far as I know. The pointers for the input variables and output variables are used to format the Strings and fill in the values. The <code>p_for_preview</code> sets which output is used for previewing. The standard behaviour is that it picks the first output.</p>
+<p>The body of the method creates a String called <code>code</code> and then uses the <code>vformat()</code> function to fill the values of the input variables and output variables into the String.</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-cpp" data-lang="cpp"><span class="line"><span class="cl"><span class="n">String</span> <span class="n">code</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="n">code</span> <span class="o">+=</span> <span class="s">&#34;	{</span><span class="se">\n</span><span class="s">&#34;</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="n">code</span> <span class="o">+=</span> <span class="n">vformat</span><span class="p">(</span><span class="s">&#34;		float __input_range = %s - %s;</span><span class="se">\n</span><span class="s">&#34;</span><span class="p">,</span> <span class="n">p_input_vars</span><span class="p">[</span><span class="mi">2</span><span class="p">],</span> <span class="n">p_input_vars</span><span class="p">[</span><span class="mi">1</span><span class="p">]);</span>
+</span></span><span class="line"><span class="cl"><span class="n">code</span> <span class="o">+=</span> <span class="n">vformat</span><span class="p">(</span><span class="s">&#34;		float __output_range = %s - %s;</span><span class="se">\n</span><span class="s">&#34;</span><span class="p">,</span> <span class="n">p_input_vars</span><span class="p">[</span><span class="mi">4</span><span class="p">],</span> <span class="n">p_input_vars</span><span class="p">[</span><span class="mi">3</span><span class="p">]);</span>
+</span></span><span class="line"><span class="cl"><span class="n">code</span> <span class="o">+=</span> <span class="n">vformat</span><span class="p">(</span><span class="s">&#34;		%s = %s + __output_range * ((%s - %s) / __input_range);</span><span class="se">\n</span><span class="s">&#34;</span><span class="p">,</span> <span class="n">p_output_vars</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">p_input_vars</span><span class="p">[</span><span class="mi">3</span><span class="p">],</span> <span class="n">p_input_vars</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">p_input_vars</span><span class="p">[</span><span class="mi">1</span><span class="p">]);</span>
+</span></span><span class="line"><span class="cl"><span class="n">code</span> <span class="o">+=</span> <span class="s">&#34;	}</span><span class="se">\n</span><span class="s">&#34;</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="k">return</span> <span class="n">code</span><span class="p">;</span></span></span></code></pre></div></div>
+<p>To write the shader content to the String we write each line as a seperate String embedded in the <code>vformat</code> function and add this String to the <code>code</code> String.</p>
+<p>The syntax for the <code>vformat</code> function is as follows:</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-cpp" data-lang="cpp"><span class="line"><span class="cl"><span class="n">vformat</span><span class="p">(</span><span class="s">&#34;		%s&#34;</span><span class="p">,</span> <span class="n">Variable</span><span class="p">);</span></span></span></code></pre></div></div>
+<p>The <code>%s</code> sets the space where the variable is supposed to be pasted in. If there are several <code>%s</code> present, the order of the additional parameters behind the String is parsed through for each item to be replaced.</p>
+<blockquote><p>&#x1f4dd; To prevent variable conflicts in the generated shader file we put <code>{ }</code> around the Node&rsquo;s Shader String.</p>
+</blockquote><p>After we write each line, we <code>return</code> the String back.</p>
+<p>Now for the <code>VisualShaderNodeRemap</code> method there is not much to say except that you can set the default input values. The boolean <code>simple_decl</code> can be set for simple Nodes that only need one line of code. It can be set optionally.</p>
+<blockquote><p>&#x1f4dd; If you use it, you don&rsquo;t need to put <code>{}</code> around your shader code then (see the example below).</p>
+</blockquote>
+<h3 class="relative group"><code>register_scene_types.cpp</code>
+    <div id="register_scene_typescpp" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#register_scene_typescpp" aria-label="Anchor">#</a>
+    </span>
+    
+</h3>
+<p>The file itself is gigantic so search for <code>Remap</code> to find a line like this:</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-cpp" data-lang="cpp"><span class="line"><span class="cl"><span class="n">GDREGISTER_CLASS</span><span class="p">(</span><span class="n">VisualShaderNodeRemap</span><span class="p">);</span></span></span></code></pre></div></div>
+<p>This method registers your class so you can use it in GDScript and built on top of it (if you so choose).</p>
+
+<h3 class="relative group"><code>visual_shader_editor_plugin.cpp</code>
+    <div id="visual_shader_editor_plugincpp" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#visual_shader_editor_plugincpp" aria-label="Anchor">#</a>
+    </span>
+    
+</h3>
+<p>This file is also huge so search this time for <code>VisualShaderNodeRemap</code> to find a line like this:</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-cpp" data-lang="cpp"><span class="line"><span class="cl"><span class="n">add_options</span><span class="p">.</span><span class="n">push_back</span><span class="p">(</span><span class="n">AddOption</span><span class="p">(</span><span class="s">&#34;Remap&#34;</span><span class="p">,</span> <span class="s">&#34;Utility&#34;</span><span class="p">,</span> <span class="s">&#34;VisualShaderNodeRemap&#34;</span><span class="p">,</span> <span class="n">TTR</span><span class="p">(</span><span class="s">&#34;Remaps a given input from the input range to the output range.&#34;</span><span class="p">),</span> <span class="p">{},</span> <span class="n">VisualShaderNode</span><span class="o">::</span><span class="n">PORT_TYPE_SCALAR</span><span class="p">));</span></span></span></code></pre></div></div>
+<p>This function adds the details about the correct category of the Node, the class it uses, the documentation String which is being shown if you search in the Editor Docs (<kbd>F1</kbd>). If you have specific variants of your Node that changes depending on a dropdown, you set the option variable inside the <code>{}</code>. An example for this is the <code>UVFunc</code> Node:</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-cpp" data-lang="cpp"><span class="line"><span class="cl"><span class="n">add_options</span><span class="p">.</span><span class="n">push_back</span><span class="p">(</span><span class="n">AddOption</span><span class="p">(</span><span class="s">&#34;UVPanning&#34;</span><span class="p">,</span> <span class="s">&#34;Textures/Functions&#34;</span><span class="p">,</span> <span class="s">&#34;VisualShaderNodeUVFunc&#34;</span><span class="p">,</span> <span class="n">TTR</span><span class="p">(</span><span class="s">&#34;Apply panning function on texture coordinates.&#34;</span><span class="p">),</span> <span class="p">{</span> <span class="n">VisualShaderNodeUVFunc</span><span class="o">::</span><span class="n">FUNC_PANNING</span> <span class="p">},</span> <span class="n">VisualShaderNode</span><span class="o">::</span><span class="n">PORT_TYPE_VECTOR_2D</span><span class="p">));</span>
+</span></span><span class="line"><span class="cl"><span class="n">add_options</span><span class="p">.</span><span class="n">push_back</span><span class="p">(</span><span class="n">AddOption</span><span class="p">(</span><span class="s">&#34;UVScaling&#34;</span><span class="p">,</span> <span class="s">&#34;Textures/Functions&#34;</span><span class="p">,</span> <span class="s">&#34;VisualShaderNodeUVFunc&#34;</span><span class="p">,</span> <span class="n">TTR</span><span class="p">(</span><span class="s">&#34;Apply scaling function on texture coordinates.&#34;</span><span class="p">),</span> <span class="p">{</span> <span class="n">VisualShaderNodeUVFunc</span><span class="o">::</span><span class="n">FUNC_SCALING</span> <span class="p">},</span> <span class="n">VisualShaderNode</span><span class="o">::</span><span class="n">PORT_TYPE_VECTOR_2D</span><span class="p">));</span></span></span></code></pre></div></div>
+<p>This is it for the basics. Now let us write our very own Visual Shader Node to apply the knowledge we gathered. Let&rsquo;s keep it simple and write a Node that just returns the UVs. We will call it <code>TutorialUV</code> and put it in the category <code>Tutorial/UV</code>.</p>
+<p>Here is the code for it:</p>
+
+<h4 class="relative group">visual_shader_nodes.cpp
+    <div id="visual_shader_nodescpp-1" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#visual_shader_nodescpp-1" aria-label="Anchor">#</a>
+    </span>
+    
+</h4>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-cpp" data-lang="cpp"><span class="line"><span class="cl"><span class="n">String</span> <span class="n">VisualShaderNodeTutorialUV</span><span class="o">::</span><span class="n">get_caption</span><span class="p">()</span> <span class="k">const</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">	<span class="k">return</span> <span class="s">&#34;TutorialUV&#34;</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="kt">int</span> <span class="n">VisualShaderNodeTutorialUV</span><span class="o">::</span><span class="n">get_input_port_count</span><span class="p">()</span> <span class="k">const</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">	<span class="k">return</span> <span class="mi">0</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="n">VisualShaderNodeTutorialUV</span><span class="o">::</span><span class="n">PortType</span> <span class="n">VisualShaderNodeTutorialUV</span><span class="o">::</span><span class="n">get_input_port_type</span><span class="p">(</span><span class="kt">int</span> <span class="n">p_port</span><span class="p">)</span> <span class="k">const</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">	<span class="k">return</span> <span class="n">PORT_TYPE_SCALAR</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="n">String</span> <span class="n">VisualShaderNodeTutorialUV</span><span class="o">::</span><span class="n">get_input_port_name</span><span class="p">(</span><span class="kt">int</span> <span class="n">p_port</span><span class="p">)</span> <span class="k">const</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">	<span class="k">return</span> <span class="s">&#34;&#34;</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="kt">int</span> <span class="n">VisualShaderNodeTutorialUV</span><span class="o">::</span><span class="n">get_output_port_count</span><span class="p">()</span> <span class="k">const</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">	<span class="k">return</span> <span class="mi">1</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="n">VisualShaderNodeTutorialUV</span><span class="o">::</span><span class="n">PortType</span> <span class="n">VisualShaderNodeTutorialUV</span><span class="o">::</span><span class="n">get_output_port_type</span><span class="p">(</span><span class="kt">int</span> <span class="n">p_port</span><span class="p">)</span> <span class="k">const</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">	<span class="k">return</span> <span class="n">PORT_TYPE_VECTOR_2D</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="n">String</span> <span class="n">VisualShaderNodeTutorialUV</span><span class="o">::</span><span class="n">get_output_port_name</span><span class="p">(</span><span class="kt">int</span> <span class="n">p_port</span><span class="p">)</span> <span class="k">const</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">	<span class="k">return</span> <span class="s">&#34;TutorialUV&#34;</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="n">String</span> <span class="n">VisualShaderNodeTutorialUV</span><span class="o">::</span><span class="n">generate_code</span><span class="p">(</span><span class="n">Shader</span><span class="o">::</span><span class="n">Mode</span> <span class="n">p_mode</span><span class="p">,</span> <span class="n">VisualShader</span><span class="o">::</span><span class="n">Type</span> <span class="n">p_type</span><span class="p">,</span> <span class="kt">int</span> <span class="n">p_id</span><span class="p">,</span> <span class="k">const</span> <span class="n">String</span> <span class="o">*</span><span class="n">p_input_vars</span><span class="p">,</span> <span class="k">const</span> <span class="n">String</span> <span class="o">*</span><span class="n">p_output_vars</span><span class="p">,</span> <span class="kt">bool</span> <span class="n">p_for_preview</span><span class="p">)</span> <span class="k">const</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">	<span class="n">String</span> <span class="n">code</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">	<span class="n">code</span> <span class="o">+=</span> <span class="n">vformat</span><span class="p">(</span><span class="s">&#34;		%s = UV;</span><span class="se">\n</span><span class="s">&#34;</span><span class="p">,</span> <span class="n">p_output_vars</span><span class="p">[</span><span class="mi">0</span><span class="p">]);</span>
+</span></span><span class="line"><span class="cl">	<span class="k">return</span> <span class="n">code</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="n">VisualShaderNodeTutorialUV</span><span class="o">::</span><span class="n">VisualShaderNodeTutorialUV</span><span class="p">()</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">	<span class="n">simple_decl</span> <span class="o">=</span> <span class="nb">true</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div></div>
+
+<h4 class="relative group">visual_shader_nodes.h
+    <div id="visual_shader_nodesh-1" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#visual_shader_nodesh-1" aria-label="Anchor">#</a>
+    </span>
+    
+</h4>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-cpp" data-lang="cpp"><span class="line"><span class="cl"><span class="k">class</span> <span class="nc">VisualShaderNodeTutorialUV</span> <span class="o">:</span> <span class="k">public</span> <span class="n">VisualShaderNode</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">	<span class="n">GDCLASS</span><span class="p">(</span><span class="n">VisualShaderNodeTutorialUV</span><span class="p">,</span> <span class="n">VisualShaderNode</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">public</span><span class="o">:</span>
+</span></span><span class="line"><span class="cl">	<span class="k">virtual</span> <span class="n">String</span> <span class="n">get_caption</span><span class="p">()</span> <span class="k">const</span> <span class="k">override</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">	<span class="k">virtual</span> <span class="kt">int</span> <span class="nf">get_input_port_count</span><span class="p">()</span> <span class="k">const</span> <span class="k">override</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">	<span class="k">virtual</span> <span class="n">PortType</span> <span class="nf">get_input_port_type</span><span class="p">(</span><span class="kt">int</span> <span class="n">p_port</span><span class="p">)</span> <span class="k">const</span> <span class="k">override</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">	<span class="k">virtual</span> <span class="n">String</span> <span class="nf">get_input_port_name</span><span class="p">(</span><span class="kt">int</span> <span class="n">p_port</span><span class="p">)</span> <span class="k">const</span> <span class="k">override</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">	<span class="k">virtual</span> <span class="kt">int</span> <span class="nf">get_output_port_count</span><span class="p">()</span> <span class="k">const</span> <span class="k">override</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">	<span class="k">virtual</span> <span class="n">PortType</span> <span class="nf">get_output_port_type</span><span class="p">(</span><span class="kt">int</span> <span class="n">p_port</span><span class="p">)</span> <span class="k">const</span> <span class="k">override</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">	<span class="k">virtual</span> <span class="n">String</span> <span class="nf">get_output_port_name</span><span class="p">(</span><span class="kt">int</span> <span class="n">p_port</span><span class="p">)</span> <span class="k">const</span> <span class="k">override</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">	<span class="k">virtual</span> <span class="n">String</span> <span class="nf">generate_code</span><span class="p">(</span><span class="n">Shader</span><span class="o">::</span><span class="n">Mode</span> <span class="n">p_mode</span><span class="p">,</span> <span class="n">VisualShader</span><span class="o">::</span><span class="n">Type</span> <span class="n">p_type</span><span class="p">,</span> <span class="kt">int</span> <span class="n">p_id</span><span class="p">,</span> <span class="k">const</span> <span class="n">String</span> <span class="o">*</span><span class="n">p_input_vars</span><span class="p">,</span> <span class="k">const</span> <span class="n">String</span> <span class="o">*</span><span class="n">p_output_vars</span><span class="p">,</span> <span class="kt">bool</span> <span class="n">p_for_preview</span> <span class="o">=</span> <span class="nb">false</span><span class="p">)</span> <span class="k">const</span> <span class="k">override</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">	<span class="n">VisualShaderNodeTutorialUV</span><span class="p">();</span>
+</span></span><span class="line"><span class="cl"><span class="p">};</span></span></span></code></pre></div></div>
+
+<h4 class="relative group">register_scene_types.cpp
+    <div id="register_scene_typescpp-1" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#register_scene_typescpp-1" aria-label="Anchor">#</a>
+    </span>
+    
+</h4>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-cpp" data-lang="cpp"><span class="line"><span class="cl"><span class="n">GDREGISTER_CLASS</span><span class="p">(</span><span class="n">VisualShaderNodeRemap</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl"><span class="n">GDREGISTER_CLASS</span><span class="p">(</span><span class="n">VisualShaderNodeTutorialUV</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl"><span class="n">GDREGISTER_ABSTRACT_CLASS</span><span class="p">(</span><span class="n">VisualShaderNodeVarying</span><span class="p">);</span></span></span></code></pre></div></div>
+
+<h4 class="relative group">visual_shader_editor_plugin.cpp
+    <div id="visual_shader_editor_plugincpp-1" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#visual_shader_editor_plugincpp-1" aria-label="Anchor">#</a>
+    </span>
+    
+</h4>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-cpp" data-lang="cpp"><span class="line"><span class="cl"><span class="n">add_options</span><span class="p">.</span><span class="n">push_back</span><span class="p">(</span><span class="n">AddOption</span><span class="p">(</span><span class="s">&#34;TutorialUV&#34;</span><span class="p">,</span> <span class="s">&#34;Tutorial/UV&#34;</span><span class="p">,</span> <span class="s">&#34;VisualShaderNodeTutorialUV&#34;</span><span class="p">,</span> <span class="n">TTR</span><span class="p">(</span><span class="s">&#34;This is a tutorial UV node to explain how to contribute to Godot&#39;s Visual Shader system.&#34;</span><span class="p">),</span> <span class="p">{},</span> <span class="n">VisualShaderNode</span><span class="o">::</span><span class="n">PORT_TYPE_VECTOR_2D</span><span class="p">,</span> <span class="n">TYPE_FLAGS_FRAGMENT</span><span class="p">,</span> <span class="n">Shader</span><span class="o">::</span><span class="n">MODE_SPATIAL</span><span class="p">));</span></span></span></code></pre></div></div>
+<blockquote><p>&#x1f4dd; If you need to know where exactly I put the snippets, you can check out the <a href="https://github.com/godotengine/godot/commit/3fc4d12a2d5f4cd2d8ae3fff9e33fd45fe8c7a08"  target="_blank" rel="noreferrer" data-new-tab-note="opens in a new tab">branch commit on GitHub</a>.</p>
+</blockquote>
+<h2 class="relative group">Compiling Godot from source
+    <div id="compiling-godot-from-source" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#compiling-godot-from-source" aria-label="Anchor">#</a>
+    </span>
+    
+</h2>
+<p>Before we can see the changes inside the editor we need to compile the Godot source code. To check how it is done for your Operating Systen (OS), please refer to the <a href="https://docs.godotengine.org/en/stable/contributing/development/compiling/index.html"  target="_blank" rel="noreferrer" data-new-tab-note="opens in a new tab">official documentation</a>.</p>
+<p>Since I am on Windows I will run</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-shell" data-lang="shell"><span class="line"><span class="cl">scons <span class="nv">platform</span><span class="o">=</span>windows</span></span></code></pre></div></div>
+<p>scons will automatically fill out details I haven&rsquo;t supplied such as the cores it will use (it will use <code>N-1</code>  of your available cores).</p>
+
+<h2 class="relative group">Using the custom Visual Shader Node
+    <div id="using-the-custom-visual-shader-node" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#using-the-custom-visual-shader-node" aria-label="Anchor">#</a>
+    </span>
+    
+</h2>
+<p>Now that we have everything done, let&rsquo;s see how it looks like in the editor:</p>
+<figure><img
+    class="my-0 rounded-md"
+    loading="lazy"
+    decoding="async"
+    fetchpriority="auto"
+    alt="Create Shader Node Dialogue showcasing the Tutorial UV Node"
+    width="362"
+    height="476"
+    src="/public/index.html/posts/contributing-to-godot-visual-shader-nodes/TutorialUVAddNodeDialogue.png"
+    srcset="/public/index.html/posts/contributing-to-godot-visual-shader-nodes/TutorialUVAddNodeDialogue.png 800w, /public/index.html/posts/contributing-to-godot-visual-shader-nodes/TutorialUVAddNodeDialogue.png 1280w"
+    sizes="(min-width: 768px) 50vw, 65vw"
+    data-zoom-src="/public/index.html/posts/contributing-to-godot-visual-shader-nodes/TutorialUVAddNodeDialogue.png"></figure>
+<figure><img
+    class="my-0 rounded-md"
+    loading="lazy"
+    decoding="async"
+    fetchpriority="auto"
+    alt="Tutorial UV Node showcase inside the editor by using it on an example mesh"
+    width="822"
+    height="772"
+    src="/public/index.html/posts/contributing-to-godot-visual-shader-nodes/TutorialUVShowcase_hu_7535eed67af27c4.png"
+    srcset="/public/index.html/posts/contributing-to-godot-visual-shader-nodes/TutorialUVShowcase_hu_7535eed67af27c4.png 800w, /public/index.html/posts/contributing-to-godot-visual-shader-nodes/TutorialUVShowcase.png 1280w"
+    sizes="(min-width: 768px) 50vw, 65vw"
+    data-zoom-src="/public/index.html/posts/contributing-to-godot-visual-shader-nodes/TutorialUVShowcase.png"></figure>
+<p><strong>That&rsquo;s it! Congratulations!✨✨✨ You just created your own core Visual Shader Node! You also had a little look at how the internal structure of the engine works.</strong></p>
+<p>If you liked this blog post, I would appreciate it if you can share it. In case you want to support my work you can support me on <a href="https://ko-fi.com/flamelizard"  target="_blank" rel="noreferrer" data-new-tab-note="opens in a new tab">Ko-Fi</a>.</p>
+
+          
+          
+          
+        </div>
+        
+        
+
+        
+
+        
+
+      </div>
+    </section>
+
+    
+    <footer class="pt-8 max-w-prose print:hidden">
+      
+  
+    
+    
+    
+    <div class="pt-8">
+      <hr class="border-dotted border-neutral-300 dark:border-neutral-600">
+      <div class="flex justify-between pt-3">
+        <span class="flex flex-col">
+          
+            <a
+              class="flex text-neutral-700 hover:text-primary-600 dark:text-neutral dark:hover:text-primary-400"
+              href="/public/index.html/posts/gdextension-how-to-write-your-first-extension/">
+              <span class="leading-6">
+                <span class="inline-block rtl:rotate-180">&larr;</span>&ensp;GDExtension - How to Write Your First Extension
+              </span>
+            </a>
+            
+              <span class="ms-6 mt-1 text-xs text-neutral-500 dark:text-neutral-400">
+                <time datetime="2022-11-28T00:00:00&#43;00:00">28 November 2022</time>
+              </span>
+            
+          
+        </span>
+        <span class="flex flex-col items-end">
+          
+            <a
+              class="flex text-right text-neutral-700 hover:text-primary-600 dark:text-neutral dark:hover:text-primary-400"
+              href="/public/index.html/posts/how-to-use-scons-with-cpp-package-managers/">
+              <span class="leading-6">
+                How to use the SCons build-system with C&#43;&#43; software package managers (vcpkg, conan)&ensp;<span class="inline-block rtl:rotate-180">&rarr;</span>
+              </span>
+            </a>
+            
+              <span class="me-6 mt-1 text-xs text-neutral-500 dark:text-neutral-400">
+                <time datetime="2025-02-16T00:00:00&#43;00:00">16 February 2025</time>
+              </span>
+            
+          
+        </span>
+      </div>
+    </div>
+  
+
+
+      
+
+    </footer>
+  </article>
+
+        
+
+
+  
+
+
+
+
+
+
+
+
+
+
+<div
+  id="scroll-to-top"
+  class="fixed bottom-6 end-6 z-50 transform translate-y-4 opacity-0 duration-200">
+  <a
+    href="#the-top"
+    class="pointer-events-auto flex h-12 w-12 items-center justify-center rounded-full bg-neutral/50 text-xl text-neutral-700 hover:text-primary-600 dark:bg-neutral-800/50 dark:text-neutral dark:hover:text-primary-400"
+    aria-label="Scroll to top"
+    title="Scroll to top">
+    &uarr;
+  </a>
+</div>
+
+      </main><footer id="site-footer" class="py-10 print:hidden">
+  
+  
+    
+      
+      
+        
+          
+          
+      
+      
+      
+      <nav aria-label="Footer menu" class="flex flex-row pb-4 text-base font-medium text-neutral-500 dark:text-neutral-400 ">
+        <ul class="flex list-none flex-col sm:flex-row">
+          
+            <li class=" flex mb-1 text-end sm:mb-0 sm:me-7 sm:last:me-0 ">
+              <a
+                class="decoration-primary-500 hover:underline hover:decoration-2 hover:underline-offset-2 flex items-center"
+                href="/public/index.html/legalnotice/"
+                title="Legal Notice">
+                
+                Legal Notice
+              </a>
+            </li>
+          
+            <li class=" flex mb-1 text-end sm:mb-0 sm:me-7 sm:last:me-0 ">
+              <a
+                class="decoration-primary-500 hover:underline hover:decoration-2 hover:underline-offset-2 flex items-center"
+                href="/public/index.html/privacypolicy/"
+                title="Privacy Policy">
+                
+                Privacy Policy
+              </a>
+            </li>
+          
+            <li class=" flex mb-1 text-end sm:mb-0 sm:me-7 sm:last:me-0 ">
+              <a
+                class="decoration-primary-500 hover:underline hover:decoration-2 hover:underline-offset-2 flex items-center"
+                href="/public/index.html/tags/"
+                title="Tags">
+                
+                Tags
+              </a>
+            </li>
+          
+            <li class=" flex mb-1 text-end sm:mb-0 sm:me-7 sm:last:me-0 ">
+              <a
+                class="decoration-primary-500 hover:underline hover:decoration-2 hover:underline-offset-2 flex items-center"
+                href=""
+                title="">
+                
+                
+              </a>
+            </li>
+          
+        </ul>
+      </nav>
+    
+  
+  <div class="flex items-center justify-between">
+    
+    
+      <p class="text-sm text-neutral-500 dark:text-neutral-400">
+          &copy;
+          2026
+          Patrick Exner
+      </p>
+    
+
+    
+    
+  </div>
+  
+  
+</footer>
+<div
+  id="search-wrapper"
+  role="dialog"
+  aria-modal="true"
+  aria-label="Search"
+  class="invisible fixed inset-0 flex h-screen w-screen cursor-default flex-col bg-neutral-500/50 p-4 backdrop-blur-sm dark:bg-neutral-900/50 sm:p-6 md:p-[10vh] lg:p-[12vh] z-500"
+  data-url="/public/index.html/">
+  <div
+    id="search-modal"
+    class="flex flex-col w-full max-w-3xl min-h-0 mx-auto border rounded-md shadow-lg top-20 border-neutral-200 bg-neutral dark:border-neutral-700 dark:bg-neutral-800">
+    <header class="relative z-10 flex items-center justify-between flex-none px-2">
+      <form class="flex items-center flex-auto min-w-0">
+        <div class="flex items-center justify-center w-8 h-8 text-neutral-400">
+          <span class="relative block icon"><svg aria-hidden="true" focusable="false" data-prefix="fas" data-icon="search" class="svg-inline--fa fa-search fa-w-16" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M505 442.7L405.3 343c-4.5-4.5-10.6-7-17-7H372c27.6-35.3 44-79.7 44-128C416 93.1 322.9 0 208 0S0 93.1 0 208s93.1 208 208 208c48.3 0 92.7-16.4 128-44v16.3c0 6.4 2.5 12.5 7 17l99.7 99.7c9.4 9.4 24.6 9.4 33.9 0l28.3-28.3c9.4-9.4 9.4-24.6.1-34zM208 336c-70.7 0-128-57.2-128-128 0-70.7 57.2-128 128-128 70.7 0 128 57.2 128 128 0 70.7-57.2 128-128 128z"/></svg>
+</span>
+        </div>
+        <input
+          type="search"
+          id="search-query"
+          aria-label="Search"
+          class="flex flex-auto h-12 mx-1 bg-transparent appearance-none focus:outline-dotted focus:outline-2 focus:outline-transparent"
+          placeholder="Search"
+          tabindex="0">
+      </form>
+      <button
+        id="close-search-button"
+        class="flex items-center justify-center w-8 h-8 text-neutral-700 hover:text-primary-600 dark:text-neutral dark:hover:text-primary-400"
+        title="Close (Esc)">
+        <span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><path fill="currentColor" d="M310.6 361.4c12.5 12.5 12.5 32.75 0 45.25C304.4 412.9 296.2 416 288 416s-16.38-3.125-22.62-9.375L160 301.3L54.63 406.6C48.38 412.9 40.19 416 32 416S15.63 412.9 9.375 406.6c-12.5-12.5-12.5-32.75 0-45.25l105.4-105.4L9.375 150.6c-12.5-12.5-12.5-32.75 0-45.25s32.75-12.5 45.25 0L160 210.8l105.4-105.4c12.5-12.5 32.75-12.5 45.25 0s12.5 32.75 0 45.25l-105.4 105.4L310.6 361.4z"/></svg>
+</span>
+      </button>
+    </header>
+    <section class="flex-auto px-2 overflow-auto">
+      <ul id="search-results">
+        
+      </ul>
+    </section>
+  </div>
+</div>
+
+    </div>
+    
+    
+  </body>
+  
+  
+</html>

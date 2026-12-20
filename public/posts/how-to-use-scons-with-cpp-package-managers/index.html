@@ -1,0 +1,2417 @@
+<!doctype html>
+<html
+  lang="en"
+  dir="ltr"
+  class="scroll-smooth"
+  data-default-appearance="dark"
+  data-auto-appearance="true"><head>
+  <meta charset="utf-8">
+  
+    <meta http-equiv="content-language" content="en">
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="X-UA-Compatible" content="ie=edge">
+  <meta name="theme-color">
+
+  
+  
+    
+    
+      <title>How to use the SCons build-system with C&#43;&#43; software package managers (vcpkg, conan) &middot; Patrick Exner</title>
+      <meta name="title" content="How to use the SCons build-system with C&#43;&#43; software package managers (vcpkg, conan) &middot; Patrick Exner">
+    
+  
+
+  
+  
+  
+  
+  
+    
+  
+    
+  
+    
+  
+  
+  
+    <meta name="keywords" content="GDExtension,C&#43;&#43;,">
+  
+  
+  
+  <link rel="canonical" href="https://paddy-exe.github.io/public/index.html/posts/how-to-use-scons-with-cpp-package-managers/">
+  
+  
+  
+
+  
+  
+    <meta name="author" content="Patrick Exner">
+  
+  
+    
+      
+        
+          <link href="https://bsky.app/profile/flamelizard.bsky.social" rel="me">
+        
+      
+    
+      
+        
+      
+    
+      
+        
+          <link href="https://github.com/paddy-exe" rel="me">
+        
+      
+    
+      
+        
+          <link href="https://flamelizard.itch.io/" rel="me">
+        
+      
+    
+      
+        
+          <link href="https://ko-fi.com/flamelizard" rel="me">
+        
+      
+    
+      
+        
+          <link href="https://www.linkedin.com/in/patrick-exner/" rel="me">
+        
+      
+    
+      
+        
+          <link href="https://x.com/patrick_exe" rel="me">
+        
+      
+    
+  
+
+  
+  <meta property="og:url" content="https://paddy-exe.github.io/public/index.html/posts/how-to-use-scons-with-cpp-package-managers/">
+	<meta property="og:site_name" content="Patrick Exner">
+	<meta property="og:title" content="How to use the SCons build-system with C&#43;&#43; software package managers (vcpkg, conan)">
+	<meta property="og:locale" content="en">
+	<meta property="og:type" content="article">
+		<meta property="article:section" content="posts">
+		<meta property="article:published_time" content="2025-02-16T00:00:00+00:00">
+		<meta property="article:modified_time" content="2025-02-16T00:00:00+00:00">
+		<meta property="article:tag" content="GDExtension">
+		<meta property="article:tag" content="C&#43;&#43;">
+		<meta property="og:image" content="https://paddy-exe.github.io/public/index.html/posts/how-to-use-scons-with-cpp-package-managers/featured.webp">
+
+  
+	<meta name="twitter:card" content="summary_large_image">
+	<meta name="twitter:image" content="https://paddy-exe.github.io/public/index.html/posts/how-to-use-scons-with-cpp-package-managers/featured.webp">
+	<meta name="twitter:title" content="How to use the SCons build-system with C&#43;&#43; software package managers (vcpkg, conan)">
+
+  
+  
+  
+  
+    
+      
+    
+  
+    
+  
+    
+  
+  
+
+  
+  
+  
+  
+  
+  
+
+  
+
+  
+  
+  
+  
+  
+  
+  
+  
+    
+  
+  
+  <link
+    type="text/css"
+    rel="stylesheet"
+    href="/public/index.html/css/main.bundle.min.4a5994c9cdf2eb78f5200dc210c44e7bb4cf25337ade060ad8e7374c10faa6396213a4e68363354429a1694521ee5045ca0bc208461f396280c5a5d140812701.css"
+    integrity="sha512-SlmUyc3y63j1IA3CEMROe7TPJTN63gYK2Oc3TBD6pjliE6Tmg2M1RCmhaUUh7lBFygvCCEYfOWKAxaXRQIEnAQ==">
+
+  
+  
+  <script
+    type="text/javascript"
+    src="/public/index.html/js/appearance.min.764f412f07ea715415e9123a5eb5f355429502d0b760146b9bcab854bc50829dee14488594acd935dfcdc6a0fe7e6d14d7bee914ebb9272b251aa238cb52c4dd.js"
+    integrity="sha512-dk9BLwfqcVQV6RI6XrXzVUKVAtC3YBRrm8q4VLxQgp3uFEiFlKzZNd/NxqD&#43;fm0U177pFOu5JyslGqI4y1LE3Q=="></script>
+  
+
+
+  
+  
+    
+    <script src="/public/index.html/js/a11y.min.7eeed9f7a6fe7c8aa3b999966484369eb1b5380455116fc15c2b407140f3c2e3b174fc00201797dba34e4d4013213736ae375c9bcf2d7ad1fadb224355d8d54d.js" integrity="sha512-fu7Z96b&#43;fIqjuZmWZIQ2nrG1OARVEW/BXCtAcUDzwuOxdPwAIBeX26NOTUATITc2rjdcm88tetH62yJDVdjVTQ=="></script>
+  
+  
+  
+  
+    
+    <script
+      type="text/javascript"
+      src="/public/index.html/js/zen-mode.min.9814dee9614d32aeb56239d118edfe20acd6231424f9b19c2dd48835038414130a5e946c0d1c9087d60e60e31840c9babfd217e3d4b95643dc8d651a71ccdf4a.js"
+      integrity="sha512-mBTe6WFNMq61YjnRGO3&#43;IKzWIxQk&#43;bGcLdSINQOEFBMKXpRsDRyQh9YOYOMYQMm6v9IX49S5VkPcjWUacczfSg=="></script>
+  
+  
+    
+    <script defer src="/public/index.html/lib/zoom/zoom.min.umd.a329835371a52b0bf6a58a0e657b1fe894b61fabada3736fb7780a7eaf202368322355c3d7968a6be777479547ec312f74e360a18754a20033bec26c7b5d940b.js" integrity="sha512-oymDU3GlKwv2pYoOZXsf6JS2H6uto3Nvt3gKfq8gI2gyI1XD15aKa&#43;d3R5VH7DEvdONgoYdUogAzvsJse12UCw=="></script>
+    
+    <script defer src="/public/index.html/js/medium-zoom.67b71ecf7eecce38673a92244d1ffd93edb5f1aeedd12e725d0f67fe901828fa3562f6a6d64ad290b36b7d7034b8ea16e63486d75d957bcf6a2732923e5d46e6.js" integrity="sha512-Z7cez37szjhnOpIkTR/9k&#43;218a7t0S5yXQ9n/pAYKPo1Yvam1krSkLNrfXA0uOoW5jSG112Ve89qJzKSPl1G5g=="></script>
+  
+  
+  
+  
+    
+    <script
+      type="text/javascript"
+      src="/public/index.html/js/reading-progress.min.5d84577898a2dc0e1ed36baf2acb508e94e0c0f59a7fdeef67c1aa264029d9a17ccaff47182411b19d9de2eec2d6ac67f610f61bd938aa18af177ed66030cff1.js"
+      integrity="sha512-XYRXeJii3A4e02uvKstQjpTgwPWaf97vZ8GqJkAp2aF8yv9HGCQRsZ2d4u7C1qxn9hD2G9k4qhivF37WYDDP8Q=="></script>
+  
+
+  
+  
+  
+    
+  
+  
+    
+    
+    
+  
+  
+    
+  
+  
+  
+  
+  
+  
+  
+    
+    <script
+      defer
+      type="text/javascript"
+      id="script-bundle"
+      src="/public/index.html/js/main.bundle.min.7810a200598c8caa86ea16a7e622006302b738d6fd86c9a8d36f3ac9efd15e6bfea947bfc2453535fa5c3770d4b838f39717f221cf8ae92bc18c244e19c8fe71.js"
+      integrity="sha512-eBCiAFmMjKqG6han5iIAYwK3ONb9hsmo0286ye/RXmv&#43;qUe/wkU1NfpcN3DUuDjzlxfyIc&#43;K6SvBjCROGcj&#43;cQ=="
+      data-copy="Copy"
+      data-copied="Copied"></script>
+  
+
+  
+  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+
+  
+
+  
+
+  
+
+  
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+    <link rel="apple-touch-icon" sizes="180x180" href="/public/index.html/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/public/index.html/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/public/index.html/favicon-16x16.png">
+    <link rel="manifest" href="/public/index.html/site.webmanifest">
+  
+
+  
+  <script type="application/ld+json">
+  [{
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "articleSection": "Posts",
+    "name": "How to use the SCons build-system with C\u002b\u002b software package managers (vcpkg, conan)",
+    "headline": "How to use the SCons build-system with C\u002b\u002b software package managers (vcpkg, conan)",
+    
+    "inLanguage": "en",
+    "url" : "https://paddy-exe.github.io/public/index.html/posts/how-to-use-scons-with-cpp-package-managers/",
+    "author" : {
+      "@type": "Person",
+      "name": "Patrick Exner",
+      "image": "https://paddy-exe.github.io/public/index.html/images/profilbild-circle-cutout.jpg",
+      "sameAs": ["https://bsky.app/profile/flamelizard.bsky.social", "https://github.com/paddy-exe", "https://flamelizard.itch.io/", "https://ko-fi.com/flamelizard", "https://www.linkedin.com/in/patrick-exner/", "https://x.com/patrick_exe"]
+    },
+    "copyrightYear": "2025",
+    "dateCreated": "2025-02-16T00:00:00\u002b00:00",
+    "datePublished": "2025-02-16T00:00:00\u002b00:00",
+    
+    "dateModified": "2025-02-16T00:00:00\u002b00:00",
+    
+    "keywords": ["GDExtension","C++"],
+    
+    "mainEntityOfPage": "https://paddy-exe.github.io/public/index.html/posts/how-to-use-scons-with-cpp-package-managers/",
+    "wordCount":  3391 
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [{
+            "@type": "ListItem",
+            "position":  1 ,
+            "name": "Posts",
+            "item": "https://paddy-exe.github.io/public/index.html/posts/"
+          },{
+        "@type": "ListItem",
+        "position":  2 ,
+        "name": "How to use the SCons build-system with C\u002b\u002b software package managers (vcpkg, conan)",
+        "item": "https://paddy-exe.github.io/public/index.html/posts/how-to-use-scons-with-cpp-package-managers/"
+      }
+    ]
+  }]
+  </script>
+
+
+
+  
+  
+    
+
+
+
+
+  
+
+  
+  
+
+  
+  
+
+  
+  
+</head>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  <body class="flex flex-col h-screen m-auto leading-7 max-w-7xl px-6 sm:px-14 md:px-24 lg:px-32 text-lg bg-neutral text-neutral-900 dark:bg-neutral-800 dark:text-neutral ">
+    <div id="the-top" class="absolute flex self-center">
+      <a
+        class="px-3 py-1 text-sm -translate-y-8 rounded-b-lg bg-primary-200 focus:translate-y-0 dark:bg-neutral-600"
+        href="#main-content">
+        <span class="font-bold text-primary-600 pe-2 dark:text-primary-400">&darr;</span>
+        Skip to main content
+      </a>
+    </div>
+    <header>
+      
+      
+        <div class="min-h-[148px]"></div>
+<div class="fixed top-0 inset-x-0 z-100">
+  <div
+    id="menu-blur"
+    class="absolute opacity-0 inset-x-0 top-0 h-full single_hero_background nozoom backdrop-blur-2xl shadow-2xl bg-neutral/25 dark:bg-neutral-800/25"></div>
+  <div class="relative m-auto leading-7 max-w-7xl px-6 sm:px-14 md:px-24 lg:px-32">
+    <div class="main-menu flex items-center w-full gap-2 p-1 pl-0">
+  
+  
+    <a href="/public/index.html/" class="text-base font-medium truncate min-w-0 shrink">
+      Patrick Exner
+    </a>
+  
+  <div class="flex items-center ms-auto">
+    <div class="hidden md:flex">
+      <nav aria-label="Main menu" class="flex items-center gap-x-5 h-12">
+  
+    
+      
+  
+    
+    
+    <a
+      href="/public/index.html/posts/"
+      
+      class="flex items-center bf-icon-color-hover"
+      aria-label="Posts"
+      title="Posts">
+      
+      
+        <span class="text-sm font-medium break-normal">
+          Posts
+        </span>
+      
+    </a>
+  
+
+    
+      
+  
+    
+    
+    <a
+      href="/public/index.html/portfolio/"
+      
+      class="flex items-center bf-icon-color-hover"
+      aria-label="Portfolio"
+      title="Portfolio">
+      
+        <span class="mr-1">
+          <span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><path fill="currentColor" d="M287.9 0C297.1 0 305.5 5.25 309.5 13.52L378.1 154.8L531.4 177.5C540.4 178.8 547.8 185.1 550.7 193.7C553.5 202.4 551.2 211.9 544.8 218.2L433.6 328.4L459.9 483.9C461.4 492.9 457.7 502.1 450.2 507.4C442.8 512.7 432.1 513.4 424.9 509.1L287.9 435.9L150.1 509.1C142.9 513.4 133.1 512.7 125.6 507.4C118.2 502.1 114.5 492.9 115.1 483.9L142.2 328.4L31.11 218.2C24.65 211.9 22.36 202.4 25.2 193.7C28.03 185.1 35.5 178.8 44.49 177.5L197.7 154.8L266.3 13.52C270.4 5.249 278.7 0 287.9 0L287.9 0zM287.9 78.95L235.4 187.2C231.9 194.3 225.1 199.3 217.3 200.5L98.98 217.9L184.9 303C190.4 308.5 192.9 316.4 191.6 324.1L171.4 443.7L276.6 387.5C283.7 383.7 292.2 383.7 299.2 387.5L404.4 443.7L384.2 324.1C382.9 316.4 385.5 308.5 391 303L476.9 217.9L358.6 200.5C350.7 199.3 343.9 194.3 340.5 187.2L287.9 78.95z"/></svg></span>
+        </span>
+      
+      
+        <span class="text-sm font-medium break-normal">
+          Portfolio
+        </span>
+      
+    </a>
+  
+
+    
+      
+  
+    
+    
+    <a
+      href="/public/index.html/about/"
+      
+      class="flex items-center bf-icon-color-hover"
+      aria-label="About"
+      title="About me">
+      
+      
+        <span class="text-sm font-medium break-normal">
+          About
+        </span>
+      
+    </a>
+  
+
+    
+      
+  
+    
+    
+    <a
+      href="mailto:freelance.patrick.exner@web.de"
+      
+      class="flex items-center bf-icon-color-hover"
+      aria-label="email"
+      title="">
+      
+        <span >
+          <span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M207.8 20.73c-93.45 18.32-168.7 93.66-187 187.1c-27.64 140.9 68.65 266.2 199.1 285.1c19.01 2.888 36.17-12.26 36.17-31.49l.0001-.6631c0-15.74-11.44-28.88-26.84-31.24c-84.35-12.98-149.2-86.13-149.2-174.2c0-102.9 88.61-185.5 193.4-175.4c91.54 8.869 158.6 91.25 158.6 183.2l0 16.16c0 22.09-17.94 40.05-40 40.05s-40.01-17.96-40.01-40.05v-120.1c0-8.847-7.161-16.02-16.01-16.02l-31.98 .0036c-7.299 0-13.2 4.992-15.12 11.68c-24.85-12.15-54.24-16.38-86.06-5.106c-38.75 13.73-68.12 48.91-73.72 89.64c-9.483 69.01 43.81 128 110.9 128c26.44 0 50.43-9.544 69.59-24.88c24 31.3 65.23 48.69 109.4 37.49C465.2 369.3 496 324.1 495.1 277.2V256.3C495.1 107.1 361.2-9.332 207.8 20.73zM239.1 304.3c-26.47 0-48-21.56-48-48.05s21.53-48.05 48-48.05s48 21.56 48 48.05S266.5 304.3 239.1 304.3z"/></svg>
+</span>
+        </span>
+      
+      
+    </a>
+  
+
+    
+      
+  
+    
+    
+    <a
+      href=""
+      
+      class="flex items-center bf-icon-color-hover"
+      
+      title="">
+      
+      
+    </a>
+  
+
+    
+  
+
+  
+
+  
+    <div class="flex items-center">
+  <button
+    id="desktop-a11y-toggle"
+    aria-label="Open accessibility panel"
+    aria-expanded="false"
+    type="button"
+    class="bf-icon-color-hover"
+    role="button"
+    aria-pressed="false">
+    <span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M0 256a256 256 0 1 1 512 0A256 256 0 1 1 0 256zm161.5-86.1c-12.2-5.2-26.3 .4-31.5 12.6s.4 26.3 12.6 31.5l11.9 5.1c17.3 7.4 35.2 12.9 53.6 16.3l0 50.1c0 4.3-.7 8.6-2.1 12.6l-28.7 86.1c-4.2 12.6 2.6 26.2 15.2 30.4s26.2-2.6 30.4-15.2l24.4-73.2c1.3-3.8 4.8-6.4 8.8-6.4s7.6 2.6 8.8 6.4l24.4 73.2c4.2 12.6 17.8 19.4 30.4 15.2s19.4-17.8 15.2-30.4l-28.7-86.1c-1.4-4.1-2.1-8.3-2.1-12.6l0-50.1c18.4-3.5 36.3-8.9 53.6-16.3l11.9-5.1c12.2-5.2 17.8-19.3 12.6-31.5s-19.3-17.8-31.5-12.6L338.7 175c-26.1 11.2-54.2 17-82.7 17s-56.5-5.8-82.7-17l-11.9-5.1zM256 160a40 40 0 1 0 0-80 40 40 0 1 0 0 80z"/></svg>
+</span>
+  </button>
+
+  <div id="desktop-a11y-overlay" class="fixed inset-0 hidden" style="z-index:9999;"></div>
+
+  <div
+    id="desktop-a11y-panel"
+    role="dialog"
+    aria-labelledby="desktop-a11y-panel-title"
+    class="a11y-panel-enter fixed hidden p-6 top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-80 rounded-lg shadow-xl bg-neutral-50 dark:bg-neutral-800 border border-neutral-300 dark:border-neutral-700"
+    style="min-width: 20rem; z-index:9999;">
+    <div class="flex items-center justify-between mb-6">
+      <h3
+        id="desktop-a11y-panel-title"
+        class="text-lg font-semibold text-neutral-900 dark:text-neutral-100">
+        Accessibility settings
+      </h3>
+      <button
+        id="desktop-a11y-close"
+        class="text-neutral-500 hover:text-neutral-700 dark:text-neutral-400 dark:hover:text-neutral-200"
+        aria-label="Close a11y panel">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+
+    <div class="space-y-5">
+      
+      
+      
+      
+        
+      
+      
+        
+      
+        <div class="flex items-center justify-between">
+          <label for="desktop-disable-blur" class="text-sm font-medium text-neutral-700 dark:text-neutral-300">
+            Disable blur
+          </label>
+          <div class="ios-toggle">
+            <input type="checkbox" id="desktop-disable-blur">
+          </div>
+        </div>
+        <div class="flex items-center justify-between">
+          <label for="desktop-disable-images" class="text-sm font-medium text-neutral-700 dark:text-neutral-300">
+            Disable background image
+          </label>
+          <div class="ios-toggle">
+            <input type="checkbox" id="desktop-disable-images">
+          </div>
+        </div>
+        <div class="flex items-center justify-between">
+          <label for="desktop-underline-links" class="text-sm font-medium text-neutral-700 dark:text-neutral-300">
+            Show link underline
+          </label>
+          <div class="ios-toggle">
+            <input type="checkbox" id="desktop-underline-links">
+          </div>
+        </div>
+        <div class="flex items-center justify-between">
+          <label for="desktop-zen-mode" class="text-sm font-medium text-neutral-700 dark:text-neutral-300">
+            Enable zen mode
+          </label>
+          <div class="ios-toggle">
+            <input type="checkbox" id="desktop-zen-mode">
+          </div>
+        </div>
+
+
+      <div class="flex items-center justify-between">
+        <label
+          for="desktop-font-size-select"
+          class="text-sm font-medium text-neutral-700 dark:text-neutral-300">
+          Font size
+        </label>
+        <select
+          id="desktop-font-size-select"
+          class="border rounded-lg px-3 py-1.5 pr-8 text-neutral-900 text-sm dark:bg-neutral-700 dark:text-neutral-200 focus:ring-primary-500 focus:border-primary-500">
+          
+          
+            <option value="default">default</option>
+          
+            <option value="12px">12px</option>
+          
+            <option value="14px">14px</option>
+          
+            <option value="16px">16px</option>
+          
+            <option value="18px">18px</option>
+          
+            <option value="20px">20px</option>
+          
+            <option value="22px">22px</option>
+          
+            <option value="24px">24px</option>
+          
+        </select>
+      </div>
+    </div>
+  </div>
+</div>
+
+  
+
+  
+    <div class="flex items-center">
+      <button
+        id="appearance-switcher"
+        aria-label="Switch to dark appearance"
+        type="button"
+        class="text-sm bf-icon-color-hover"
+        title="Switch to dark appearance">
+        <div class="flex items-center justify-center dark:hidden">
+          <span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M32 256c0-123.8 100.3-224 223.8-224c11.36 0 29.7 1.668 40.9 3.746c9.616 1.777 11.75 14.63 3.279 19.44C245 86.5 211.2 144.6 211.2 207.8c0 109.7 99.71 193 208.3 172.3c9.561-1.805 16.28 9.324 10.11 16.95C387.9 448.6 324.8 480 255.8 480C132.1 480 32 379.6 32 256z"/></svg>
+</span>
+        </div>
+        <div class="items-center justify-center hidden dark:flex">
+          <span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M256 159.1c-53.02 0-95.1 42.98-95.1 95.1S202.1 351.1 256 351.1s95.1-42.98 95.1-95.1S309 159.1 256 159.1zM509.3 347L446.1 255.1l63.15-91.01c6.332-9.125 1.104-21.74-9.826-23.72l-109-19.7l-19.7-109c-1.975-10.93-14.59-16.16-23.72-9.824L256 65.89L164.1 2.736c-9.125-6.332-21.74-1.107-23.72 9.824L121.6 121.6L12.56 141.3C1.633 143.2-3.596 155.9 2.736 164.1L65.89 256l-63.15 91.01c-6.332 9.125-1.105 21.74 9.824 23.72l109 19.7l19.7 109c1.975 10.93 14.59 16.16 23.72 9.824L256 446.1l91.01 63.15c9.127 6.334 21.75 1.107 23.72-9.822l19.7-109l109-19.7C510.4 368.8 515.6 356.1 509.3 347zM256 383.1c-70.69 0-127.1-57.31-127.1-127.1c0-70.69 57.31-127.1 127.1-127.1s127.1 57.3 127.1 127.1C383.1 326.7 326.7 383.1 256 383.1z"/></svg>
+</span>
+        </div>
+      </button>
+    </div>
+  
+
+  
+    <button
+      id="search-button"
+      aria-label="Search (/ or ⌘K)"
+      class="flex items-center gap-2 rounded-lg border bf-border-color bf-border-color-hover bg-neutral-100/50 px-2 py-1 text-sm text-neutral-500 transition-colors hover:text-primary-600 dark:bg-neutral-800/50 dark:text-neutral-400 dark:hover:text-primary-400"
+      title="Search (/ or ⌘K)">
+      <span class="relative block icon"><svg aria-hidden="true" focusable="false" data-prefix="fas" data-icon="search" class="svg-inline--fa fa-search fa-w-16" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M505 442.7L405.3 343c-4.5-4.5-10.6-7-17-7H372c27.6-35.3 44-79.7 44-128C416 93.1 322.9 0 208 0S0 93.1 0 208s93.1 208 208 208c48.3 0 92.7-16.4 128-44v16.3c0 6.4 2.5 12.5 7 17l99.7 99.7c9.4 9.4 24.6 9.4 33.9 0l28.3-28.3c9.4-9.4 9.4-24.6.1-34zM208 336c-70.7 0-128-57.2-128-128 0-70.7 57.2-128 128-128 70.7 0 128 57.2 128 128 0 70.7-57.2 128-128 128z"/></svg>
+</span>
+      <kbd
+        id="search-shortcut-hint"
+        class="pointer-events-none font-sans text-xs text-neutral-500 dark:text-neutral-400"
+        aria-hidden="true">
+        ⌘K
+      </kbd>
+    </button>
+  
+</nav>
+
+
+
+    </div>
+    <div class="flex md:hidden">
+      
+<div class="mobile-header-row relative flex items-center h-14 gap-4">
+  
+
+  
+    <button
+      id="appearance-switcher-mobile"
+      type="button"
+      aria-label="Switch to dark appearance"
+      title="Switch to dark appearance"
+      class="flex items-center justify-center text-neutral-900 hover:text-primary-600 dark:text-neutral-200 dark:hover:text-primary-400">
+      <div class="dark:hidden">
+        <span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M32 256c0-123.8 100.3-224 223.8-224c11.36 0 29.7 1.668 40.9 3.746c9.616 1.777 11.75 14.63 3.279 19.44C245 86.5 211.2 144.6 211.2 207.8c0 109.7 99.71 193 208.3 172.3c9.561-1.805 16.28 9.324 10.11 16.95C387.9 448.6 324.8 480 255.8 480C132.1 480 32 379.6 32 256z"/></svg>
+</span>
+      </div>
+      <div class="hidden dark:block">
+        <span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M256 159.1c-53.02 0-95.1 42.98-95.1 95.1S202.1 351.1 256 351.1s95.1-42.98 95.1-95.1S309 159.1 256 159.1zM509.3 347L446.1 255.1l63.15-91.01c6.332-9.125 1.104-21.74-9.826-23.72l-109-19.7l-19.7-109c-1.975-10.93-14.59-16.16-23.72-9.824L256 65.89L164.1 2.736c-9.125-6.332-21.74-1.107-23.72 9.824L121.6 121.6L12.56 141.3C1.633 143.2-3.596 155.9 2.736 164.1L65.89 256l-63.15 91.01c-6.332 9.125-1.105 21.74 9.824 23.72l109 19.7l19.7 109c1.975 10.93 14.59 16.16 23.72 9.824L256 446.1l91.01 63.15c9.127 6.334 21.75 1.107 23.72-9.822l19.7-109l109-19.7C510.4 368.8 515.6 356.1 509.3 347zM256 383.1c-70.69 0-127.1-57.31-127.1-127.1c0-70.69 57.31-127.1 127.1-127.1s127.1 57.3 127.1 127.1C383.1 326.7 326.7 383.1 256 383.1z"/></svg>
+</span>
+      </div>
+    </button>
+  
+
+  
+    <button
+      id="search-button-mobile"
+      aria-label="Search (/ or ⌘K)"
+      class="flex items-center justify-center bf-icon-color-hover"
+      title="Search (/ or ⌘K)">
+      <span class="relative block icon"><svg aria-hidden="true" focusable="false" data-prefix="fas" data-icon="search" class="svg-inline--fa fa-search fa-w-16" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M505 442.7L405.3 343c-4.5-4.5-10.6-7-17-7H372c27.6-35.3 44-79.7 44-128C416 93.1 322.9 0 208 0S0 93.1 0 208s93.1 208 208 208c48.3 0 92.7-16.4 128-44v16.3c0 6.4 2.5 12.5 7 17l99.7 99.7c9.4 9.4 24.6 9.4 33.9 0l28.3-28.3c9.4-9.4 9.4-24.6.1-34zM208 336c-70.7 0-128-57.2-128-128 0-70.7 57.2-128 128-128 70.7 0 128 57.2 128 128 0 70.7-57.2 128-128 128z"/></svg>
+</span>
+    </button>
+  
+
+  
+    <input type="checkbox" id="mobile-menu-toggle" autocomplete="off" class="hidden peer">
+    <label
+      for="mobile-menu-toggle"
+      tabindex="0"
+      role="button"
+      aria-expanded="false"
+      aria-controls="mobile-menu-dialog"
+      aria-label="Main menu"
+      class="flex items-center justify-center cursor-pointer bf-icon-color-hover">
+      <span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><path fill="currentColor" d="M0 96C0 78.33 14.33 64 32 64H416C433.7 64 448 78.33 448 96C448 113.7 433.7 128 416 128H32C14.33 128 0 113.7 0 96zM0 256C0 238.3 14.33 224 32 224H416C433.7 224 448 238.3 448 256C448 273.7 433.7 288 416 288H32C14.33 288 0 273.7 0 256zM416 448H32C14.33 448 0 433.7 0 416C0 398.3 14.33 384 32 384H416C433.7 384 448 398.3 448 416C448 433.7 433.7 448 416 448z"/></svg>
+</span>
+    </label>
+
+    <div
+      id="mobile-menu-dialog"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Main menu"
+      style="scrollbar-gutter: stable;"
+      class="z-50 invisible overflow-y-auto opacity-0 transition-[opacity,visibility] duration-300 peer-checked:visible peer-checked:opacity-100
+      
+        mobile-menu-style-dropdown absolute end-0 top-[calc(100%+0.75rem)] z-10 w-[min(22rem,calc(100vw-1.5rem))] rounded-2xl border border-neutral-200/80 bg-neutral/95 p-5 shadow-2xl shadow-neutral-900/20 dark:border-neutral-700/80 dark:bg-neutral-800/95
+      
+      ">
+      <label
+        for="mobile-menu-toggle"
+        tabindex="0"
+        role="button"
+        aria-expanded="false"
+        aria-controls="mobile-menu-dialog"
+        class="absolute end-3 top-3 h-10 w-10 rounded-xl flex items-center justify-center cursor-pointer select-none bf-icon-color-hover border bf-border-color bf-border-color-hover bg-neutral-50 dark:bg-neutral-900">
+        <span class="sr-only">Close menu</span>
+        <span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><path fill="currentColor" d="M310.6 361.4c12.5 12.5 12.5 32.75 0 45.25C304.4 412.9 296.2 416 288 416s-16.38-3.125-22.62-9.375L160 301.3L54.63 406.6C48.38 412.9 40.19 416 32 416S15.63 412.9 9.375 406.6c-12.5-12.5-12.5-32.75 0-45.25l105.4-105.4L9.375 150.6c-12.5-12.5-12.5-32.75 0-45.25s32.75-12.5 45.25 0L160 210.8l105.4-105.4c12.5-12.5 32.75-12.5 45.25 0s12.5 32.75 0 45.25l-105.4 105.4L310.6 361.4z"/></svg>
+</span>
+      </label>
+      <nav
+        aria-label="Mobile menu"
+        class="mt-10 space-y-3">
+        
+  
+    
+    <div class="px-2">
+      <div class="flex items-center gap-4">
+        
+        
+        <a
+          href="/public/index.html/posts/"
+          aria-label="Posts"
+          
+          class="flex grow items-center gap-4 group bf-icon-color-hover text-neutral-700 dark:text-neutral-200">
+          
+          <span title="Posts" class="text-2xl font-bold tracking-tight">
+            Posts
+          </span>
+        </a>
+        
+      </div>
+
+      
+    </div>
+  
+    
+    <div class="px-2">
+      <div class="flex items-center gap-4">
+        
+        
+        <a
+          href="/public/index.html/portfolio/"
+          aria-label="Portfolio"
+          
+          class="flex grow items-center gap-4 group bf-icon-color-hover text-neutral-700 dark:text-neutral-200">
+          
+            <span class="flex items-center justify-center h-8 w-8 text-2xl">
+              <span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><path fill="currentColor" d="M287.9 0C297.1 0 305.5 5.25 309.5 13.52L378.1 154.8L531.4 177.5C540.4 178.8 547.8 185.1 550.7 193.7C553.5 202.4 551.2 211.9 544.8 218.2L433.6 328.4L459.9 483.9C461.4 492.9 457.7 502.1 450.2 507.4C442.8 512.7 432.1 513.4 424.9 509.1L287.9 435.9L150.1 509.1C142.9 513.4 133.1 512.7 125.6 507.4C118.2 502.1 114.5 492.9 115.1 483.9L142.2 328.4L31.11 218.2C24.65 211.9 22.36 202.4 25.2 193.7C28.03 185.1 35.5 178.8 44.49 177.5L197.7 154.8L266.3 13.52C270.4 5.249 278.7 0 287.9 0L287.9 0zM287.9 78.95L235.4 187.2C231.9 194.3 225.1 199.3 217.3 200.5L98.98 217.9L184.9 303C190.4 308.5 192.9 316.4 191.6 324.1L171.4 443.7L276.6 387.5C283.7 383.7 292.2 383.7 299.2 387.5L404.4 443.7L384.2 324.1C382.9 316.4 385.5 308.5 391 303L476.9 217.9L358.6 200.5C350.7 199.3 343.9 194.3 340.5 187.2L287.9 78.95z"/></svg></span>
+            </span>
+          
+          <span title="Portfolio" class="text-2xl font-bold tracking-tight">
+            Portfolio
+          </span>
+        </a>
+        
+      </div>
+
+      
+    </div>
+  
+    
+    <div class="px-2">
+      <div class="flex items-center gap-4">
+        
+        
+        <a
+          href="/public/index.html/about/"
+          aria-label="About"
+          
+          class="flex grow items-center gap-4 group bf-icon-color-hover text-neutral-700 dark:text-neutral-200">
+          
+          <span title="About me" class="text-2xl font-bold tracking-tight">
+            About
+          </span>
+        </a>
+        
+      </div>
+
+      
+    </div>
+  
+    
+    <div class="px-2">
+      <div class="flex items-center gap-4">
+        
+        
+        <a
+          href="mailto:freelance.patrick.exner@web.de"
+          aria-label="email"
+          
+          class="flex grow items-center gap-4 group bf-icon-color-hover text-neutral-700 dark:text-neutral-200">
+          
+            <span class="flex items-center justify-center h-8 w-8 text-2xl">
+              <span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M207.8 20.73c-93.45 18.32-168.7 93.66-187 187.1c-27.64 140.9 68.65 266.2 199.1 285.1c19.01 2.888 36.17-12.26 36.17-31.49l.0001-.6631c0-15.74-11.44-28.88-26.84-31.24c-84.35-12.98-149.2-86.13-149.2-174.2c0-102.9 88.61-185.5 193.4-175.4c91.54 8.869 158.6 91.25 158.6 183.2l0 16.16c0 22.09-17.94 40.05-40 40.05s-40.01-17.96-40.01-40.05v-120.1c0-8.847-7.161-16.02-16.01-16.02l-31.98 .0036c-7.299 0-13.2 4.992-15.12 11.68c-24.85-12.15-54.24-16.38-86.06-5.106c-38.75 13.73-68.12 48.91-73.72 89.64c-9.483 69.01 43.81 128 110.9 128c26.44 0 50.43-9.544 69.59-24.88c24 31.3 65.23 48.69 109.4 37.49C465.2 369.3 496 324.1 495.1 277.2V256.3C495.1 107.1 361.2-9.332 207.8 20.73zM239.1 304.3c-26.47 0-48-21.56-48-48.05s21.53-48.05 48-48.05s48 21.56 48 48.05S266.5 304.3 239.1 304.3z"/></svg>
+</span>
+            </span>
+          
+          <span title="" class="text-2xl font-bold tracking-tight">
+            
+          </span>
+        </a>
+        
+      </div>
+
+      
+    </div>
+  
+    
+    <div class="px-2">
+      <div class="flex items-center gap-4">
+        
+        
+        <a
+          href=""
+          
+          
+          class="flex grow items-center gap-4 group bf-icon-color-hover text-neutral-700 dark:text-neutral-200">
+          
+          <span title="" class="text-2xl font-bold tracking-tight">
+            
+          </span>
+        </a>
+        
+      </div>
+
+      
+    </div>
+  
+
+        
+  
+
+        
+  
+    <div
+      class="flex flex-wrap items-center [&_span]:text-2xl gap-x-6 ps-2 mt-8 pt-8 border-t bf-border-color">
+      <div class="flex items-center">
+  <button
+    id="mobile-menu-a11y-toggle"
+    aria-label="Open accessibility panel"
+    aria-expanded="false"
+    type="button"
+    class="bf-icon-color-hover"
+    role="button"
+    aria-pressed="false">
+    <span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M0 256a256 256 0 1 1 512 0A256 256 0 1 1 0 256zm161.5-86.1c-12.2-5.2-26.3 .4-31.5 12.6s.4 26.3 12.6 31.5l11.9 5.1c17.3 7.4 35.2 12.9 53.6 16.3l0 50.1c0 4.3-.7 8.6-2.1 12.6l-28.7 86.1c-4.2 12.6 2.6 26.2 15.2 30.4s26.2-2.6 30.4-15.2l24.4-73.2c1.3-3.8 4.8-6.4 8.8-6.4s7.6 2.6 8.8 6.4l24.4 73.2c4.2 12.6 17.8 19.4 30.4 15.2s19.4-17.8 15.2-30.4l-28.7-86.1c-1.4-4.1-2.1-8.3-2.1-12.6l0-50.1c18.4-3.5 36.3-8.9 53.6-16.3l11.9-5.1c12.2-5.2 17.8-19.3 12.6-31.5s-19.3-17.8-31.5-12.6L338.7 175c-26.1 11.2-54.2 17-82.7 17s-56.5-5.8-82.7-17l-11.9-5.1zM256 160a40 40 0 1 0 0-80 40 40 0 1 0 0 80z"/></svg>
+</span>
+  </button>
+
+  <div id="mobile-menu-a11y-overlay" class="fixed inset-0 hidden" style="z-index:9999;"></div>
+
+  <div
+    id="mobile-menu-a11y-panel"
+    role="dialog"
+    aria-labelledby="mobile-menu-a11y-panel-title"
+    class="a11y-panel-enter fixed hidden p-6 top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-80 rounded-lg shadow-xl bg-neutral-50 dark:bg-neutral-800 border border-neutral-300 dark:border-neutral-700"
+    style="min-width: 20rem; z-index:9999;">
+    <div class="flex items-center justify-between mb-6">
+      <h3
+        id="mobile-menu-a11y-panel-title"
+        class="text-lg font-semibold text-neutral-900 dark:text-neutral-100">
+        Accessibility settings
+      </h3>
+      <button
+        id="mobile-menu-a11y-close"
+        class="text-neutral-500 hover:text-neutral-700 dark:text-neutral-400 dark:hover:text-neutral-200"
+        aria-label="Close a11y panel">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+
+    <div class="space-y-5">
+      
+      
+      
+      
+        
+      
+      
+        
+      
+        <div class="flex items-center justify-between">
+          <label for="mobile-menu-disable-blur" class="text-sm font-medium text-neutral-700 dark:text-neutral-300">
+            Disable blur
+          </label>
+          <div class="ios-toggle">
+            <input type="checkbox" id="mobile-menu-disable-blur">
+          </div>
+        </div>
+        <div class="flex items-center justify-between">
+          <label for="mobile-menu-disable-images" class="text-sm font-medium text-neutral-700 dark:text-neutral-300">
+            Disable background image
+          </label>
+          <div class="ios-toggle">
+            <input type="checkbox" id="mobile-menu-disable-images">
+          </div>
+        </div>
+        <div class="flex items-center justify-between">
+          <label for="mobile-menu-underline-links" class="text-sm font-medium text-neutral-700 dark:text-neutral-300">
+            Show link underline
+          </label>
+          <div class="ios-toggle">
+            <input type="checkbox" id="mobile-menu-underline-links">
+          </div>
+        </div>
+        <div class="flex items-center justify-between">
+          <label for="mobile-menu-zen-mode" class="text-sm font-medium text-neutral-700 dark:text-neutral-300">
+            Enable zen mode
+          </label>
+          <div class="ios-toggle">
+            <input type="checkbox" id="mobile-menu-zen-mode">
+          </div>
+        </div>
+
+
+      <div class="flex items-center justify-between">
+        <label
+          for="mobile-menu-font-size-select"
+          class="text-sm font-medium text-neutral-700 dark:text-neutral-300">
+          Font size
+        </label>
+        <select
+          id="mobile-menu-font-size-select"
+          class="border rounded-lg px-3 py-1.5 pr-8 text-neutral-900 text-sm dark:bg-neutral-700 dark:text-neutral-200 focus:ring-primary-500 focus:border-primary-500">
+          
+          
+            <option value="default">default</option>
+          
+            <option value="12px">12px</option>
+          
+            <option value="14px">14px</option>
+          
+            <option value="16px">16px</option>
+          
+            <option value="18px">18px</option>
+          
+            <option value="20px">20px</option>
+          
+            <option value="22px">22px</option>
+          
+            <option value="24px">24px</option>
+          
+        </select>
+      </div>
+    </div>
+  </div>
+</div>
+
+    </div>
+  
+
+      </nav>
+    </div>
+  
+</div>
+
+
+
+
+
+
+
+    </div>
+  </div>
+</div>
+
+
+
+
+  <script>
+    (function () {
+      var mainmenu = document.querySelector(".main-menu");
+      if (!mainmenu) return;
+
+      var path = window.location.pathname;
+      var links = mainmenu.querySelectorAll('a[href="' + path + '"]');
+
+      links.forEach(function (link) {
+        var targets = link.querySelectorAll("span");
+        targets.forEach(function (el) {
+          el.classList.add("active");
+        });
+      });
+    })();
+  </script>
+
+
+  </div>
+</div>
+
+
+<script
+  type="text/javascript"
+  src="/public/index.html/js/background-blur.min.c60580ee2d6c2752d17f288880b4d5c9871a8435c9c1ba42ffbda2548f673b93a33dfe8f9b68918ef5b98a5e4d3e84e7cc57abbc809f4aa925741f179c42ef37.js"
+  integrity="sha512-xgWA7i1sJ1LRfyiIgLTVyYcahDXJwbpC/72iVI9nO5OjPf6Pm2iRjvW5il5NPoTnzFervICfSqkldB8XnELvNw=="
+  data-blur-id="menu-blur"></script>
+
+      
+    </header>
+    <div class="relative flex flex-col grow">
+      <main id="main-content" class="grow">
+        
+  
+  
+  
+  
+    <div
+  id="reading-progress"
+  class="fixed left-0 top-0 z-100 h-1 w-0 bg-primary-500 dark:bg-primary-400 print:hidden"
+  aria-hidden="true"></div>
+
+  
+  <article>
+    
+    
+      
+      
+      
+      
+        
+
+
+
+
+
+
+
+  
+  
+    
+  
+    
+  
+    
+  
+    
+  
+
+
+
+
+
+
+
+  
+    
+    
+      
+      
+    
+  
+
+
+
+
+
+
+
+  
+
+
+
+    <div id="hero" class="h-[150px] md:h-[200px]"></div>
+  
+  <div
+    id="hero-background"
+    class="hero-canvas-fade fixed inset-x-0 top-0 h-[800px] single_hero_background nozoom">
+    
+    
+    
+    <img
+      id="background-image"
+      src="/public/index.html/posts/how-to-use-scons-with-cpp-package-managers/featured_hu_e109a3109274d945.webp"
+      role="presentation"
+      loading="eager"
+      decoding="async"
+      fetchpriority="high"
+      class="absolute inset-0 w-full h-full object-cover"
+       />
+    
+      <div class="absolute inset-0 bg-neutral/60 dark:bg-neutral-800/50"></div>
+    
+  </div>
+
+  
+    
+      
+      
+      <script
+        type="text/javascript"
+        src="/public/index.html/js/hero-scroll-fade.min.b0a2a23f4c45f0971fb042db738e81023bae5bb5972287dc8980505bad3e9f7ff460fad6f95599ee3888bb572cf70bdaa713e2418bd276c17460b4deaa109789.js"
+        integrity="sha512-sKKiP0xF8JcfsELbc46BAjuuW7WXIofciYBQW60&#43;n3/0YPrW&#43;VWZ7jiIu1cs9wvapxPiQYvSdsF0YLTeqhCXiQ=="
+        data-hero-id="hero-background"
+        data-fade-distance="500"></script>
+    
+  
+      
+    
+
+    
+    <header id="single_header" class="mt-5 max-w-prose">
+      
+      <h1 class="mt-0 text-4xl font-extrabold text-neutral-900 dark:text-neutral">
+        How to use the SCons build-system with C&#43;&#43; software package managers (vcpkg, conan)
+      </h1>
+      <div class="mt-1 mb-6 text-base text-neutral-500 dark:text-neutral-400 print:hidden">
+        
+
+
+
+
+
+  
+  
+
+
+
+  
+
+  
+  
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+    
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+
+  <div class="flex flex-row flex-wrap items-center">
+    
+    
+      <time datetime="2025-02-16T00:00:00&#43;00:00">16 February 2025</time><span class="px-2 text-primary-500">&middot;</span><span>3391 words</span><span class="px-2 text-primary-500">&middot;</span><span title="Reading time">16 mins</span>
+    
+
+    
+    
+  </div>
+
+  
+
+  
+  
+
+
+      </div>
+      
+        
+  
+  
+  
+  
+  
+  
+
+  
+
+  
+    
+  
+
+  
+
+      
+    </header>
+
+    
+    <section class="flex flex-col max-w-full mt-0 prose dark:prose-invert lg:flex-row">
+      
+      
+      
+      
+      
+        <div class="order-first lg:ms-auto px-0 lg:order-last lg:ps-8 lg:max-w-2xs">
+          <div class="toc ps-5 print:hidden lg:sticky lg:top-[140px]">
+            <details
+  open
+  id="TOCView"
+  class="toc-right mt-0 overflow-y-auto overscroll-contain bf-scrollbar rounded-lg -ms-5 ps-5 pe-2 hidden lg:block">
+  <summary
+    class="block py-1 text-lg font-semibold cursor-pointer bg-neutral-100 text-neutral-800 -ms-5 ps-5 dark:bg-neutral-700 dark:text-neutral-100 lg:hidden">
+    Table of Contents
+  </summary>
+  <div
+    class="min-w-[220px] py-2 border-dotted border-s-1 -ms-5 ps-5 dark:border-neutral-600">
+    <nav id="TableOfContents" aria-label="Table of Contents">
+  <ul>
+    <li><a href="#introduction">Introduction</a></li>
+    <li><a href="#requirements">Requirements</a></li>
+    <li><a href="#the-manual-way">The manual way</a>
+      <ul>
+        <li><a href="#project-structure">Project structure</a></li>
+        <li><a href="#library-files">Library files</a></li>
+        <li><a href="#main-source-file">Main source file</a></li>
+        <li><a href="#setting-up-the-sconstruct-file">Setting up the SConstruct file</a></li>
+        <li><a href="#compiling-the-program">Compiling the program</a></li>
+        <li><a href="#running-the-program">Running the program</a></li>
+      </ul>
+    </li>
+    <li><a href="#the-package-manager-way">The package manager way</a>
+      <ul>
+        <li><a href="#vcpkg">vcpkg</a>
+          <ul>
+            <li><a href="#installation-of-vcpkg">Installation of vcpkg</a></li>
+            <li><a href="#setting-up-vcpkg-for-the-project-and-installing-dependencies">Setting up vcpkg for the project and installing dependencies</a></li>
+            <li><a href="#main-source-file-1">Main source file</a></li>
+            <li><a href="#setting-up-the-sconstruct-file-1">Setting up the SConstruct file</a></li>
+            <li><a href="#compiling-the-program-1">Compiling the program</a></li>
+            <li><a href="#running-the-program-1">Running the program</a></li>
+          </ul>
+        </li>
+        <li><a href="#conan">conan</a>
+          <ul>
+            <li><a href="#installation-of-conan">Installation of conan</a></li>
+            <li><a href="#creating-conanfilepy">Creating conanfile.py</a></li>
+            <li><a href="#main-source-file-2">Main source file</a></li>
+            <li><a href="#setting-up-conan-for-the-project-and-installing-dependencies">Setting up conan for the project and installing dependencies</a></li>
+            <li><a href="#setting-up-the-sconstruct-file-2">Setting up the SConstruct file</a></li>
+            <li><a href="#compiling-the-program-2">Compiling the program</a></li>
+            <li><a href="#running-the-program-2">Running the program</a></li>
+          </ul>
+        </li>
+      </ul>
+    </li>
+    <li><a href="#conclusion">Conclusion</a></li>
+    <li><a href="#thanks-and-support">Thanks and Support</a></li>
+  </ul>
+</nav>
+  </div>
+</details>
+<details class="toc-inside mt-0 overflow-hidden rounded-lg -ms-5 ps-5 lg:hidden">
+  <summary
+    class="py-1 text-lg font-semibold cursor-pointer bg-neutral-100 text-neutral-800 -ms-5 ps-5 dark:bg-neutral-700 dark:text-neutral-100 lg:hidden">
+    Table of Contents
+  </summary>
+  <div
+    class="py-2 border-dotted border-neutral-300 border-s-1 -ms-5 ps-5 dark:border-neutral-600">
+    <nav id="TableOfContentsMobile" aria-label="Table of Contents">
+  <ul>
+    <li><a href="#introduction">Introduction</a></li>
+    <li><a href="#requirements">Requirements</a></li>
+    <li><a href="#the-manual-way">The manual way</a>
+      <ul>
+        <li><a href="#project-structure">Project structure</a></li>
+        <li><a href="#library-files">Library files</a></li>
+        <li><a href="#main-source-file">Main source file</a></li>
+        <li><a href="#setting-up-the-sconstruct-file">Setting up the SConstruct file</a></li>
+        <li><a href="#compiling-the-program">Compiling the program</a></li>
+        <li><a href="#running-the-program">Running the program</a></li>
+      </ul>
+    </li>
+    <li><a href="#the-package-manager-way">The package manager way</a>
+      <ul>
+        <li><a href="#vcpkg">vcpkg</a>
+          <ul>
+            <li><a href="#installation-of-vcpkg">Installation of vcpkg</a></li>
+            <li><a href="#setting-up-vcpkg-for-the-project-and-installing-dependencies">Setting up vcpkg for the project and installing dependencies</a></li>
+            <li><a href="#main-source-file-1">Main source file</a></li>
+            <li><a href="#setting-up-the-sconstruct-file-1">Setting up the SConstruct file</a></li>
+            <li><a href="#compiling-the-program-1">Compiling the program</a></li>
+            <li><a href="#running-the-program-1">Running the program</a></li>
+          </ul>
+        </li>
+        <li><a href="#conan">conan</a>
+          <ul>
+            <li><a href="#installation-of-conan">Installation of conan</a></li>
+            <li><a href="#creating-conanfilepy">Creating conanfile.py</a></li>
+            <li><a href="#main-source-file-2">Main source file</a></li>
+            <li><a href="#setting-up-conan-for-the-project-and-installing-dependencies">Setting up conan for the project and installing dependencies</a></li>
+            <li><a href="#setting-up-the-sconstruct-file-2">Setting up the SConstruct file</a></li>
+            <li><a href="#compiling-the-program-2">Compiling the program</a></li>
+            <li><a href="#running-the-program-2">Running the program</a></li>
+          </ul>
+        </li>
+      </ul>
+    </li>
+    <li><a href="#conclusion">Conclusion</a></li>
+    <li><a href="#thanks-and-support">Thanks and Support</a></li>
+  </ul>
+</nav>
+  </div>
+</details>
+
+
+<script>
+  (function () {
+    'use strict'
+
+    const SCROLL_OFFSET_RATIO = 0.33
+    const TOC_SELECTOR = '#TableOfContents'
+    const ANCHOR_SELECTOR = '.anchor'
+    const TOC_LINK_SELECTOR = 'a[href^="#"]'
+    const NESTED_LIST_SELECTOR = 'li ul'
+    const ACTIVE_CLASS = 'active'
+    let isJumpingToAnchor = false
+
+    function getActiveAnchorId(anchors, offsetRatio) {
+      
+      
+      
+      
+      
+      
+      const canScroll =
+        document.documentElement.scrollHeight > window.innerHeight + 1
+      if (!canScroll) {
+        const fromHash = decodeURIComponent(window.location.hash.substring(1))
+        const known = [...document.querySelectorAll('#TableOfContents a[href^="#"]')]
+          .map(link => decodeURIComponent(link.getAttribute('href').substring(1)))
+        if (fromHash && known.includes(fromHash)) return fromHash
+      }
+
+      const threshold = window.scrollY + window.innerHeight * offsetRatio
+      const tocLinks = [...document.querySelectorAll('#TableOfContents a[href^="#"]')]
+      const tocIds = new Set(tocLinks.map(link => link.getAttribute('href').substring(1)))
+
+      if (isJumpingToAnchor) {
+        for (let i = 0; i < anchors.length; i++) {
+          const anchor = anchors[i]
+          if (!tocIds.has(anchor.id)) continue
+          const top = anchor.getBoundingClientRect().top + window.scrollY
+          if (Math.abs(window.scrollY - top) < 100) {
+            return anchor.id
+          }
+        }
+      }
+
+      for (let i = anchors.length - 1; i >= 0; i--) {
+        const top = anchors[i].getBoundingClientRect().top + window.scrollY
+        if (top <= threshold && tocIds.has(anchors[i].id)) {
+          return anchors[i].id
+        }
+      }
+      return anchors.find(anchor => tocIds.has(anchor.id))?.id || ''
+    }
+
+    function updateTOC({ toc, anchors, links, scrollOffset, collapseInactive }) {
+      const activeId = getActiveAnchorId(anchors, scrollOffset)
+      if (!activeId) return
+
+      links.forEach(link => {
+        const isActive = link.getAttribute('href') === `#${activeId}`
+        link.classList.toggle(ACTIVE_CLASS, isActive)
+
+        if (collapseInactive) {
+          const ul = link.closest('li')?.querySelector('ul')
+          if (ul) ul.style.display = isActive ? '' : 'none'
+        }
+      })
+
+      if (collapseInactive) {
+        const activeLink = toc.querySelector(`a[href="#${CSS.escape(activeId)}"]`)
+        let el = activeLink
+        while (el && el !== toc) {
+          if (el.tagName === 'UL') el.style.display = ''
+          if (el.tagName === 'LI') el.querySelector('ul')?.style.setProperty('display', '')
+          el = el.parentElement
+        }
+      }
+    }
+
+    function initTOC() {
+      const toc = document.querySelector(TOC_SELECTOR)
+      if (!toc) return
+
+      const collapseInactive = false
+      const anchors = [...document.querySelectorAll(ANCHOR_SELECTOR)]
+      const links = [...toc.querySelectorAll(TOC_LINK_SELECTOR)]
+
+      if (collapseInactive) {
+        toc.querySelectorAll(NESTED_LIST_SELECTOR).forEach(ul => ul.style.display = 'none')
+      }
+
+      links.forEach(link => {
+        link.addEventListener('click', () => {
+          isJumpingToAnchor = true
+        })
+      })
+
+      const config = {
+        toc,
+        anchors,
+        links,
+        scrollOffset: SCROLL_OFFSET_RATIO,
+        collapseInactive
+      }
+
+      window.addEventListener('scroll', () => updateTOC(config), { passive: true })
+      window.addEventListener('hashchange', () => updateTOC(config), { passive: true })
+
+      updateTOC(config)
+    }
+
+    document.readyState === 'loading'
+      ? document.addEventListener('DOMContentLoaded', initTOC)
+      : initTOC()
+  })()
+</script>
+
+
+          </div>
+        </div>
+      
+
+
+      <div class="min-w-0 min-h-0 max-w-fit">
+        
+
+        <div class="article-content max-w-prose mb-20">
+          
+<h2 class="relative group">Introduction
+    <div id="introduction" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#introduction" aria-label="Anchor">#</a>
+    </span>
+    
+</h2>
+<p>As you know from perhaps my previous articles on <a href="https://paddy-exe.github.io/posts/contributing-to-godot-visual-shader-nodes/"  target="_blank" rel="noreferrer" data-new-tab-note="opens in a new tab">how to contribute to Godot</a>,
+<a href="https://paddy-exe.github.io/posts/gdextension-how-to-write-your-first-extension/"  target="_blank" rel="noreferrer" data-new-tab-note="opens in a new tab">creating your own GDExtension</a> or from the official Godot docs,
+Godot uses the <a href="https://scons.org/"  target="_blank" rel="noreferrer" data-new-tab-note="opens in a new tab">SCons build-system</a> to compile the engine code written in C++ to an executable.
+SCons tells the compiler specifically HOW to build together that executable.
+Another build-system you will have probably heard of is the widely popular and de-facto industry standard CMake.</p>
+<p>These build-systems help you not only to compile your own code but also to combine your code together with C++ code others have written as libraries.
+These libraries also get updates so if you use several libraries in your projects it can get quite tedious managing everything.
+Here come software package manager to your rescue. They let you &ldquo;install&rdquo; a library into your project (meaning they download that source code and compile it)
+and then hold a record of which libraries with what version you have &ldquo;installed&rdquo; in your project.</p>
+<p>The best known software package manager for C and C++ are <a href="https://vcpkg.io/en/"  target="_blank" rel="noreferrer" data-new-tab-note="opens in a new tab">vcpkg</a> and <a href="https://conan.io/"  target="_blank" rel="noreferrer" data-new-tab-note="opens in a new tab">conan</a>.
+Both have a lot of features in common and are different in more advanced use-cases in which I won&rsquo;t go into here.
+Both have excellent support for CMake since - again - it is the de-facto standard. However, how do you use them with the SCons build-system?</p>
+
+<h2 class="relative group">Requirements
+    <div id="requirements" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#requirements" aria-label="Anchor">#</a>
+    </span>
+    
+</h2>
+<p>If you want to follow along this post, you will need recent versions of following software installed:</p>
+<ul>
+<li>Python</li>
+<li>SCons</li>
+<li>CMake</li>
+<li>C++ compiler</li>
+</ul>
+
+<h2 class="relative group">The manual way
+    <div id="the-manual-way" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#the-manual-way" aria-label="Anchor">#</a>
+    </span>
+    
+</h2>
+<p>To understand how SCons can generally be used with third-party libraries we will first explore the manual way of integrating libraries into our codebase .
+This will later help to understand how it can be done with package managers as well and will show how they help us. So let&rsquo;s create an example project.</p>
+
+<h3 class="relative group">Project structure
+    <div id="project-structure" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#project-structure" aria-label="Anchor">#</a>
+    </span>
+    
+</h3>
+<div class="admonition relative overflow-hidden rounded-lg border-l-4 my-3 px-4 py-3 shadow-sm" data-type="info">
+      <div class="flex items-center gap-2 font-semibold text-inherit">
+        <div class="flex shrink-0 h-5 w-5 items-center justify-center text-lg"><span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M256 0C114.6 0 0 114.6 0 256s114.6 256 256 256s256-114.6 256-256S397.4 0 256 0zM256 128c17.67 0 32 14.33 32 32c0 17.67-14.33 32-32 32S224 177.7 224 160C224 142.3 238.3 128 256 128zM296 384h-80C202.8 384 192 373.3 192 360s10.75-24 24-24h16v-64H224c-13.25 0-24-10.75-24-24S210.8 224 224 224h32c13.25 0 24 10.75 24 24v88h16c13.25 0 24 10.75 24 24S309.3 384 296 384z"/></svg>
+</span></div>
+        <div class="grow">
+          Info
+        </div>
+      </div><div class="admonition-content mt-3 text-base leading-relaxed text-inherit"><p>No need to recreate the following project structure yourself by hand. You can check it out <a href="https://github.com/paddy-exe/manual-library-integration-scons"  target="_blank" rel="noreferrer" data-new-tab-note="opens in a new tab">here</a></p></div></div><p>Let&rsquo;s consider the following project structure:</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-sh" data-lang="sh"><span class="line"><span class="cl">manual-library-integration-scons/ <span class="c1"># root folder name</span>
+</span></span><span class="line"><span class="cl"><span class="p">|</span>
+</span></span><span class="line"><span class="cl">+--src/                   <span class="c1"># source code of the program</span>
+</span></span><span class="line"><span class="cl"><span class="p">|</span>   <span class="p">|</span>                     <span class="c1"># we are building</span>
+</span></span><span class="line"><span class="cl"><span class="p">|</span>   +--helloworld.cpp
+</span></span><span class="line"><span class="cl"><span class="p">|</span>   +--helloworld.h
+</span></span><span class="line"><span class="cl"><span class="p">|</span>
+</span></span><span class="line"><span class="cl">+--sumlib/                <span class="c1"># folder of the &#34;external&#34; shared library</span>
+</span></span><span class="line"><span class="cl"><span class="p">|</span>   <span class="p">|</span>
+</span></span><span class="line"><span class="cl"><span class="p">|</span>   +--CMakeLists.txt
+</span></span><span class="line"><span class="cl"><span class="p">|</span>   +--sumlib.cpp
+</span></span><span class="line"><span class="cl"><span class="p">|</span>   +--sumlib.h
+</span></span><span class="line"><span class="cl"><span class="p">|</span>
+</span></span><span class="line"><span class="cl">+--SConstruct             <span class="c1"># SCons build file</span></span></span></code></pre></div></div>
+
+<h3 class="relative group">Library files
+    <div id="library-files" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#library-files" aria-label="Anchor">#</a>
+    </span>
+    
+</h3>
+<p>The <code>sumlib</code> folder only contains the library code which will be compiled to a dynamic library. Here we have it inside
+our project structure directly, but you can also consider the same procedure when using <a href="https://git-scm.com/book/en/v2/Git-Tools-Submodules"  target="_blank" rel="noreferrer" data-new-tab-note="opens in a new tab">git submodules</a>.</p>
+<p>The contents of the files are purposefully written simple. We are merely creating a class with a static function that
+can add two integers together and returns the result.</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-cpp" data-lang="cpp"><span class="line"><span class="cl"><span class="c1">// sumlib.hpp header file
+</span></span></span><span class="line"><span class="cl"><span class="k">class</span> <span class="nc">SumLib</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl"><span class="k">public</span><span class="o">:</span>
+</span></span><span class="line"><span class="cl">    <span class="k">static</span> <span class="kt">int</span> <span class="n">add_two</span><span class="p">(</span><span class="kt">int</span> <span class="n">p_val_a</span><span class="p">,</span> <span class="kt">int</span> <span class="n">p_val_b</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl"><span class="p">};</span></span></span></code></pre></div></div>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-cpp" data-lang="cpp"><span class="line"><span class="cl"><span class="c1">// sumlib.cpp source file
+</span></span></span><span class="line"><span class="cl"><span class="cp">#include</span> <span class="cpf">&#34;sumlib.hpp&#34;</span><span class="cp">
+</span></span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="kt">int</span> <span class="n">SumLib</span><span class="o">::</span><span class="n">add_two</span><span class="p">(</span><span class="kt">int</span> <span class="n">p_val_a</span><span class="p">,</span> <span class="kt">int</span> <span class="n">p_val_b</span><span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="n">p_val_a</span> <span class="o">+</span> <span class="n">p_val_b</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div></div>
+<p>The more complicated part of this setup is the <code>CMakeLists.txt</code> file.</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-cmake" data-lang="cmake"><span class="line"><span class="cl"><span class="c"># set the minimum required cmake version to compile our library
+</span></span></span><span class="line"><span class="cl"><span class="nb">cmake_minimum_required</span><span class="p">(</span><span class="s">VERSION</span> <span class="s">3.10</span><span class="p">)</span><span class="err">
+</span></span></span><span class="line"><span class="cl"><span class="err">
+</span></span></span><span class="line"><span class="cl"><span class="c"># important for building for both archs on Mac
+</span></span></span><span class="line"><span class="cl"><span class="c"># will be ignored on non-Apple platforms
+</span></span></span><span class="line"><span class="cl"><span class="nb">set</span><span class="p">(</span><span class="s">CMAKE_OSX_ARCHITECTURES</span> <span class="s2">&#34;arm64;x86_64&#34;</span> <span class="s">CACHE</span> <span class="s">STRING</span> <span class="s2">&#34;&#34;</span> <span class="s">FORCE</span><span class="p">)</span><span class="err">
+</span></span></span><span class="line"><span class="cl"><span class="err">
+</span></span></span><span class="line"><span class="cl"><span class="c"># name the project
+</span></span></span><span class="line"><span class="cl"><span class="nb">project</span><span class="p">(</span><span class="s">SumLib</span><span class="p">)</span><span class="err">
+</span></span></span><span class="line"><span class="cl"><span class="err">
+</span></span></span><span class="line"><span class="cl"><span class="c"># set the C++ standard and if it should be required by the compiler to build
+</span></span></span><span class="line"><span class="cl"><span class="nb">set</span><span class="p">(</span><span class="s">CMAKE_CXX_STANDARD</span> <span class="s">11</span><span class="p">)</span><span class="err">
+</span></span></span><span class="line"><span class="cl"><span class="nb">set</span><span class="p">(</span><span class="s">CMAKE_CXX_STANDARD_REQUIRED</span> <span class="s">ON</span><span class="p">)</span><span class="err">
+</span></span></span><span class="line"><span class="cl"><span class="err">
+</span></span></span><span class="line"><span class="cl"><span class="c"># set a variable for all source files
+</span></span></span><span class="line"><span class="cl"><span class="nb">set</span><span class="p">(</span><span class="s">SOURCE_FILES</span>
+</span></span><span class="line"><span class="cl">    <span class="s">sumlib.cpp</span>
+</span></span><span class="line"><span class="cl"><span class="p">)</span><span class="err">
+</span></span></span><span class="line"><span class="cl"><span class="err">
+</span></span></span><span class="line"><span class="cl"><span class="c"># set a variable for all header files
+</span></span></span><span class="line"><span class="cl"><span class="nb">set</span><span class="p">(</span><span class="s">HEADER_FILES</span>
+</span></span><span class="line"><span class="cl">    <span class="s">sumlib.hpp</span>
+</span></span><span class="line"><span class="cl"><span class="p">)</span><span class="err">
+</span></span></span><span class="line"><span class="cl"><span class="err">
+</span></span></span><span class="line"><span class="cl"><span class="c"># set where the cmake should output the compiled library
+</span></span></span><span class="line"><span class="cl"><span class="nb">set</span><span class="p">(</span><span class="s">CMAKE_LIBRARY_OUTPUT_DIRECTORY</span> <span class="o">${</span><span class="nv">CMAKE_BINARY_DIR</span><span class="o">}</span><span class="s">/lib/</span><span class="p">)</span><span class="err">
+</span></span></span><span class="line"><span class="cl"><span class="err">
+</span></span></span><span class="line"><span class="cl"><span class="c"># instruct cmake to compile the header and source files to a shared library
+</span></span></span><span class="line"><span class="cl"><span class="nb">add_library</span><span class="p">(</span><span class="s">SumLib</span> <span class="s">SHARED</span> <span class="o">${</span><span class="nv">HEADER_FILES</span><span class="o">}</span> <span class="o">${</span><span class="nv">SOURCE_FILES</span><span class="o">}</span><span class="p">)</span></span></span></code></pre></div></div>
+
+<h3 class="relative group">Main source file
+    <div id="main-source-file" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#main-source-file" aria-label="Anchor">#</a>
+    </span>
+    
+</h3>
+<p>Our <code>src</code> folder has the following contents.</p>
+<div class="admonition relative overflow-hidden rounded-lg border-l-4 my-3 px-4 py-3 shadow-sm" data-type="note">
+      <div class="flex items-center gap-2 font-semibold text-inherit">
+        <div class="flex shrink-0 h-5 w-5 items-center justify-center text-lg"><span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M256 0C114.6 0 0 114.6 0 256s114.6 256 256 256s256-114.6 256-256S397.4 0 256 0zM256 128c17.67 0 32 14.33 32 32c0 17.67-14.33 32-32 32S224 177.7 224 160C224 142.3 238.3 128 256 128zM296 384h-80C202.8 384 192 373.3 192 360s10.75-24 24-24h16v-64H224c-13.25 0-24-10.75-24-24S210.8 224 224 224h32c13.25 0 24 10.75 24 24v88h16c13.25 0 24 10.75 24 24S309.3 384 296 384z"/></svg>
+</span></div>
+        <div class="grow">
+          Note
+        </div>
+      </div><div class="admonition-content mt-3 text-base leading-relaxed text-inherit"><p>Have a look at the line <code>#include &quot;sumlib/sumlib.hpp&quot;</code>. The <code>include</code> preprocessor has no relative path to the file we are including.
+Generally it is recommended to have only paths from the root of your project and avoid <code>include</code> starting with <code>../</code> to have it easier when
+you want to restructure your project later on.
+This can be set by your build-system or the IDE you are using (in Visual Studio or XCode at least) or alternatively by altering the
+<code>CPPPATH</code> variable from your build-system.</p></div></div><div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-cpp" data-lang="cpp"><span class="line"><span class="cl"><span class="c1">// helloworld.cpp source file
+</span></span></span><span class="line"><span class="cl"><span class="cp">#include</span> <span class="cpf">&#34;sumlib/sumlib.hpp&#34;</span><span class="cp">
+</span></span></span><span class="line"><span class="cl"><span class="cp">#include</span> <span class="cpf">&lt;iostream&gt;</span><span class="cp">
+</span></span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="kt">int</span> <span class="nf">main</span><span class="p">()</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="n">std</span><span class="o">::</span><span class="n">cout</span> <span class="o">&lt;&lt;</span> <span class="n">SumLib</span><span class="o">::</span><span class="n">add_two</span><span class="p">(</span><span class="mi">5</span><span class="p">,</span> <span class="mi">2</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">    <span class="n">std</span><span class="o">::</span><span class="n">cout</span> <span class="o">&lt;&lt;</span> <span class="s">&#34;</span><span class="se">\n</span><span class="s">&#34;</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="mi">0</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div></div>
+<p>Here we are including the <code>iostream</code> library to be able to output a string to the console. Also, we are using a relative path for our library
+since it is in our project structure.</p>
+
+<h3 class="relative group">Setting up the SConstruct file
+    <div id="setting-up-the-sconstruct-file" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#setting-up-the-sconstruct-file" aria-label="Anchor">#</a>
+    </span>
+    
+</h3>
+<p>The SConstruct build file in the root directory for calling SCons looks like this:</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-py" data-lang="py"><span class="line"><span class="cl"><span class="ch">#!/usr/bin/env python</span>
+</span></span><span class="line"><span class="cl"><span class="kn">import</span> <span class="nn">os</span>
+</span></span><span class="line"><span class="cl"><span class="kn">import</span> <span class="nn">sys</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="n">env</span> <span class="o">=</span> <span class="n">Environment</span><span class="p">()</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="c1"># Glob search through source files given a specific pattern</span>
+</span></span><span class="line"><span class="cl"><span class="n">sources</span> <span class="o">=</span> <span class="n">Glob</span><span class="p">(</span><span class="s2">&#34;src/*.cpp&#34;</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="n">env</span><span class="o">.</span><span class="n">Append</span><span class="p">(</span><span class="n">CPPPATH</span><span class="o">=</span><span class="p">[</span><span class="s2">&#34;.&#34;</span><span class="p">])</span>
+</span></span><span class="line"><span class="cl"><span class="n">env</span><span class="o">.</span><span class="n">Append</span><span class="p">(</span><span class="n">LIBS</span><span class="o">=</span><span class="p">[</span><span class="s2">&#34;libSumLib&#34;</span><span class="p">])</span>
+</span></span><span class="line"><span class="cl"><span class="n">env</span><span class="o">.</span><span class="n">Append</span><span class="p">(</span><span class="n">LIBPATH</span><span class="o">=</span><span class="p">[</span><span class="s2">&#34;sumlib/lib/&#34;</span><span class="p">])</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="n">env</span><span class="o">.</span><span class="n">Append</span><span class="p">(</span><span class="n">LINKFLAGS</span><span class="o">=</span><span class="p">[</span><span class="s2">&#34;-Wl,-rpath,&#34;</span> <span class="o">+</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">abspath</span><span class="p">(</span><span class="s2">&#34;sumlib/lib/&#34;</span><span class="p">)])</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="c1"># set c++ standard to 11</span>
+</span></span><span class="line"><span class="cl"><span class="n">env</span><span class="o">.</span><span class="n">Append</span><span class="p">(</span><span class="n">CXXFLAGS</span><span class="o">=</span><span class="p">[</span><span class="s1">&#39;-std=c++11&#39;</span><span class="p">])</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="c1"># Create a runnable program given the source files with all their dependencies</span>
+</span></span><span class="line"><span class="cl"><span class="n">env</span><span class="o">.</span><span class="n">Program</span><span class="p">(</span><span class="s2">&#34;helloworld&#34;</span><span class="p">,</span> <span class="n">sources</span><span class="p">)</span></span></span></code></pre></div></div>
+<p>We are first creating a <a href="https://scons.org/doc/0.97/HTML/scons-user/c1051.html"  target="_blank" rel="noreferrer" data-new-tab-note="opens in a new tab">construction environment variable</a>.
+SCons fills this automatically upon creation with default settings based on our running system. By appending values to this
+environment we can configure the build process in which SCons tells the compiler how the program should be built.</p>
+<p>Next up, we are collecting all the source files via the <a href="https://scons.org/doc/latest/HTML/scons-user/apd.html#f-Glob"  target="_blank" rel="noreferrer" data-new-tab-note="opens in a new tab"><code>Glob</code> function</a>
+using a specific pattern. Since we need every file in the <code>src</code> directory we use the wildcard character <code>*</code>.</p>
+<p>Now, the <a href="https://scons.org/doc/0.92/HTML/scons-user/x537.html"  target="_blank" rel="noreferrer" data-new-tab-note="opens in a new tab"><code>CPPPATH</code></a> environment variable is for telling the
+compiler where to find the dependencies you are referencing in your files with <code>include</code> statements.</p>
+<p>The <a href="https://scons.org/doc/1.2.0/HTML/scons-user/a4774.html#cv-LIBS"  target="_blank" rel="noreferrer" data-new-tab-note="opens in a new tab"><code>LIBS</code> variable</a> sets the name of libraries which
+will be linked to your program.</p>
+<p><a href="https://scons.org/doc/1.2.0/HTML/scons-user/a4774.html#cv-LIBPATH"  target="_blank" rel="noreferrer" data-new-tab-note="opens in a new tab"><code>LIBPATH</code></a> is the variable for the paths where SCons
+will search for the libraries you are linking to your program. Since CMake will output the dynamic library into the <code>lib</code>
+folder we add this path here.</p>
+<p>Specifically for macOS we need to set extra arguments for <code>LINKFLAGS</code>, as we are adding an extra path to the <code>rpath</code> via the
+<code>-rpath</code> linker flag so macOS or Linux know where the library is when running the program we created.</p>
+<div class="admonition relative overflow-hidden rounded-lg border-l-4 my-3 px-4 py-3 shadow-sm" data-type="info">
+      <div class="flex items-center gap-2 font-semibold text-inherit">
+        <div class="flex shrink-0 h-5 w-5 items-center justify-center text-lg"><span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M256 0C114.6 0 0 114.6 0 256s114.6 256 256 256s256-114.6 256-256S397.4 0 256 0zM256 128c17.67 0 32 14.33 32 32c0 17.67-14.33 32-32 32S224 177.7 224 160C224 142.3 238.3 128 256 128zM296 384h-80C202.8 384 192 373.3 192 360s10.75-24 24-24h16v-64H224c-13.25 0-24-10.75-24-24S210.8 224 224 224h32c13.25 0 24 10.75 24 24v88h16c13.25 0 24 10.75 24 24S309.3 384 296 384z"/></svg>
+</span></div>
+        <div class="grow">
+          Info
+        </div>
+      </div><div class="admonition-content mt-3 text-base leading-relaxed text-inherit"><p><code>rpath</code> is the <strong>r</strong>un-time search <strong>path</strong> on Linux and macOS where your executable looks for dynamic libraries.
+On macOS for instance it is usually located inside the <code>*.app/Frameworks</code> folder.
+You can read more about this topic <a href="https://duerrenberger.dev/blog/2021/08/04/understanding-rpath-with-cmake/"  target="_blank" rel="noreferrer" data-new-tab-note="opens in a new tab">here</a> and
+<a href="https://squareys.de/blog/rpath-for-dummies/"  target="_blank" rel="noreferrer" data-new-tab-note="opens in a new tab">here</a></p></div></div><p>In addition, we are setting the C++ standard to version 11 using the <code>CXXFLAGS</code> environment variable.</p>
+<p>Lastly, we tell SCons to compile the given source files to an executable with the name <code>helloworld</code>.</p>
+
+<h3 class="relative group">Compiling the program
+    <div id="compiling-the-program" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#compiling-the-program" aria-label="Anchor">#</a>
+    </span>
+    
+</h3>
+<p>To build the executable you need to call SCons in your top project path by using</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-sh" data-lang="sh"><span class="line"><span class="cl">scons</span></span></code></pre></div></div>
+
+<h3 class="relative group">Running the program
+    <div id="running-the-program" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#running-the-program" aria-label="Anchor">#</a>
+    </span>
+    
+</h3>
+<p>If compiled this program and everything worked you will have created an executable called <code>helloworld</code> as described above in the SConstruct file.
+Now, if you run this program by calling</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-sh" data-lang="sh"><span class="line"><span class="cl">./helloworld    <span class="c1"># this might have different filenames on e.g. Windows so be sure to add those here too</span></span></span></code></pre></div></div>
+<p>You will now receive the following output in the console:</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-sh" data-lang="sh"><span class="line"><span class="cl"><span class="m">7</span></span></span></code></pre></div></div>
+<p>Congrats!!!🥳🥳🥳 Now you know the basics of using SCons with external libraries. Let&rsquo;s explore how to use it with package managers further down.</p>
+
+<h2 class="relative group">The package manager way
+    <div id="the-package-manager-way" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#the-package-manager-way" aria-label="Anchor">#</a>
+    </span>
+    
+</h2>
+<p>As we now have a better understanding of the different environment variables of the SCons built-system, let&rsquo;s explore
+how we can integrate C++ package managers here. For the following examples we will integrate the
+<a href="https://github.com/fmtlib/fmt"  target="_blank" rel="noreferrer" data-new-tab-note="opens in a new tab"><code>fmt</code> formatting library</a> with both vcpkg and conan.</p>
+
+<h3 class="relative group">vcpkg
+    <div id="vcpkg" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#vcpkg" aria-label="Anchor">#</a>
+    </span>
+    
+</h3>
+<div class="admonition relative overflow-hidden rounded-lg border-l-4 my-3 px-4 py-3 shadow-sm" data-type="info">
+      <div class="flex items-center gap-2 font-semibold text-inherit">
+        <div class="flex shrink-0 h-5 w-5 items-center justify-center text-lg"><span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M256 0C114.6 0 0 114.6 0 256s114.6 256 256 256s256-114.6 256-256S397.4 0 256 0zM256 128c17.67 0 32 14.33 32 32c0 17.67-14.33 32-32 32S224 177.7 224 160C224 142.3 238.3 128 256 128zM296 384h-80C202.8 384 192 373.3 192 360s10.75-24 24-24h16v-64H224c-13.25 0-24-10.75-24-24S210.8 224 224 224h32c13.25 0 24 10.75 24 24v88h16c13.25 0 24 10.75 24 24S309.3 384 296 384z"/></svg>
+</span></div>
+        <div class="grow">
+          Info
+        </div>
+      </div><div class="admonition-content mt-3 text-base leading-relaxed text-inherit"><p>No need to recreate the following project structure yourself by hand. You can check it out <a href="https://github.com/paddy-exe/vcpkg-simple-scons-test"  target="_blank" rel="noreferrer" data-new-tab-note="opens in a new tab">here</a></p></div></div><p>For using the vcpkg package manager we assume similarly to the last section the following folder structure:</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-sh" data-lang="sh"><span class="line"><span class="cl">vcpkg-simple-scons-test/ <span class="c1"># root folder name</span>
+</span></span><span class="line"><span class="cl"><span class="p">|</span>
+</span></span><span class="line"><span class="cl">+--src/                   <span class="c1"># source code of the program</span>
+</span></span><span class="line"><span class="cl"><span class="p">|</span>   <span class="p">|</span>                     <span class="c1"># we are building</span>
+</span></span><span class="line"><span class="cl"><span class="p">|</span>   +--helloworld.cpp
+</span></span><span class="line"><span class="cl"><span class="p">|</span>   +--helloworld.h
+</span></span><span class="line"><span class="cl"><span class="p">|</span>
+</span></span><span class="line"><span class="cl">+--SConstruct             <span class="c1"># SCons build file</span></span></span></code></pre></div></div>
+<p>Next up, we will install vcpkg. For that, you will first need to clone vcpkg to a folder of your choice on your system.</p>
+<div class="admonition relative overflow-hidden rounded-lg border-l-4 my-3 px-4 py-3 shadow-sm" data-type="note">
+      <div class="flex items-center gap-2 font-semibold text-inherit">
+        <div class="flex shrink-0 h-5 w-5 items-center justify-center text-lg"><span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M256 0C114.6 0 0 114.6 0 256s114.6 256 256 256s256-114.6 256-256S397.4 0 256 0zM256 128c17.67 0 32 14.33 32 32c0 17.67-14.33 32-32 32S224 177.7 224 160C224 142.3 238.3 128 256 128zM296 384h-80C202.8 384 192 373.3 192 360s10.75-24 24-24h16v-64H224c-13.25 0-24-10.75-24-24S210.8 224 224 224h32c13.25 0 24 10.75 24 24v88h16c13.25 0 24 10.75 24 24S309.3 384 296 384z"/></svg>
+</span></div>
+        <div class="grow">
+          Note
+        </div>
+      </div><div class="admonition-content mt-3 text-base leading-relaxed text-inherit"><p>If you want to set up your project to use a CI/CD pipeline like GitHub Actions you will want to move the <code>vcpkg</code> install
+folder inside your project as a git submodule. In this example we will follow the
+<a href="https://learn.microsoft.com/en-us/vcpkg/get_started/get-started?pivots=shell-powershell"  target="_blank" rel="noreferrer" data-new-tab-note="opens in a new tab">official docs instructions</a>
+instead. If you already have vcpkg installed, you can skip this section.</p></div></div>
+<h4 class="relative group">Installation of vcpkg
+    <div id="installation-of-vcpkg" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#installation-of-vcpkg" aria-label="Anchor">#</a>
+    </span>
+    
+</h4>
+<ol>
+<li>Clone the project via <code>git clone</code> on your system</li>
+</ol>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-sh" data-lang="sh"><span class="line"><span class="cl">git clone https://github.com/microsoft/vcpkg.git</span></span></code></pre></div></div>
+<ol start="2">
+<li>Change into the directory</li>
+</ol>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-sh" data-lang="sh"><span class="line"><span class="cl"><span class="nb">cd</span> vcpkg</span></span></code></pre></div></div>
+<ol start="3">
+<li>Execute the bootstrap script</li>
+</ol>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-sh" data-lang="sh"><span class="line"><span class="cl">.<span class="se">\b</span>ootstrap-vcpkg.bat</span></span></code></pre></div></div>
+<ol start="4">
+<li>Set the environment variables to the path of your vcpkg installation directory</li>
+</ol>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-sh" data-lang="sh"><span class="line"><span class="cl"><span class="nv">VCPKG_ROOT</span> <span class="o">=</span> <span class="s2">&#34;C:\path\to\vcpkg&#34;</span> <span class="c1"># tells vcpkg where it is installed</span>
+</span></span><span class="line"><span class="cl"><span class="nv">PATH</span> <span class="o">=</span> <span class="s2">&#34;VCPKG_ROOT&#34;</span>             <span class="c1"># add VCPKG_ROOT to your path variable</span></span></span></code></pre></div></div>
+
+<h4 class="relative group">Setting up vcpkg for the project and installing dependencies
+    <div id="setting-up-vcpkg-for-the-project-and-installing-dependencies" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#setting-up-vcpkg-for-the-project-and-installing-dependencies" aria-label="Anchor">#</a>
+    </span>
+    
+</h4>
+<ol>
+<li>Change into the project directory / Open the project path in the terminal</li>
+</ol>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-sh" data-lang="sh"><span class="line"><span class="cl"><span class="nb">cd</span> vcpkg-simple-scons-test/</span></span></code></pre></div></div>
+<ol start="2">
+<li>Create a new <code>vcpkg</code> &ldquo;application&rdquo; and thereby a manifest file <code>vcpkg.json</code> in your project directory which gives <code>vcpkg</code> information which dependencies
+you want installed.</li>
+</ol>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-sh" data-lang="sh"><span class="line"><span class="cl">vcpkg new --application</span></span></code></pre></div></div>
+<div class="admonition relative overflow-hidden rounded-lg border-l-4 my-3 px-4 py-3 shadow-sm" data-type="warning">
+      <div class="flex items-center gap-2 font-semibold text-inherit">
+        <div class="flex shrink-0 h-5 w-5 items-center justify-center text-lg"><span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M506.3 417l-213.3-364c-16.33-28-57.54-28-73.98 0l-213.2 364C-10.59 444.9 9.849 480 42.74 480h426.6C502.1 480 522.6 445 506.3 417zM232 168c0-13.25 10.75-24 24-24S280 154.8 280 168v128c0 13.25-10.75 24-23.1 24S232 309.3 232 296V168zM256 416c-17.36 0-31.44-14.08-31.44-31.44c0-17.36 14.07-31.44 31.44-31.44s31.44 14.08 31.44 31.44C287.4 401.9 273.4 416 256 416z"/></svg>
+</span></div>
+        <div class="grow">
+          Warning
+        </div>
+      </div><div class="admonition-content mt-3 text-base leading-relaxed text-inherit"><p>If you get any errors calling <code>vcpkg</code> here saying vcpkg is not a known command your <code>PATH</code> variable may not have been set/updated correctly.</p></div></div><ol start="3">
+<li>Next up we will add the <code>fmt</code> library dependency to our <code>vcpkg.json</code></li>
+</ol>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-sh" data-lang="sh"><span class="line"><span class="cl">vcpkg add port fmt</span></span></code></pre></div></div>
+<p>It should now look like this:</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-json" data-lang="json"><span class="line"><span class="cl"><span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="nt">&#34;dependencies&#34;</span><span class="p">:</span> <span class="p">[</span>
+</span></span><span class="line"><span class="cl">        <span class="s2">&#34;fmt&#34;</span>
+</span></span><span class="line"><span class="cl">    <span class="p">]</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div></div>
+<ol start="4">
+<li>In your project directory instruct vcpkg to install the dependencies described in the <code>vcpkg.json</code></li>
+</ol>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-sh" data-lang="sh"><span class="line"><span class="cl">vcpkg install</span></span></code></pre></div></div>
+<p>If that step has worked correctly you should now have a new folder inside your project directory called <code>vcpkg_installed</code>.
+In there you will see two folders. One named <code>vcpkg</code> which contains some internal vcpkg configuration files.
+The other one will be named after your system configuration. If you are on Windows, it will be called something like <code>x64-windows</code>
+and similarly if you are on macOS or Linux. In there you can find the library header files for the installed <code>fmt</code> library
+(inside <code>include/fmt</code>) and the dynamic library in <code>lib/libfmt.*</code> (The &ldquo;*&rdquo; asterisk is here a placeholder for the file suffix specific to your running system).</p>
+
+<h4 class="relative group">Main source file
+    <div id="main-source-file-1" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#main-source-file-1" aria-label="Anchor">#</a>
+    </span>
+    
+</h4>
+<p>Next up, let&rsquo;s go through the <code>helloworld.cpp</code> file content. Similarly to the section when integrating a library manually, we are including the <code>fmt</code> library.</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-cpp" data-lang="cpp"><span class="line"><span class="cl"><span class="c1">// helloworld.cpp source file
+</span></span></span><span class="line"><span class="cl"><span class="cp">#include</span> <span class="cpf">&lt;fmt/core.h&gt;</span><span class="cp">
+</span></span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="kt">int</span> <span class="nf">main</span><span class="p">()</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="n">fmt</span><span class="o">::</span><span class="n">print</span><span class="p">(</span><span class="s">&#34;Hello World!</span><span class="se">\n</span><span class="s">&#34;</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="mi">0</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div></div>
+<p>Instead of using the standard library we are including the <code>fmt</code> library and use its print function to output <code>Hello World!</code> to the console.</p>
+<p>Now to finish everything up we will create a new SConstruct file specific to this setup.</p>
+
+<h4 class="relative group">Setting up the SConstruct file
+    <div id="setting-up-the-sconstruct-file-1" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#setting-up-the-sconstruct-file-1" aria-label="Anchor">#</a>
+    </span>
+    
+</h4>
+<p>For now copy this content below, and we will go through it again for the content that is specific to vcpkg.</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-py" data-lang="py"><span class="line"><span class="cl"><span class="ch">#!/usr/bin/env python</span>
+</span></span><span class="line"><span class="cl"><span class="kn">import</span> <span class="nn">os</span>
+</span></span><span class="line"><span class="cl"><span class="kn">import</span> <span class="nn">sys</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="n">env</span> <span class="o">=</span> <span class="n">Environment</span><span class="p">()</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="c1"># Glob search through source files given a specific pattern</span>
+</span></span><span class="line"><span class="cl"><span class="n">sources</span> <span class="o">=</span> <span class="n">Glob</span><span class="p">(</span><span class="s2">&#34;src/*.cpp&#34;</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">if</span> <span class="n">sys</span><span class="o">.</span><span class="n">platform</span> <span class="o">==</span> <span class="s2">&#34;darwin&#34;</span><span class="p">:</span>
+</span></span><span class="line"><span class="cl">    <span class="n">vcpkg_lib_path</span> <span class="o">=</span> <span class="s2">&#34;vcpkg_installed/&#34;</span>
+</span></span><span class="line"><span class="cl">    <span class="n">env</span><span class="o">.</span><span class="n">Append</span><span class="p">(</span><span class="n">CPPPATH</span><span class="o">=</span><span class="p">[</span><span class="s2">&#34;vcpkg_installed/arm64-osx/include&#34;</span><span class="p">])</span>
+</span></span><span class="line"><span class="cl">    <span class="n">env</span><span class="o">.</span><span class="n">Append</span><span class="p">(</span><span class="n">LIBPATH</span><span class="o">=</span><span class="s2">&#34;vcpkg_installed/arm64-osx/lib/&#34;</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="k">elif</span> <span class="n">sys</span><span class="o">.</span><span class="n">platform</span> <span class="o">==</span> <span class="s2">&#34;win32&#34;</span> <span class="ow">or</span> <span class="n">sys</span><span class="o">.</span><span class="n">platform</span> <span class="o">==</span> <span class="s2">&#34;msys&#34;</span><span class="p">:</span>
+</span></span><span class="line"><span class="cl">    <span class="n">env</span><span class="o">.</span><span class="n">Append</span><span class="p">(</span><span class="n">CPPPATH</span><span class="o">=</span><span class="p">[</span><span class="s2">&#34;vcpkg_installed/x64-windows/include&#34;</span><span class="p">])</span>
+</span></span><span class="line"><span class="cl">    <span class="n">env</span><span class="o">.</span><span class="n">Append</span><span class="p">(</span><span class="n">LIBPATH</span><span class="o">=</span><span class="s2">&#34;vcpkg_installed/x64-windows/lib/&#34;</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="k">elif</span> <span class="n">sys</span><span class="o">.</span><span class="n">platform</span> <span class="o">==</span> <span class="s2">&#34;linux&#34;</span><span class="p">:</span>
+</span></span><span class="line"><span class="cl">    <span class="n">env</span><span class="o">.</span><span class="n">Append</span><span class="p">(</span><span class="n">CPPPATH</span><span class="o">=</span><span class="p">[</span><span class="s2">&#34;vcpkg_installed/x64-linux/include&#34;</span><span class="p">])</span>
+</span></span><span class="line"><span class="cl">    <span class="n">env</span><span class="o">.</span><span class="n">Append</span><span class="p">(</span><span class="n">LIBPATH</span><span class="o">=</span><span class="s2">&#34;vcpkg_installed/x64-linux/lib/&#34;</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="k">else</span><span class="p">:</span>
+</span></span><span class="line"><span class="cl">    <span class="nb">print</span><span class="p">(</span><span class="s2">&#34;Your system is not supported by the the SConstruct file. Exciting.&#34;</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">    <span class="n">env</span><span class="o">.</span><span class="n">Exit</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="c1"># set c++ standard to 11</span>
+</span></span><span class="line"><span class="cl"><span class="n">env</span><span class="o">.</span><span class="n">Append</span><span class="p">(</span><span class="n">CXXFLAGS</span><span class="o">=</span><span class="p">[</span><span class="s1">&#39;-std=c++11&#39;</span><span class="p">])</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="c1"># set name of library/ies to be linked</span>
+</span></span><span class="line"><span class="cl"><span class="n">env</span><span class="o">.</span><span class="n">Append</span><span class="p">(</span><span class="n">LIBS</span><span class="o">=</span><span class="p">[</span><span class="s2">&#34;libfmt&#34;</span><span class="p">])</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="c1"># Create a runnable program given the source files with all their dependencies</span>
+</span></span><span class="line"><span class="cl"><span class="n">env</span><span class="o">.</span><span class="n">Program</span><span class="p">(</span><span class="s2">&#34;helloworld&#34;</span><span class="p">,</span> <span class="n">sources</span><span class="p">)</span></span></span></code></pre></div></div>
+<p>The main differences between the vcpkg version and the manual way are two-fold:</p>
+<ol>
+<li>You have to specify a lot of boilerplate code for each operating system to handle the different <code>CPPPATH</code>&rsquo;s and <code>LIBPATH</code>&rsquo;s.
+This could perhaps be handled differently by giving <code>vcpkg</code> instructions to package every platform library together. I haven&rsquo;t found such a solution (yet).</li>
+<li>You don&rsquo;t need to specify the <code>rpath</code> anymore. This will be automatically handled by <code>vcpkg</code>.</li>
+</ol>
+<p>Your final project structure should now look something like this:</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-sh" data-lang="sh"><span class="line"><span class="cl">vcpkg-simple-scons-test/      <span class="c1"># root folder name</span>
+</span></span><span class="line"><span class="cl"><span class="p">|</span>
+</span></span><span class="line"><span class="cl">+--src/                       <span class="c1"># source code of the program</span>
+</span></span><span class="line"><span class="cl"><span class="p">|</span>   <span class="p">|</span>                         <span class="c1"># we are building</span>
+</span></span><span class="line"><span class="cl"><span class="p">|</span>   +--helloworld.cpp
+</span></span><span class="line"><span class="cl"><span class="p">|</span>   +--helloworld.h
+</span></span><span class="line"><span class="cl"><span class="p">|</span>
+</span></span><span class="line"><span class="cl">+--vcpkg_installed/           <span class="c1"># location of installed libraries sources and binaries and configuration information</span>
+</span></span><span class="line"><span class="cl"><span class="p">|</span>   <span class="p">|</span>                     
+</span></span><span class="line"><span class="cl"><span class="p">|</span>   +--arm64-osx/             <span class="c1"># will be named differently for each running platform</span>
+</span></span><span class="line"><span class="cl"><span class="p">|</span>   <span class="p">|</span>
+</span></span><span class="line"><span class="cl"><span class="p">|</span>   +--vcpkg/             
+</span></span><span class="line"><span class="cl"><span class="p">|</span>
+</span></span><span class="line"><span class="cl">+--SConstruct                 <span class="c1"># SCons build file</span>
+</span></span><span class="line"><span class="cl"><span class="p">|</span>
+</span></span><span class="line"><span class="cl">+--vcpkg-configuration.json
+</span></span><span class="line"><span class="cl"><span class="p">|</span>
+</span></span><span class="line"><span class="cl">+--vcpkg.json                 <span class="c1"># vcpkg library configuration json</span></span></span></code></pre></div></div>
+
+<h4 class="relative group">Compiling the program
+    <div id="compiling-the-program-1" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#compiling-the-program-1" aria-label="Anchor">#</a>
+    </span>
+    
+</h4>
+<p>To build the executable you need to call SCons in your top project path:</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-sh" data-lang="sh"><span class="line"><span class="cl">scons</span></span></code></pre></div></div>
+
+<h4 class="relative group">Running the program
+    <div id="running-the-program-1" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#running-the-program-1" aria-label="Anchor">#</a>
+    </span>
+    
+</h4>
+<p>If compiled this program and everything worked you will have created an executable called <code>helloworld</code> as described above in the SConstruct file.
+Now, if you run this program by calling</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-sh" data-lang="sh"><span class="line"><span class="cl">./helloworld    <span class="c1"># this might have different filenames on e.g. Windows so be sure to add those here too</span></span></span></code></pre></div></div>
+<p>You will now receive the following output in the console:</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-sh" data-lang="sh"><span class="line"><span class="cl">Hello World!</span></span></code></pre></div></div>
+<p>Congrats!!! 🥳🥳🥳 Now you know how to integrate third-party libraries using vcpkg into your build process with SCons.</p>
+
+<h3 class="relative group">conan
+    <div id="conan" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#conan" aria-label="Anchor">#</a>
+    </span>
+    
+</h3>
+<div class="admonition relative overflow-hidden rounded-lg border-l-4 my-3 px-4 py-3 shadow-sm" data-type="info">
+      <div class="flex items-center gap-2 font-semibold text-inherit">
+        <div class="flex shrink-0 h-5 w-5 items-center justify-center text-lg"><span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M256 0C114.6 0 0 114.6 0 256s114.6 256 256 256s256-114.6 256-256S397.4 0 256 0zM256 128c17.67 0 32 14.33 32 32c0 17.67-14.33 32-32 32S224 177.7 224 160C224 142.3 238.3 128 256 128zM296 384h-80C202.8 384 192 373.3 192 360s10.75-24 24-24h16v-64H224c-13.25 0-24-10.75-24-24S210.8 224 224 224h32c13.25 0 24 10.75 24 24v88h16c13.25 0 24 10.75 24 24S309.3 384 296 384z"/></svg>
+</span></div>
+        <div class="grow">
+          Info
+        </div>
+      </div><div class="admonition-content mt-3 text-base leading-relaxed text-inherit"><p>No need to recreate the following project structure yourself by hand. You can check it out <a href="https://github.com/paddy-exe/conan-simple-scons-test"  target="_blank" rel="noreferrer" data-new-tab-note="opens in a new tab">here</a></p></div></div><p>For using the conan package manager we assume similarly to the last sections the following folder structure:</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-sh" data-lang="sh"><span class="line"><span class="cl">conan-simple-scons-test/ <span class="c1"># root folder name</span>
+</span></span><span class="line"><span class="cl"><span class="p">|</span>
+</span></span><span class="line"><span class="cl">+--src/                   <span class="c1"># source code of the program</span>
+</span></span><span class="line"><span class="cl"><span class="p">|</span>   <span class="p">|</span>                     <span class="c1"># we are building</span>
+</span></span><span class="line"><span class="cl"><span class="p">|</span>   +--helloworld.cpp
+</span></span><span class="line"><span class="cl"><span class="p">|</span>   +--helloworld.h
+</span></span><span class="line"><span class="cl"><span class="p">|</span>
+</span></span><span class="line"><span class="cl">+--SConstruct             <span class="c1"># SCons build file</span></span></span></code></pre></div></div>
+
+<h4 class="relative group">Installation of conan
+    <div id="installation-of-conan" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#installation-of-conan" aria-label="Anchor">#</a>
+    </span>
+    
+</h4>
+<p>You can install conan via your Python&rsquo;s pip CLI tool like this:</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-sh" data-lang="sh"><span class="line"><span class="cl">pip install conan</span></span></code></pre></div></div>
+<p>Alternatively you can use software package managers such as brew (macOS, Linux) or scoop (Windows).</p>
+
+<h4 class="relative group">Creating conanfile.py
+    <div id="creating-conanfilepy" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#creating-conanfilepy" aria-label="Anchor">#</a>
+    </span>
+    
+</h4>
+<p>To use conan you need to configure how it should work. Conan has integrations for various build-systems such as CMake and SCons.
+This means that conan will generate files for the build-system so it knows where the library files are.
+Since we are using SCons we will have to specify that which will make it easier for us later on.
+Also, we have to set which library we want to be installed (in our case here the <code>fmt</code> library).</p>
+<p>We will then create the <code>conanfile.py</code> file with the following content.</p>
+<div class="admonition relative overflow-hidden rounded-lg border-l-4 my-3 px-4 py-3 shadow-sm" data-type="note">
+      <div class="flex items-center gap-2 font-semibold text-inherit">
+        <div class="flex shrink-0 h-5 w-5 items-center justify-center text-lg"><span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M256 0C114.6 0 0 114.6 0 256s114.6 256 256 256s256-114.6 256-256S397.4 0 256 0zM256 128c17.67 0 32 14.33 32 32c0 17.67-14.33 32-32 32S224 177.7 224 160C224 142.3 238.3 128 256 128zM296 384h-80C202.8 384 192 373.3 192 360s10.75-24 24-24h16v-64H224c-13.25 0-24-10.75-24-24S210.8 224 224 224h32c13.25 0 24 10.75 24 24v88h16c13.25 0 24 10.75 24 24S309.3 384 296 384z"/></svg>
+</span></div>
+        <div class="grow">
+          Note
+        </div>
+      </div><div class="admonition-content mt-3 text-base leading-relaxed text-inherit"><p>You could alternatively write <code>conanfile.txt</code> files as well, but I would recommend directly
+getting used to the python syntax as it supports more complex setups and scripting support such as with SCons.</p></div></div><div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-py" data-lang="py"><span class="line"><span class="cl"><span class="kn">from</span> <span class="nn">conan</span> <span class="kn">import</span> <span class="n">ConanFile</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">class</span> <span class="nc">ExampleRecipe</span><span class="p">(</span><span class="n">ConanFile</span><span class="p">):</span>
+</span></span><span class="line"><span class="cl">    <span class="n">generators</span> <span class="o">=</span> <span class="s2">&#34;SConsDeps&#34;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    <span class="k">def</span> <span class="nf">requirements</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+</span></span><span class="line"><span class="cl">        <span class="bp">self</span><span class="o">.</span><span class="n">requires</span><span class="p">(</span><span class="s2">&#34;fmt/11.0.2&#34;</span><span class="p">)</span></span></span></code></pre></div></div>
+<p>We are creating a class for our recipe which conan will use to build our libraries. The class depends on
+the conan class <code>ConanFile</code>. Next up, we will use the <code>SConsDeps</code> generator for SCons. If you want to
+change how conan will generate the necessary files so e.g. you can use different build-systems on Windows and macOS
+you can specify that in the <a href="https://docs.conan.io/2/reference/conanfile/methods/generate.html#generate"  target="_blank" rel="noreferrer" data-new-tab-note="opens in a new tab"><code>generate()</code></a> method.
+This would be out of bounds for this blog post, so we will only use the given generator.</p>
+<p>In the <code>requirements()</code> method we specify which library (and optionally which version) we want to install.
+Here we specify the <code>fmt</code> library with the version <code>11.0.2</code>.</p>
+<p>The given library/libraries has/have to be present in the <a href="https://conan.io/center"  target="_blank" rel="noreferrer" data-new-tab-note="opens in a new tab">ConanCenter</a> since conan will use the recipes stored
+there to figure out where to download and how to compile the libraries. You can also <a href="https://docs.conan.io/2/tutorial/creating_packages/create_your_first_package.html"  target="_blank" rel="noreferrer" data-new-tab-note="opens in a new tab">create your own recipe</a>
+if the library you want to use doesn&rsquo;t have a recipe available. Explaining how that can be done is also out of scope for this post
+so can take a look at the official documentation.</p>
+
+<h4 class="relative group">Main source file
+    <div id="main-source-file-2" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#main-source-file-2" aria-label="Anchor">#</a>
+    </span>
+    
+</h4>
+<p>The <code>helloworld.cpp</code> file is the same as in the vcpkg section:</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-cpp" data-lang="cpp"><span class="line"><span class="cl"><span class="c1">// helloworld.cpp source file
+</span></span></span><span class="line"><span class="cl"><span class="cp">#include</span> <span class="cpf">&lt;fmt/core.h&gt;</span><span class="cp">
+</span></span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="kt">int</span> <span class="nf">main</span><span class="p">()</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="n">fmt</span><span class="o">::</span><span class="n">print</span><span class="p">(</span><span class="s">&#34;Hello World!</span><span class="se">\n</span><span class="s">&#34;</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="mi">0</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div></div>
+<p>Instead of using the standard library we are including the <code>fmt</code> library and use its print function to output <code>Hello World!</code> to the console.</p>
+
+<h4 class="relative group">Setting up conan for the project and installing dependencies
+    <div id="setting-up-conan-for-the-project-and-installing-dependencies" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#setting-up-conan-for-the-project-and-installing-dependencies" aria-label="Anchor">#</a>
+    </span>
+    
+</h4>
+<ol>
+<li>Run conan with the following commands to let conan create a build profile for your development environment.
+This will contain information such as the C/C++ compiler, the operating system, chip architecture and more.
+This file can be edited manually as well. conan will use the command to guess the best fitting profile.</li>
+</ol>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-sh" data-lang="sh"><span class="line"><span class="cl">conan profile detect --force</span></span></code></pre></div></div>
+<ol start="2">
+<li>Change into the project directory / Open the project path in the terminal</li>
+</ol>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-sh" data-lang="sh"><span class="line"><span class="cl"><span class="nb">cd</span> conan-simple-scons-test/</span></span></code></pre></div></div>
+<ol start="3">
+<li>Call conan to download and compile the libraries specified by the <code>conanfile.py</code> (or <code>.txt</code>) file</li>
+</ol>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-sh" data-lang="sh"><span class="line"><span class="cl">conan install . --output-folder<span class="o">=</span>build --build<span class="o">=</span>missing</span></span></code></pre></div></div>
+<p>Within the arguments we are specifying with the <code>--output-folder</code> where the generated files should be placed in.
+The <code>--build</code> flag specifies which libraries dependencies should be built from source. Conan by default caches
+already built libraries to not unnecessarily build them every time. By setting it to <code>missing</code> we set it to only
+compile the ones which are not already locally cached.</p>
+<p>This step will generate the file important for SCons to know where the libraries and their source code are located.
+This file is called <code>SConscript_conandeps</code> and looks like this:</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-py" data-lang="py"><span class="line"><span class="cl"><span class="n">conandeps</span> <span class="o">=</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">        <span class="s2">&#34;conandeps&#34;</span> <span class="p">:</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">            <span class="s2">&#34;CPPPATH&#34;</span>     <span class="p">:</span> <span class="p">[</span><span class="s1">&#39;/Users/patrick/.conan2/p/b/fmt37ee0f216967f/p/include&#39;</span><span class="p">],</span>
+</span></span><span class="line"><span class="cl">            <span class="s2">&#34;LIBPATH&#34;</span>     <span class="p">:</span> <span class="p">[</span><span class="s1">&#39;/Users/patrick/.conan2/p/b/fmt37ee0f216967f/p/lib&#39;</span><span class="p">],</span>
+</span></span><span class="line"><span class="cl">            <span class="s2">&#34;BINPATH&#34;</span>     <span class="p">:</span> <span class="p">[</span><span class="s1">&#39;/Users/patrick/.conan2/p/b/fmt37ee0f216967f/p/bin&#39;</span><span class="p">],</span>
+</span></span><span class="line"><span class="cl">            <span class="s2">&#34;LIBS&#34;</span>        <span class="p">:</span> <span class="p">[</span><span class="s1">&#39;fmt&#39;</span><span class="p">],</span>
+</span></span><span class="line"><span class="cl">            <span class="s2">&#34;FRAMEWORKS&#34;</span>  <span class="p">:</span> <span class="p">[],</span>
+</span></span><span class="line"><span class="cl">            <span class="s2">&#34;FRAMEWORKPATH&#34;</span> <span class="p">:</span> <span class="p">[],</span>
+</span></span><span class="line"><span class="cl">            <span class="s2">&#34;CPPDEFINES&#34;</span>  <span class="p">:</span> <span class="p">[],</span>
+</span></span><span class="line"><span class="cl">            <span class="s2">&#34;CXXFLAGS&#34;</span>    <span class="p">:</span> <span class="p">[],</span>
+</span></span><span class="line"><span class="cl">            <span class="s2">&#34;CCFLAGS&#34;</span>     <span class="p">:</span> <span class="p">[],</span>
+</span></span><span class="line"><span class="cl">            <span class="s2">&#34;SHLINKFLAGS&#34;</span> <span class="p">:</span> <span class="p">[],</span>
+</span></span><span class="line"><span class="cl">            <span class="s2">&#34;LINKFLAGS&#34;</span>   <span class="p">:</span> <span class="p">[],</span>
+</span></span><span class="line"><span class="cl">        <span class="p">},</span>
+</span></span><span class="line"><span class="cl">        
+</span></span><span class="line"><span class="cl">        
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">        <span class="s2">&#34;fmt&#34;</span> <span class="p">:</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">            <span class="s2">&#34;CPPPATH&#34;</span>     <span class="p">:</span> <span class="p">[</span><span class="s1">&#39;/Users/patrick/.conan2/p/b/fmt37ee0f216967f/p/include&#39;</span><span class="p">],</span>
+</span></span><span class="line"><span class="cl">            <span class="s2">&#34;LIBPATH&#34;</span>     <span class="p">:</span> <span class="p">[</span><span class="s1">&#39;/Users/patrick/.conan2/p/b/fmt37ee0f216967f/p/lib&#39;</span><span class="p">],</span>
+</span></span><span class="line"><span class="cl">            <span class="s2">&#34;BINPATH&#34;</span>     <span class="p">:</span> <span class="p">[</span><span class="s1">&#39;/Users/patrick/.conan2/p/b/fmt37ee0f216967f/p/bin&#39;</span><span class="p">],</span>
+</span></span><span class="line"><span class="cl">            <span class="s2">&#34;LIBS&#34;</span>        <span class="p">:</span> <span class="p">[],</span>
+</span></span><span class="line"><span class="cl">            <span class="s2">&#34;FRAMEWORKS&#34;</span>  <span class="p">:</span> <span class="p">[],</span>
+</span></span><span class="line"><span class="cl">            <span class="s2">&#34;FRAMEWORKPATH&#34;</span> <span class="p">:</span> <span class="p">[],</span>
+</span></span><span class="line"><span class="cl">            <span class="s2">&#34;CPPDEFINES&#34;</span>  <span class="p">:</span> <span class="p">[],</span>
+</span></span><span class="line"><span class="cl">            <span class="s2">&#34;CXXFLAGS&#34;</span>    <span class="p">:</span> <span class="p">[],</span>
+</span></span><span class="line"><span class="cl">            <span class="s2">&#34;CCFLAGS&#34;</span>     <span class="p">:</span> <span class="p">[],</span>
+</span></span><span class="line"><span class="cl">            <span class="s2">&#34;SHLINKFLAGS&#34;</span> <span class="p">:</span> <span class="p">[],</span>
+</span></span><span class="line"><span class="cl">            <span class="s2">&#34;LINKFLAGS&#34;</span>   <span class="p">:</span> <span class="p">[],</span>
+</span></span><span class="line"><span class="cl">        <span class="p">},</span>
+</span></span><span class="line"><span class="cl">        <span class="s2">&#34;fmt_version&#34;</span> <span class="p">:</span> <span class="s2">&#34;11.0.2&#34;</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">        
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="n">Return</span><span class="p">(</span><span class="s1">&#39;conandeps&#39;</span><span class="p">)</span></span></span></code></pre></div></div>
+<p>You can see that there is a <code>conandeps</code> python dictionary in which there are two dictionaries.
+One called <code>conandeps</code> and the other <code>fmt</code>. They again contain keys for <code>CPPPATH</code>, <code>LIBPATH</code>
+and <code>BINPATH</code> which you may recognize from the section about manually integrating libraries.
+This is one of the main advantages of a generator/integration of a build-system into a C/C++ package manager.
+When we had to manually define and update those variables ourselves in the previous sections we can now let conan
+take over this tedious task.</p>
+<p>This file can be referenced and read by our SConstruct file in the next stage.</p>
+
+<h4 class="relative group">Setting up the SConstruct file
+    <div id="setting-up-the-sconstruct-file-2" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#setting-up-the-sconstruct-file-2" aria-label="Anchor">#</a>
+    </span>
+    
+</h4>
+<p>The SConstruct looks like this:</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-py" data-lang="py"><span class="line"><span class="cl"><span class="ch">#!/usr/bin/env python</span>
+</span></span><span class="line"><span class="cl"><span class="kn">import</span> <span class="nn">os</span>
+</span></span><span class="line"><span class="cl"><span class="kn">import</span> <span class="nn">sys</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="n">env</span> <span class="o">=</span> <span class="n">Environment</span><span class="p">()</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="c1"># Glob search through source files given a specific file type pattern</span>
+</span></span><span class="line"><span class="cl"><span class="n">sources</span> <span class="o">=</span> <span class="n">Glob</span><span class="p">(</span><span class="s2">&#34;src/*.cpp&#34;</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="c1"># You can use conandeps to get the information</span>
+</span></span><span class="line"><span class="cl"><span class="c1"># for all the dependencies.</span>
+</span></span><span class="line"><span class="cl"><span class="n">conandeps</span> <span class="o">=</span> <span class="n">SConscript</span><span class="p">(</span><span class="s1">&#39;build/SConscript_conandeps&#39;</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="n">conan_flags</span> <span class="o">=</span> <span class="n">conandeps</span><span class="p">[</span><span class="s2">&#34;conandeps&#34;</span><span class="p">]</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="c1"># Or use the name of the requirement if</span>
+</span></span><span class="line"><span class="cl"><span class="c1"># you only want the information about that one.</span>
+</span></span><span class="line"><span class="cl"><span class="n">fmt_flags</span> <span class="o">=</span> <span class="n">conandeps</span><span class="p">[</span><span class="s2">&#34;fmt&#34;</span><span class="p">]</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="c1"># set C++ standard to 11</span>
+</span></span><span class="line"><span class="cl"><span class="n">env</span><span class="o">.</span><span class="n">Append</span><span class="p">(</span><span class="n">CXXFLAGS</span><span class="o">=</span><span class="p">[</span><span class="s1">&#39;-std=c++11&#39;</span><span class="p">])</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="c1"># Merge flags with optional other predefined flags </span>
+</span></span><span class="line"><span class="cl"><span class="n">env</span><span class="o">.</span><span class="n">MergeFlags</span><span class="p">(</span><span class="n">conan_flags</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="c1"># Create a runnable program given the source files with all their dependencies</span>
+</span></span><span class="line"><span class="cl"><span class="n">env</span><span class="o">.</span><span class="n">Program</span><span class="p">(</span><span class="s2">&#34;helloworld&#34;</span><span class="p">,</span> <span class="n">sources</span><span class="p">)</span></span></span></code></pre></div></div>
+<p>In this file we are loading the contents via the <code>SConscript()</code> method into a <code>conandeps</code> object.
+From this object we are reading out the different flags. We can choose to read out the flags from
+every library which conan installed (here called <code>conan_flags</code>) or only specific library flags
+(here <code>fmt_flags</code>). We merge those flags with the already predefined environment flags using the
+<code>MergeFlags</code> method.</p>
+
+<h4 class="relative group">Compiling the program
+    <div id="compiling-the-program-2" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#compiling-the-program-2" aria-label="Anchor">#</a>
+    </span>
+    
+</h4>
+<p>To build the executable you need to call SCons in your top project path:</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-sh" data-lang="sh"><span class="line"><span class="cl">scons</span></span></code></pre></div></div>
+
+<h4 class="relative group">Running the program
+    <div id="running-the-program-2" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#running-the-program-2" aria-label="Anchor">#</a>
+    </span>
+    
+</h4>
+<p>If compiled this program and everything worked you will have created an executable called <code>helloworld</code> as described above in the SConstruct file.
+Now, if you run this program by calling</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-sh" data-lang="sh"><span class="line"><span class="cl">./helloworld    <span class="c1"># this might have different filenames on e.g. Windows so be sure to add those here too</span></span></span></code></pre></div></div>
+<p>You will now receive the following output in the console:</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-sh" data-lang="sh"><span class="line"><span class="cl">Hello World!</span></span></code></pre></div></div>
+<p>Congrats!!!🥳🥳🥳 Now you know how to integrate third-party libraries using conan into your build process with SCons.</p>
+
+<h2 class="relative group">Conclusion
+    <div id="conclusion" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#conclusion" aria-label="Anchor">#</a>
+    </span>
+    
+</h2>
+<p>After reading through this (long) post you will have hopefully gained a deeper understanding how library linking
+with SCons works and how package managers can help you automate the tedious parts of library version tracking and
+compilation setup. I myself learned certainly quite a lot in researching this topic as a C++ learner.
+I started this to understand how external libraries can be integrated into Godot using the GDExtension system.
+All of this here can also be directly applied with the GDExtension system when using it with the SCons build-system.
+This post content will also be contributed in a denser format to the official Godot documentation at a later time
+after publishing.</p>
+
+<h2 class="relative group">Thanks and Support
+    <div id="thanks-and-support" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#thanks-and-support" aria-label="Anchor">#</a>
+    </span>
+    
+</h2>
+<p>If you liked this post and would like to support me with a digital hot beverage as a thank you, you can do so
+via my <a href="https://ko-fi.com/flamelizard"  target="_blank" rel="noreferrer" data-new-tab-note="opens in a new tab">Ko-Fi</a>. Thank you very much for reading!</p>
+
+          
+          
+          
+        </div>
+        
+        
+
+        
+
+        
+
+      </div>
+    </section>
+
+    
+    <footer class="pt-8 max-w-prose print:hidden">
+      
+  
+    
+    
+    
+    <div class="pt-8">
+      <hr class="border-dotted border-neutral-300 dark:border-neutral-600">
+      <div class="flex justify-between pt-3">
+        <span class="flex flex-col">
+          
+            <a
+              class="flex text-neutral-700 hover:text-primary-600 dark:text-neutral dark:hover:text-primary-400"
+              href="/public/index.html/posts/contributing-to-godot-visual-shader-nodes/">
+              <span class="leading-6">
+                <span class="inline-block rtl:rotate-180">&larr;</span>&ensp;Contributing to Godot - Visual Shaders Nodes
+              </span>
+            </a>
+            
+              <span class="ms-6 mt-1 text-xs text-neutral-500 dark:text-neutral-400">
+                <time datetime="2023-04-22T00:00:00&#43;00:00">22 April 2023</time>
+              </span>
+            
+          
+        </span>
+        <span class="flex flex-col items-end">
+          
+        </span>
+      </div>
+    </div>
+  
+
+
+      
+
+    </footer>
+  </article>
+
+        
+
+
+  
+
+
+
+
+
+
+
+
+
+
+<div
+  id="scroll-to-top"
+  class="fixed bottom-6 end-6 z-50 transform translate-y-4 opacity-0 duration-200">
+  <a
+    href="#the-top"
+    class="pointer-events-auto flex h-12 w-12 items-center justify-center rounded-full bg-neutral/50 text-xl text-neutral-700 hover:text-primary-600 dark:bg-neutral-800/50 dark:text-neutral dark:hover:text-primary-400"
+    aria-label="Scroll to top"
+    title="Scroll to top">
+    &uarr;
+  </a>
+</div>
+
+      </main><footer id="site-footer" class="py-10 print:hidden">
+  
+  
+    
+      
+      
+        
+          
+          
+      
+      
+      
+      <nav aria-label="Footer menu" class="flex flex-row pb-4 text-base font-medium text-neutral-500 dark:text-neutral-400 ">
+        <ul class="flex list-none flex-col sm:flex-row">
+          
+            <li class=" flex mb-1 text-end sm:mb-0 sm:me-7 sm:last:me-0 ">
+              <a
+                class="decoration-primary-500 hover:underline hover:decoration-2 hover:underline-offset-2 flex items-center"
+                href="/public/index.html/legalnotice/"
+                title="Legal Notice">
+                
+                Legal Notice
+              </a>
+            </li>
+          
+            <li class=" flex mb-1 text-end sm:mb-0 sm:me-7 sm:last:me-0 ">
+              <a
+                class="decoration-primary-500 hover:underline hover:decoration-2 hover:underline-offset-2 flex items-center"
+                href="/public/index.html/privacypolicy/"
+                title="Privacy Policy">
+                
+                Privacy Policy
+              </a>
+            </li>
+          
+            <li class=" flex mb-1 text-end sm:mb-0 sm:me-7 sm:last:me-0 ">
+              <a
+                class="decoration-primary-500 hover:underline hover:decoration-2 hover:underline-offset-2 flex items-center"
+                href="/public/index.html/tags/"
+                title="Tags">
+                
+                Tags
+              </a>
+            </li>
+          
+            <li class=" flex mb-1 text-end sm:mb-0 sm:me-7 sm:last:me-0 ">
+              <a
+                class="decoration-primary-500 hover:underline hover:decoration-2 hover:underline-offset-2 flex items-center"
+                href=""
+                title="">
+                
+                
+              </a>
+            </li>
+          
+        </ul>
+      </nav>
+    
+  
+  <div class="flex items-center justify-between">
+    
+    
+      <p class="text-sm text-neutral-500 dark:text-neutral-400">
+          &copy;
+          2026
+          Patrick Exner
+      </p>
+    
+
+    
+    
+  </div>
+  
+  
+</footer>
+<div
+  id="search-wrapper"
+  role="dialog"
+  aria-modal="true"
+  aria-label="Search"
+  class="invisible fixed inset-0 flex h-screen w-screen cursor-default flex-col bg-neutral-500/50 p-4 backdrop-blur-sm dark:bg-neutral-900/50 sm:p-6 md:p-[10vh] lg:p-[12vh] z-500"
+  data-url="/public/index.html/">
+  <div
+    id="search-modal"
+    class="flex flex-col w-full max-w-3xl min-h-0 mx-auto border rounded-md shadow-lg top-20 border-neutral-200 bg-neutral dark:border-neutral-700 dark:bg-neutral-800">
+    <header class="relative z-10 flex items-center justify-between flex-none px-2">
+      <form class="flex items-center flex-auto min-w-0">
+        <div class="flex items-center justify-center w-8 h-8 text-neutral-400">
+          <span class="relative block icon"><svg aria-hidden="true" focusable="false" data-prefix="fas" data-icon="search" class="svg-inline--fa fa-search fa-w-16" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M505 442.7L405.3 343c-4.5-4.5-10.6-7-17-7H372c27.6-35.3 44-79.7 44-128C416 93.1 322.9 0 208 0S0 93.1 0 208s93.1 208 208 208c48.3 0 92.7-16.4 128-44v16.3c0 6.4 2.5 12.5 7 17l99.7 99.7c9.4 9.4 24.6 9.4 33.9 0l28.3-28.3c9.4-9.4 9.4-24.6.1-34zM208 336c-70.7 0-128-57.2-128-128 0-70.7 57.2-128 128-128 70.7 0 128 57.2 128 128 0 70.7-57.2 128-128 128z"/></svg>
+</span>
+        </div>
+        <input
+          type="search"
+          id="search-query"
+          aria-label="Search"
+          class="flex flex-auto h-12 mx-1 bg-transparent appearance-none focus:outline-dotted focus:outline-2 focus:outline-transparent"
+          placeholder="Search"
+          tabindex="0">
+      </form>
+      <button
+        id="close-search-button"
+        class="flex items-center justify-center w-8 h-8 text-neutral-700 hover:text-primary-600 dark:text-neutral dark:hover:text-primary-400"
+        title="Close (Esc)">
+        <span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><path fill="currentColor" d="M310.6 361.4c12.5 12.5 12.5 32.75 0 45.25C304.4 412.9 296.2 416 288 416s-16.38-3.125-22.62-9.375L160 301.3L54.63 406.6C48.38 412.9 40.19 416 32 416S15.63 412.9 9.375 406.6c-12.5-12.5-12.5-32.75 0-45.25l105.4-105.4L9.375 150.6c-12.5-12.5-12.5-32.75 0-45.25s32.75-12.5 45.25 0L160 210.8l105.4-105.4c12.5-12.5 32.75-12.5 45.25 0s12.5 32.75 0 45.25l-105.4 105.4L310.6 361.4z"/></svg>
+</span>
+      </button>
+    </header>
+    <section class="flex-auto px-2 overflow-auto">
+      <ul id="search-results">
+        
+      </ul>
+    </section>
+  </div>
+</div>
+
+    </div>
+    
+    
+  </body>
+  
+  
+</html>

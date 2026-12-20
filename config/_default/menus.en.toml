@@ -1,0 +1,48 @@
+[[main]]
+none = "none"
+
+[[main]]
+name = "Posts"
+pageRef = "posts"
+identifier = "WO3OC1HwMW"
+weight = 1
+
+[[main]]
+name = "Portfolio"
+pre = "star"
+pageRef = "portfolio"
+identifier = "3qleWpFjpK"
+weight = 2
+
+[[main]]
+name = "About"
+pageRef = "about"
+identifier = "t6qi7oHFVT"
+weight = 3
+
+[[main]]
+pre = "email"
+url = "mailto:freelance.patrick.exner@web.de"
+identifier = "Fc5o46cD5Y"
+weight = 9_999
+
+[[footer]]
+none = "none"
+
+[[footer]]
+name = "Tags"
+pageRef = "tags"
+identifier = "jetTHJxCMj"
+weight = 9_999
+
+[[footer]]
+name = "Privacy Policy"
+pageRef = "privacypolicy"
+identifier = "QALuk0bhNl"
+weight = 9_999
+
+[[footer]]
+name = "Legal Notice"
+pageRef = "legalnotice"
+identifier = "d2DqE2TO1z"
+weight = 9_999

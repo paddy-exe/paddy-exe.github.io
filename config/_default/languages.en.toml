@@ -1,0 +1,39 @@
+disabled = false
+locale = "en"
+label = "English"
+weight = 1
+title = "Patrick Exner"
+
+[params]
+displayName = "EN"
+isoCode = "en"
+rtl = false
+dateFormat = "2 January 2006"
+
+[[params.author.links]]
+bluesky = "https://bsky.app/profile/flamelizard.bsky.social"
+
+[[params.author.links]]
+email = "mailto:freelance.patrick.exner@web.de"
+
+[[params.author.links]]
+github = "https://github.com/paddy-exe"
+
+[[params.author.links]]
+itch-io = "https://flamelizard.itch.io/"
+
+[[params.author.links]]
+ko-fi = "https://ko-fi.com/flamelizard"
+
+[[params.author.links]]
+linkedin = "https://www.linkedin.com/in/patrick-exner/"
+
+[[params.author.links]]
+twitter = "https://x.com/patrick_exe"
+
+["params.author"]
+name = "Patrick Exner"
+email = "freelance.patrick.exner@web.de"
+image = "images/profilbild-circle-cutout.jpg"
+headline = "Tech Art and GDExtension Maintainer of the FOSS Godot Game Engine | Graduated biomimicry engineer | Technical Art Freelancer"
+bio = "Godot Maintainer for Tech Art and GDExtension"

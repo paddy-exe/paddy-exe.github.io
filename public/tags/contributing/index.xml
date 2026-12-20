@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Contributing on Patrick Exner</title>
+    <link>https://paddy-exe.github.io/public/index.html/tags/contributing/</link>
+    <description>Recent content in Contributing on Patrick Exner</description>
+    <generator>Hugo -- gohugo.io</generator>
+    <language>en</language>
+    <managingEditor>freelance.patrick.exner@web.de (Patrick Exner)</managingEditor>
+    <webMaster>freelance.patrick.exner@web.de (Patrick Exner)</webMaster>
+    <copyright>© 2026 Patrick Exner</copyright>
+    <lastBuildDate>Sat, 22 Apr 2023 00:00:00 +0000</lastBuildDate><atom:link href="https://paddy-exe.github.io/public/index.html/tags/contributing/index.xml" rel="self" type="application/rss+xml" />
+    
+    <item>
+      <title>Contributing to Godot - Visual Shaders Nodes</title>
+      <link>https://paddy-exe.github.io/public/index.html/posts/contributing-to-godot-visual-shader-nodes/</link>
+      <pubDate>Sat, 22 Apr 2023 00:00:00 +0000</pubDate>
+      <author>freelance.patrick.exner@web.de (Patrick Exner)</author>
+      <guid>https://paddy-exe.github.io/public/index.html/posts/contributing-to-godot-visual-shader-nodes/</guid>
+      <description></description>
+      <media:content xmlns:media="http://search.yahoo.com/mrss/" url="https://paddy-exe.github.io/public/index.html/posts/contributing-to-godot-visual-shader-nodes/Cover-Godot-VS-Contribution.png" />
+    </item>
+    
+    <item>
+      <title>Contributing to Godot - My Journey from awe to first PR</title>
+      <link>https://paddy-exe.github.io/public/index.html/posts/contributing-to-godot-my-journey/</link>
+      <pubDate>Sat, 22 Oct 2022 00:00:00 +0000</pubDate>
+      <author>freelance.patrick.exner@web.de (Patrick Exner)</author>
+      <guid>https://paddy-exe.github.io/public/index.html/posts/contributing-to-godot-my-journey/</guid>
+      <description></description>
+      <media:content xmlns:media="http://search.yahoo.com/mrss/" url="https://paddy-exe.github.io/public/index.html/posts/contributing-to-godot-my-journey/featured.png" />
+    </item>
+    
+  </channel>
+</rss>

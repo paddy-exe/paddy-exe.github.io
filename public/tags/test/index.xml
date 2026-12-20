@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Test on Patrick Exner</title>
+    <link>http://localhost:1313/tags/test/</link>
+    <description>Recent content in Test on Patrick Exner</description>
+    <generator>Hugo -- gohugo.io</generator>
+    <language>en</language>
+    <managingEditor>freelance.patrick.exner@web.de (Patrick Exner)</managingEditor>
+    <webMaster>freelance.patrick.exner@web.de (Patrick Exner)</webMaster>
+    <copyright>© 2026 Patrick Exner</copyright>
+    <atom:link href="http://localhost:1313/tags/test/index.xml" rel="self" type="application/rss+xml" />
+    
+  </channel>
+</rss>
