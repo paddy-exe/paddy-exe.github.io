@@ -23,7 +23,7 @@ verification = { }
 rssnext = { }
 advertisement = { }
 enableStyledScrollbar = false
-backgroundCanvas = false
+backgroundCanvas = true
 highlightCurrentMenuArea = true
 smartTOC = true
 disableImageZoom = false
@@ -50,15 +50,16 @@ showAppearanceSwitcher = true
 showScrollToTop = true
 
 [homepage]
-layout = "profile"
+layout = "background"
 showRecent = false
 showRecentItems = 3
 showMoreLink = false
 showMoreLinkDest = "/posts/"
 cardView = false
 cardViewScreenWidth = false
-layoutBackgroundBlur = false
+layoutBackgroundBlur = true
 disableHeroImageFilter = false
+homepageImage = "images/pexels-hero-image.jpg"
 
 [article]
 showDate = true

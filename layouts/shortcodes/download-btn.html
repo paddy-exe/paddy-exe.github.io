@@ -1,0 +1,5 @@
+<div class="download-wrap">
+  <a class="download-btn" href="{{ .Get "file" | relURL }}" download="{{ .Get "name" | default (path.Base (.Get "file")) }}">
+    {{ .Get "text" | default "Download" }}
+  </a>
+</div>
