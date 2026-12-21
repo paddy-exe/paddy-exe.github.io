@@ -10,7 +10,9 @@ showWordCount: false
 
 Hi there 👋, my name is Patrick Exner aka 🔥 FlameLizard. I am a graduated [Biomimicry](https://biomimicry.org/inspiration/what-is-biomimicry/) engineer from Germany now studying game development sciences.
 I am interested in game, tool and engine development and have been working and messing around with game development for a while.
-Nowadays, I work with the Godot Game Engine on several open-source projects such as Godot itself, GDExtension and several VFX and Shader projects.
+Nowadays, I work with the Godot Game Engine on several open-source projects such as Godot itself, GDExtension and VFX and Shader projects.
+
+Furthermore, I also occasionally write about gaming news in my free-time as an editor in the German online magazine [Nintendo-Online.de](https://nintendo-online.de/).
 
 Through my engineering bachelor degree I also have professional knowledge in Python in the area of Cloud Engineering as well as Data Science.
 
